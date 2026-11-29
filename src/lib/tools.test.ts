@@ -218,6 +218,9 @@ describe("tool registry stop rule", () => {
     assert.equal(TOOLS.find((tool) => tool.keyword === "net worth calculator")?.href, "/finance/net-worth-calculator");
     assert.ok(keywordAlreadyPublished("net worth calculator"));
     assert.equal(TOOLS.find((tool) => tool.href === "/finance/net-worth-calculator")?.category, "finance");
+    assert.equal(TOOLS.find((tool) => tool.keyword === "html formatter")?.href, "/dev/html-formatter");
+    assert.ok(keywordAlreadyPublished("html formatter"));
+    assert.equal(TOOLS.find((tool) => tool.href === "/dev/html-formatter")?.category, "dev");
     assert.equal(TOOLS.find((tool) => tool.keyword === "voltage drop calculator")?.href, "/home/voltage-drop-calculator");
     assert.ok(keywordAlreadyPublished("voltage drop calculator"));
     assert.equal(TOOLS.find((tool) => tool.href === "/home/voltage-drop-calculator")?.category, "home");

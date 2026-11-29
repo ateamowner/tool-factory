@@ -123,6 +123,10 @@ export default function JsonFormatterPage() {
           <Link className="text-mint underline" href="/dev/xml-formatter">
             XML formatter
           </Link>
+          {" "}or{" "}
+          <Link className="text-mint underline" href="/dev/html-formatter">
+            HTML formatter
+          </Link>
           . Tidy a query with the{" "}
           <Link className="text-mint underline" href="/dev/sql-formatter">
             SQL formatter

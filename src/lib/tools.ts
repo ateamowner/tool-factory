@@ -36,7 +36,7 @@ export const CATEGORIES: Record<
     name: "Developer",
     href: "/dev",
     description:
-      "Small developer utilities that run locally in your browser — a JSON formatter and validator, a Unix timestamp converter for seconds and milliseconds, UUID generation, JWT decoding, cron expressions, a SQL formatter, and an XML formatter that validates with line-numbered errors.",
+      "Small developer utilities that run locally in your browser — a JSON formatter and validator, a Unix timestamp converter for seconds and milliseconds, UUID generation, JWT decoding, cron expressions, a SQL formatter, an XML formatter that validates with line-numbered errors, and an HTML formatter that beautifies or minifies markup.",
   },
   convert: {
     id: "convert",
@@ -661,6 +661,20 @@ export const TOOLS: Tool[] = [
       "Validate, pretty-print, and minify XML in the browser with line-numbered errors. Copy or download — nothing uploaded.",
     summary:
       "Paste XML to validate it, pretty-print or minify it, then copy or download the result.",
+    cta: "Format",
+  },
+  {
+    keyword: "html formatter",
+    aliases: ["html beautifier", "html pretty print", "format html online", "html minifier"],
+    slug: "html-formatter",
+    href: "/dev/html-formatter",
+    title: "HTML Formatter",
+    shortTitle: "HTML Formatter",
+    category: "dev",
+    description:
+      "Beautify or minify HTML in the browser with 2 or 4 spaces or tabs. Copy or download — nothing uploaded.",
+    summary:
+      "Paste HTML to beautify or minify it, then copy or download the result.",
     cta: "Format",
   },
   {

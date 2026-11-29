@@ -104,6 +104,10 @@ export default function XmlFormatterPage() {
           with JSON instead? Use the{" "}
           <Link className="text-mint underline" href="/dev/json-formatter">
             JSON formatter
+          </Link>{" "}
+          or the{" "}
+          <Link className="text-mint underline" href="/dev/html-formatter">
+            HTML formatter
           </Link>
           . Tidy a query with the{" "}
           <Link className="text-mint underline" href="/dev/sql-formatter">

@@ -5,7 +5,7 @@ import { toPublicUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Developer Tools",
   description:
-    "Free developer utilities that stay on your device, including a JSON formatter, a UUID generator, online GUID generator, JWT decoder, cron expression generator, SQL formatter, and XML formatter.",
+    "Free developer utilities that stay on your device, including a JSON formatter, a UUID generator, online GUID generator, JWT decoder, cron expression generator, SQL formatter, XML formatter, and HTML formatter.",
   alternates: { canonical: toPublicUrl("/dev") },
 };
 
