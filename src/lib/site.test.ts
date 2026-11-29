@@ -131,7 +131,8 @@ describe("toPublicUrl", () => {
     assert.ok(urls.includes("https://ateamkit.com/finance/net-worth-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/finance/debt-payoff-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/home/voltage-drop-calculator"));
-    assert.equal(urls.length, 107);
+    assert.ok(urls.includes("https://ateamkit.com/dev/html-formatter"));
+    assert.equal(urls.length, 108);
   });
 });
 
