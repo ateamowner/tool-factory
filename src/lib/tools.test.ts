@@ -227,6 +227,9 @@ describe("tool registry stop rule", () => {
     assert.equal(TOOLS.find((tool) => tool.keyword === "debt payoff calculator")?.href, "/finance/debt-payoff-calculator");
     assert.ok(keywordAlreadyPublished("debt payoff calculator"));
     assert.equal(TOOLS.find((tool) => tool.href === "/finance/debt-payoff-calculator")?.category, "finance");
+    assert.equal(TOOLS.find((tool) => tool.keyword === "present value calculator")?.href, "/finance/present-value-calculator");
+    assert.ok(keywordAlreadyPublished("present value calculator"));
+    assert.equal(TOOLS.find((tool) => tool.href === "/finance/present-value-calculator")?.category, "finance");
     assert.equal(TOOLS.find((tool) => tool.href === "/finance/cap-rate-calculator")?.category, "finance");
     assert.equal(TOOLS.find((tool) => tool.keyword === "roof pitch calculator")?.href, "/home/roof-pitch-calculator");
     assert.ok(keywordAlreadyPublished("roof pitch calculator"));

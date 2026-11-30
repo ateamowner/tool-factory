@@ -141,7 +141,11 @@ export default function FutureValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/emergency-fund-calculator">
             emergency fund calculator
           </Link>
-          . Quick doubling-time estimates live on the{" "}
+          . Working backward from a target? The{" "}
+          <Link className="text-mint underline" href="/finance/present-value-calculator">
+            present value calculator
+          </Link>{" "}
+          discounts a future amount to today. Quick doubling-time estimates live on the{" "}
           <Link className="text-mint underline" href="/finance/rule-of-72-calculator">
             rule of 72 calculator
           </Link>
