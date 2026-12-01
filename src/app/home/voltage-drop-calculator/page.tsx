@@ -118,6 +118,10 @@ export default function VoltageDropCalculatorPage() {
           <Link className="text-mint underline" href="/convert/mm-to-inches-calculator">
             mm to inches converter
           </Link>
+          . Only know the wattage? Get the amps with the{" "}
+          <Link className="text-mint underline" href="/convert/watts-to-amps">
+            watts to amps calculator
+          </Link>
           . You can also browse the{" "}
           <Link className="text-mint underline" href="/home">
             Household
