@@ -221,6 +221,10 @@ describe("tool registry stop rule", () => {
     assert.equal(TOOLS.find((tool) => tool.keyword === "html formatter")?.href, "/dev/html-formatter");
     assert.ok(keywordAlreadyPublished("html formatter"));
     assert.equal(TOOLS.find((tool) => tool.href === "/dev/html-formatter")?.category, "dev");
+    assert.equal(TOOLS.find((tool) => tool.keyword === "watts to amps")?.href, "/convert/watts-to-amps");
+    assert.ok(keywordAlreadyPublished("watts to amps"));
+    assert.equal(TOOLS.find((tool) => tool.href === "/convert/watts-to-amps")?.category, "convert");
+    assert.equal(TOOLS.find((tool) => tool.href === "/convert/watts-to-amps")?.cta, "Convert");
     assert.equal(TOOLS.find((tool) => tool.keyword === "voltage drop calculator")?.href, "/home/voltage-drop-calculator");
     assert.ok(keywordAlreadyPublished("voltage drop calculator"));
     assert.equal(TOOLS.find((tool) => tool.href === "/home/voltage-drop-calculator")?.category, "home");

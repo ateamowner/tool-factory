@@ -43,7 +43,7 @@ export const CATEGORIES: Record<
     name: "Convert",
     href: "/convert",
     description:
-      "Client-side converters for files, length, volume, and tabular data. Convert CSV to Excel or JSON to CSV in the browser, calculate cubic yards from length, width, and depth, convert millimeters to inches with the exact 25.4 mm = 1 inch formula, plus spreadsheets and images — nothing is uploaded.",
+      "Client-side converters for files, length, volume, and tabular data. Convert CSV to Excel or JSON to CSV in the browser, calculate cubic yards from length, width, and depth, convert millimeters to inches with the exact 25.4 mm = 1 inch formula, convert watts to amps (and amps to watts) for DC, single-phase, and three-phase circuits, plus spreadsheets and images — nothing is uploaded.",
   },
   home: {
     id: "home",
@@ -795,6 +795,20 @@ export const TOOLS: Tool[] = [
       "Convert millimeters to inches (and inches back to mm) with the exact 1 inch = 25.4 mm formula — decimal and fractional inches, all in the browser.",
     summary:
       "Enter millimeters or inches to see the other unit, plus a nearest 1/64 inch fraction. Nothing is uploaded.",
+    cta: "Convert",
+  },
+  {
+    keyword: "watts to amps",
+    aliases: ["watts to amps calculator", "amps to watts", "amps to watts calculator", "convert watts to amps", "watts to amps converter"],
+    slug: "watts-to-amps",
+    href: "/convert/watts-to-amps",
+    title: "Watts to Amps Calculator",
+    shortTitle: "Watts to Amps",
+    category: "convert",
+    description:
+      "Convert watts to amps or amps to watts for DC, AC single phase, and AC three phase with voltage and power factor. Shows the formula used.",
+    summary:
+      "Enter watts or amps, volts, and power factor to get the other value for DC, 1-phase, or 3-phase. Nothing is uploaded.",
     cta: "Convert",
   },
   {

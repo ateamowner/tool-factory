@@ -133,7 +133,8 @@ describe("toPublicUrl", () => {
     assert.ok(urls.includes("https://ateamkit.com/home/voltage-drop-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/dev/html-formatter"));
     assert.ok(urls.includes("https://ateamkit.com/finance/present-value-calculator"));
-    assert.equal(urls.length, 109);
+    assert.ok(urls.includes("https://ateamkit.com/convert/watts-to-amps"));
+    assert.equal(urls.length, 110);
   });
 });
 
