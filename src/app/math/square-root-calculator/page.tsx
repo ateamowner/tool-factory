@@ -105,7 +105,12 @@ export default function SquareRootCalculatorPage() {
           negatives too, so ∛−8 = −2.
         </p>
         <p>
-          Square roots show up in the discriminant of the{" "}
+          Square roots are also how you find the hypotenuse of a right triangle,
+          which the{" "}
+          <Link className="text-mint underline" href="/math/pythagorean-theorem-calculator">
+            Pythagorean theorem calculator
+          </Link>
+          {" "}does with steps. Square roots show up in the discriminant of the{" "}
           <Link className="text-mint underline" href="/math/quadratic-formula-calculator">
             quadratic formula calculator
           </Link>

@@ -104,6 +104,14 @@ export default function SlopeCalculatorPage() {
           slope; a horizontal line such as y = 5 has slope 0.
         </p>
         <p>
+          Need the straight-line distance between the two points, or a missing
+          side of a right triangle? Use the{" "}
+          <Link className="text-mint underline" href="/math/pythagorean-theorem-calculator">
+            Pythagorean theorem calculator
+          </Link>
+          .
+        </p>
+        <p>
           Break a number into primes with the{" "}
           <Link className="text-mint underline" href="/math/factoring-calculator">
             factoring calculator

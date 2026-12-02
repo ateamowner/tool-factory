@@ -221,6 +221,9 @@ describe("tool registry stop rule", () => {
     assert.equal(TOOLS.find((tool) => tool.keyword === "html formatter")?.href, "/dev/html-formatter");
     assert.ok(keywordAlreadyPublished("html formatter"));
     assert.equal(TOOLS.find((tool) => tool.href === "/dev/html-formatter")?.category, "dev");
+    assert.equal(TOOLS.find((tool) => tool.keyword === "pythagorean theorem calculator")?.href, "/math/pythagorean-theorem-calculator");
+    assert.ok(keywordAlreadyPublished("pythagorean theorem calculator"));
+    assert.equal(TOOLS.find((tool) => tool.href === "/math/pythagorean-theorem-calculator")?.category, "math");
     assert.equal(TOOLS.find((tool) => tool.keyword === "watts to amps")?.href, "/convert/watts-to-amps");
     assert.ok(keywordAlreadyPublished("watts to amps"));
     assert.equal(TOOLS.find((tool) => tool.href === "/convert/watts-to-amps")?.category, "convert");
