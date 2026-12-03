@@ -112,7 +112,7 @@ export const mmFaqs: FaqItem[] = [
   {
     question: "What is 0.50 mm in inches?",
     answer:
-      "0.50 mm is 0.019685 in (0.5 ÷ 25.4). The nearest 1/64 in mark is 1/64 in (0.015625 in) and the nearest 1/32 in mark is 1/32 in (0.03125 in), so a fraction overstates the size at this scale. Use the decimal value.",
+      "0.50 mm is 0.019685 in (0.5 ÷ 25.4). The nearest 1/64 in mark is 1/64 in (0.015625 in) and the nearest 1/32 in mark is 1/32 in (0.03125 in), so 1/64 in understates the size and 1/32 in overstates it; use the decimal value.",
   },
   {
     question: "Which fraction does the calculator round to, and why do the chart columns differ?",
