@@ -5,7 +5,9 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { FutureValueCalculator } from "@/components/tools/FutureValueCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
+import { formatPercent, formatUsd } from "@/lib/future-value";
+import { fvFaqs as faqs, fvWorkedExampleResults } from "@/lib/future-value-content";
 import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/future-value-calculator";
@@ -14,49 +16,6 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Finance", href: "/finance" },
   { name: "Future Value Calculator", href },
-];
-
-const faqs: FaqItem[] = [
-  {
-    question: "How does a future value calculator work?",
-    answer:
-      "A future value calculator compounds an initial investment (present value) and optional periodic contributions at an annual interest rate. You choose compounding frequency — annual, monthly, daily, or similar — and a number of years. The page returns future value, total money you put in, interest earned, and a year-by-year schedule. Everything runs in the browser.",
-  },
-  {
-    question: "What is the future value formula?",
-    answer:
-      "For a lump sum, FV = PV × (1 + r/n)^(n × t), where r is the annual rate, n is compounding periods per year, and t is years. Optional deposits use the ordinary-annuity formula FV = PMT × [((1 + i)^N − 1) / i], where i is the rate per contribution period and N is the number of deposits. Deposits at the start of each period (annuity due) multiply that annuity result by (1 + i).",
-  },
-  {
-    question: "What is compound interest?",
-    answer:
-      "Compound interest means you earn interest on both the original principal and interest already credited. Monthly compounding of 5% on $10,000 for one year is about $10,511.62 — a little more than the $10,500 from annual compounding of the same 5%. Daily compounding is slightly higher still. This future value calculator applies that compounding to both the starting amount and later contributions.",
-  },
-  {
-    question: "How do periodic contributions change future value?",
-    answer:
-      "Each contribution is added on its own schedule — monthly, quarterly, semiannual, or annual — then compounds for the remaining time. $10,000 plus $200 a month at 7% compounded monthly for 10 years is about $54,700, versus about $20,100 for the $10,000 lump sum alone. End-of-period deposits are the usual default; start-of-period deposits earn one extra interval of interest.",
-  },
-  {
-    question: "What is the difference between annual, monthly, and daily compounding?",
-    answer:
-      "The same nominal annual rate produces a slightly higher future value when it compounds more often. $10,000 at 5% for one year is $10,500 annually, about $10,511.62 monthly, and about $10,512.67 daily (365 periods). If contribution frequency differs from compounding, this calculator converts the annual rate to an effective rate per contribution period.",
-  },
-  {
-    question: "How is this different from the CD rate calculator?",
-    answer:
-      "This future value calculator is for a present value, optional ongoing contributions, a nominal annual rate, compounding frequency, and a term in years. The CD rate calculator is for a single certificate-of-deposit deposit with APY or interest rate and a term in months or years. There is no second URL for FV aliases — use this page for future value.",
-  },
-  {
-    question: "Does this future value calculator upload my numbers?",
-    answer:
-      "No. Initial investment, contributions, rate, compounding, and years are calculated in your browser. Nothing is sent to a server or stored on our side.",
-  },
-  {
-    question: "Is this future value calculator financial advice?",
-    answer:
-      "No. Results are an educational estimate of compound interest from the numbers you enter. Posted rates, day-count conventions, fees, taxes, and sequence of returns can differ. Check the account terms or a qualified advisor before you invest.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -68,6 +27,7 @@ export const metadata: Metadata = {
 
 export default function FutureValueCalculatorPage() {
   const siteUrl = getSiteUrl();
+  const examples = fvWorkedExampleResults();
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
@@ -155,6 +115,71 @@ export default function FutureValueCalculatorPage() {
           </Link>
           .
         </p>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="examples-heading">
+        <h2 id="examples-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Worked future value examples
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-muted">
+          Every figure below is produced by the same calculation as the tool above.
+        </p>
+        <div className="mt-4 space-y-6">
+          {examples.map((example, index) => (
+            <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h3 className="text-lg font-semibold text-text">
+                Example {index + 1}: {example.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+                <div>
+                  <dt className="text-xs text-muted">Future value</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.futureValue ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Total put in</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.totalContributions ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Interest earned</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.interestEarned ?? 0)}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 text-sm leading-6 text-muted">{example.summary}</p>
+              {example.showTable ? (
+                <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+                  <table className="w-full min-w-[32rem] text-left text-sm">
+                    <caption className="sr-only">Year-by-year compounding for {example.title}</caption>
+                    <thead className="text-xs text-muted">
+                      <tr>
+                        <th scope="col" className="px-3 py-2 font-medium">Year</th>
+                        <th scope="col" className="px-3 py-2 font-medium">Starting balance</th>
+                        <th scope="col" className="px-3 py-2 font-medium">Deposits</th>
+                        <th scope="col" className="px-3 py-2 font-medium">Interest</th>
+                        <th scope="col" className="px-3 py-2 font-medium">Ending balance</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {example.result.schedule.map((row) => (
+                        <tr key={row.year} className="border-t border-line">
+                          <td className="px-3 py-2 tabular-nums">{row.year}</td>
+                          <td className="px-3 py-2 tabular-nums">{formatUsd(row.beginningBalance)}</td>
+                          <td className="px-3 py-2 tabular-nums">{formatUsd(row.contributions)}</td>
+                          <td className="px-3 py-2 tabular-nums">{formatUsd(row.interest)}</td>
+                          <td className="px-3 py-2 tabular-nums">{formatUsd(row.endingBalance)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : null}
+              <p className="mt-3 text-xs text-muted">
+                Rate {formatPercent(example.input.ratePercent)}, {example.input.compounding} compounding,{" "}
+                {example.input.years} years.
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
