@@ -82,6 +82,7 @@ export default function SoftWashMixCalculatorPage() {
         </ol>
         </>
       }
+      quoteHref="https://ateamcontractings.com/soft-washing-dayton-ohio/"
     >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate gallons of mix, bleach, water, and surfactant from surface,

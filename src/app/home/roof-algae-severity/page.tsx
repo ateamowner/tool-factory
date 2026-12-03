@@ -76,6 +76,7 @@ export default function RoofAlgaeSeverityPage() {
         </ol>
         </>
       }
+      quoteHref="https://ateamcontractings.com/roof-cleaning-dayton-ohio/"
     >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Score visible streak coverage from 1 to 4 using age, tree cover, and
