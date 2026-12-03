@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { IqrCalculator } from "@/components/tools/IqrCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/iqr-calculator";
 
@@ -60,38 +57,36 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "IQR Calculator — Interquartile Range, Quartiles & Outliers",
+  title: { absolute: toolTitle(href) },
   description:
     "Free IQR calculator and quartile calculator. Paste your numbers to get Q1, median, Q3, the interquartile range, the five-number summary and outliers by the 1.5 × IQR rule. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function IqrCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">IQR Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>IQR Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Q1, Q2, Q3</li>
+        <li className="chip inline-flex">Five-number summary</li>
+        <li className="chip inline-flex">Outlier fences</li>
+        <li className="chip inline-flex">Exclusive and inclusive</li>
+        </ul>
+      }
+      tool={<IqrCalculator />}
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the interquartile range of any list of numbers. This IQR calculator
         and quartile calculator gives you Q1, the median, Q3, the five-number
         summary and the outliers from the 1.5 × IQR rule. Pick the exclusive or
         inclusive quartile method. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Q1, Q2, Q3</li>
-        <li className="chip inline-flex">Five-number summary</li>
-        <li className="chip inline-flex">Outlier fences</li>
-        <li className="chip inline-flex">Exclusive and inclusive</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <IqrCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">How to find the interquartile range</h2>
@@ -126,9 +121,6 @@ export default function IqrCalculatorPage() {
           for spread around the mean.
         </p>
       </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

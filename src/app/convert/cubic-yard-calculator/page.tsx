@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CubicYardCalculator } from "@/components/tools/CubicYardCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/cubic-yard-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Cubic Yard Calculator — Mulch, Gravel & Concrete",
+  title: { absolute: toolTitle(href) },
   description:
     "Free cubic yard calculator for mulch, gravel, concrete, soil, and sand. Convert length × width × depth in feet or inches to cubic yards and cubic feet. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function CubicYardCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Cubic Yard Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Cubic Yard Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">÷ 27 cubic feet</li>
+        <li className="chip inline-flex">Feet or inches</li>
+        </ul>
+      }
+      tool={<CubicYardCalculator />}
+      howtoHeading={<>How to use the cubic yard calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose rectangle (length × width × depth) or cylinder (diameter × depth).</li>
+          <li>Enter each dimension and pick feet or inches. Depth can be inches or feet.</li>
+          <li>Optionally enter a bag size in cubic feet. Two cubic feet is a common mulch bag.</li>
+          <li>Read cubic yards and cubic feet. Bags round up when a bag size is set.</li>
+          <li>Remember cubic yards = (length ft × width ft × depth ft) / 27. Inches are divided by 12 first.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate cubic yards and cubic feet for mulch, gravel, concrete, soil,
         or sand. Enter length, width, and depth — or a cylinder — in feet or
         inches. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">÷ 27 cubic feet</li>
-        <li className="chip inline-flex">Feet or inches</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <CubicYardCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -151,22 +156,6 @@ export default function CubicYardCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the cubic yard calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose rectangle (length × width × depth) or cylinder (diameter × depth).</li>
-          <li>Enter each dimension and pick feet or inches. Depth can be inches or feet.</li>
-          <li>Optionally enter a bag size in cubic feet. Two cubic feet is a common mulch bag.</li>
-          <li>Read cubic yards and cubic feet. Bags round up when a bag size is set.</li>
-          <li>Remember cubic yards = (length ft × width ft × depth ft) / 27. Inches are divided by 12 first.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,9 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { EmergencyFundCalculator } from "@/components/tools/EmergencyFundCalculator";
 import { formatUsd } from "@/lib/future-value";
 import {
@@ -13,8 +9,8 @@ import {
   householdExampleResults,
 } from "@/lib/emergency-fund-content";
 import { EXPENSE_LINE_ITEMS } from "@/lib/emergency-fund";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/emergency-fund-calculator";
 
@@ -25,37 +21,46 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Emergency Fund Calculator — Target Savings, Gap & Months to Fund",
+  title: { absolute: toolTitle(href) },
   description:
     "Free emergency fund calculator for a 3–12 month cash cushion. Enter monthly essential expenses, current savings, and an optional contribution to see your target, gap, and months to fully fund. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function EmergencyFundCalculatorPage() {
-  const siteUrl = getSiteUrl();
   const households = householdExampleResults();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Emergency Fund Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Emergency Fund Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">3–12 month target</li>
+        <li className="chip inline-flex">Gap vs savings</li>
+        </ul>
+      }
+      tool={<EmergencyFundCalculator />}
+      howtoHeading={<>How to use the emergency fund calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter monthly essential expenses, or fill the optional line items.</li>
+          <li>Choose a target of 3 to 12 months of expenses (default 6).</li>
+          <li>Add current emergency savings if you already have a balance.</li>
+          <li>Optionally enter a monthly contribution to see months to fully fund.</li>
+          <li>Read the target, gap, and the 3-month vs 6-month comparison.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Size a 3–12 month cash cushion from monthly essential expenses, see the
         gap versus what you have saved, and estimate months to fully fund.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">3–12 month target</li>
-        <li className="chip inline-flex">Gap vs savings</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <EmergencyFundCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -185,22 +190,6 @@ export default function EmergencyFundCalculatorPage() {
           recommendations, not advice for your situation.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the emergency fund calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter monthly essential expenses, or fill the optional line items.</li>
-          <li>Choose a target of 3 to 12 months of expenses (default 6).</li>
-          <li>Add current emergency savings if you already have a balance.</li>
-          <li>Optionally enter a monthly contribution to see months to fully fund.</li>
-          <li>Read the target, gap, and the 3-month vs 6-month comparison.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RoofAlgaeSeverity } from "@/components/tools/RoofAlgaeSeverity";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/roof-algae-severity";
 
@@ -45,37 +42,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Roof Algae Severity Quiz — Streak Coverage Score 1–4",
+  title: { absolute: toolTitle(href) },
   description:
     "Free roof algae severity quiz. Enter streak coverage, roof age, tree cover, and north face for an educational 1–4 score and a typical soft-wash candidate note. Not a diagnosis — then request a local quote.",
   alternates: { canonical: href },
 };
 
 export default function RoofAlgaeSeverityPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Roof Algae Severity Quiz
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Roof Algae Severity Quiz</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Severity 1–4</li>
+        <li className="chip inline-flex">Appearance only</li>
+        <li className="chip inline-flex">Educational only</li>
+        </ul>
+      }
+      tool={<RoofAlgaeSeverity />}
+      howtoHeading={<>How to use the roof algae severity quiz</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose streak coverage: none, light, bands, or heavy.</li>
+          <li>Pick a roof age band.</li>
+          <li>Say whether trees cover the roof and whether a north face is involved.</li>
+          <li>Read the 1–4 score and the typical-candidate note.</li>
+          <li>Optionally submit name, phone, ZIP or city, surface, and square feet for a local quote request.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Score visible streak coverage from 1 to 4 using age, tree cover, and
         north face. Typical-candidate language is educational, not a
         diagnosis.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Severity 1–4</li>
-        <li className="chip inline-flex">Appearance only</li>
-        <li className="chip inline-flex">Educational only</li>
-      </ul>
-
-      <div className="mt-8">
-        <RoofAlgaeSeverity />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -112,22 +118,6 @@ export default function RoofAlgaeSeverityPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the roof algae severity quiz
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose streak coverage: none, light, bands, or heavy.</li>
-          <li>Pick a roof age band.</li>
-          <li>Say whether trees cover the roof and whether a north face is involved.</li>
-          <li>Read the 1–4 score and the typical-candidate note.</li>
-          <li>Optionally submit name, phone, ZIP or city, surface, and square feet for a local quote request.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

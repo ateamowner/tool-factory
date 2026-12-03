@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { DrywallCalculator } from "@/components/tools/DrywallCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/drywall-calculator";
 
@@ -60,37 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Drywall Calculator — Sheets, Joint Compound, Tape & Screws",
+  title: { absolute: toolTitle(href) },
   description:
     "Free drywall calculator. Enter room length, width, and wall height to get 4×8, 4×10, or 4×12 sheets for walls and ceiling, minus doors and windows, plus mud, tape, and screws.",
   alternates: { canonical: href },
 };
 
 export default function DrywallCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Drywall Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Drywall Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Walls + ceiling</li>
+        <li className="chip inline-flex">3 sheet sizes</li>
+        <li className="chip inline-flex">Mud, tape, screws</li>
+        </ul>
+      }
+      tool={<DrywallCalculator />}
+      howtoHeading={<>How to use the drywall calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the room length, width, and wall height in feet.</li>
+          <li>Leave &quot;Include the ceiling&quot; checked if you are hanging the ceiling too.</li>
+          <li>Enter the number of doors and windows to subtract.</li>
+          <li>Add any extra area, such as a closet or soffit, in square feet.</li>
+          <li>Pick a sheet size and a waste percent (10% is typical).</li>
+          <li>Read the sheet count, joint compound, tape, and screws.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Figure out how many sheets of drywall you need for a room&apos;s walls and
         ceiling. Enter the room size and wall height, subtract doors and windows,
         pick 4 × 8, 4 × 10, or 4 × 12 sheets, and get a sheet count plus joint
         compound, tape, and screws. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Walls + ceiling</li>
-        <li className="chip inline-flex">3 sheet sizes</li>
-        <li className="chip inline-flex">Mud, tape, screws</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <DrywallCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -140,23 +148,6 @@ export default function DrywallCalculatorPage() {
           ordering.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the drywall calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the room length, width, and wall height in feet.</li>
-          <li>Leave &quot;Include the ceiling&quot; checked if you are hanging the ceiling too.</li>
-          <li>Enter the number of doors and windows to subtract.</li>
-          <li>Add any extra area, such as a closet or soffit, in square feet.</li>
-          <li>Pick a sheet size and a waste percent (10% is typical).</li>
-          <li>Read the sheet count, joint compound, tape, and screws.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,0 +1,85 @@
+/**
+ * Worked examples, keyed by tool slug. Every number is reproduced by the
+ * tool's own src/lib function in src/lib/examples.test.ts — never fabricate.
+ * Tools without an entry render no "Worked examples" section.
+ */
+export type WorkedExample = {
+  title: string;
+  inputs: string;
+  result: string;
+  note?: string;
+};
+
+/**
+ * Tools whose page content already ships its own worked-examples section
+ * (content PRs #123 mm to inches, #124 future value, #126 percent off).
+ * They get no second shell-level "Worked examples" block.
+ */
+export const PAGE_OWNED_EXAMPLES: readonly string[] = [
+  "mm-to-inches-calculator",
+  "future-value-calculator",
+  "percent-off-calculator",
+];
+
+export const EXAMPLES: Record<string, WorkedExample[]> = {
+  // ---- /convert (all 9) ----
+  "cubic-yard-calculator": [
+    { title: "Mulch bed", inputs: "10 ft × 10 ft × 3 in deep", result: "0.9259 yd³ (25 ft³)", note: "25 ft³ ÷ 27 = 0.9259 yd³." },
+    { title: "Bagged mix", inputs: "12 ft × 12 ft × 4 in, 0.6 ft³ bags", result: "1.7778 yd³ · 80 bags", note: "48 ft³ ÷ 0.6 ft³ per bag = 80 bags." },
+    { title: "Post hole (cylinder)", inputs: "12 in diameter × 36 in deep", result: "0.0873 yd³ (2.3562 ft³)" },
+  ],
+  "watts-to-amps": [
+    { title: "Space heater (AC single-phase)", inputs: "1,500 W · 120 V · PF 1", result: "12.5 A", note: "I = P ÷ (PF × V) = 1,500 ÷ 120." },
+    { title: "12 V DC light", inputs: "60 W · 12 V DC", result: "5 A", note: "I = P ÷ V." },
+    { title: "Three-phase motor (amps → watts)", inputs: "10 A · 480 V line-to-line · PF 0.9", result: "≈ 7,482 W", note: "P = √3 × 0.9 × 480 × 10." },
+  ],
+  "csv-to-excel": [
+    { title: "Quoted comma stays in one cell", inputs: 'name,qty / "Smith, J",2 / Lee,5', result: "2 data rows, 2 columns", note: '"Smith, J" lands in a single cell.' },
+    { title: "File name", inputs: "orders.csv", result: "orders.xlsx" },
+  ],
+  "json-to-csv": [
+    { title: "Missing keys become blank cells", inputs: '[{"name":"Ana","age":31},{"name":"Ben","city":"Austin"}]', result: "name,age,city / Ana,31, / Ben,,Austin", note: "2 rows, 3 columns." },
+    { title: "Quotes and commas are escaped", inputs: '[{"note":"Hello, \\"world\\""}]', result: 'note / "Hello, ""world"""', note: "RFC 4180 style quoting." },
+    { title: "File name", inputs: "users.json", result: "users.csv" },
+  ],
+  "png-to-jpg": [
+    { title: "File name", inputs: "logo.png", result: "logo.jpg", note: "Transparent areas get a white background." },
+    { title: "JPEG quality", inputs: "Any PNG", result: "Quality 0.92" },
+    { title: "Wrong file type", inputs: "photo.jpg (JPEG bytes)", result: "This file is not PNG. Choose a .png image." },
+  ],
+  "heic-to-png": [
+    { title: "iPhone photo", inputs: "IMG_0042.HEIC", result: "IMG_0042.png" },
+    { title: "HEIF extension", inputs: "beach.heif", result: "beach.png" },
+    { title: "Too large", inputs: "A 60 MB .heic file", result: "This file is larger than 50 MB. Choose a smaller HEIC image." },
+  ],
+  "heic-to-pdf": [
+    { title: "Landscape photo", inputs: "4032 × 3024 px", result: "792 × 594 pt page", note: "Longest side is capped at 792 pt (11 in)." },
+    { title: "Small portrait image", inputs: "600 × 800 px", result: "594 × 792 pt page" },
+    { title: "File name", inputs: "IMG_0042.HEIC", result: "IMG_0042.pdf" },
+  ],
+  "excel-to-pdf": [
+    { title: "File name", inputs: "budget.xlsx", result: "budget.pdf" },
+    { title: "Cell values", inputs: "1234.5 and TRUE", result: "1234.5 · TRUE", note: "Numbers and booleans print as text." },
+    { title: "Page size", inputs: "Any sheet", result: "792 × 612 pt landscape, 36 pt margins" },
+  ],
+  // ---- Most used (non-convert) ----
+  "percentage-calculator": [
+    { title: "Percent of a number", inputs: "15% of 80", result: "12" },
+    { title: "What percent", inputs: "45 is what % of 60", result: "75%" },
+    { title: "Percent change", inputs: "From 50 to 65", result: "30% increase", note: "Difference 15 ÷ 50." },
+  ],
+  "date-calculator": [
+    { title: "Days between dates", inputs: "2026-01-01 → 2026-12-25", result: "358 days (11 months, 24 days)", note: "End date not counted; 256 business days." },
+    { title: "Add days", inputs: "2026-12-02 + 90 days", result: "2027-03-02 (Tuesday)" },
+    { title: "Count the end day", inputs: "2026-03-01 → 2026-03-31, end included", result: "31 days · 22 business days" },
+  ],
+  "pay-raise-calculator": [
+    { title: "5% raise on a salary", inputs: "$60,000/yr · 5%", result: "$63,000.00/yr (+$3,000.00)", note: "+$250.00 a month." },
+    { title: "Hourly raise by amount", inputs: "$20.00/hr + $1.50 · 40 h/week", result: "$21.50/hr (7.5%)", note: "$44,720.00 a year at 52 weeks." },
+    { title: "Reverse: what % was it?", inputs: "$52,000 → $55,000", result: "5.77% raise" },
+  ],
+  "time-card-calculator": [
+    { title: "Week with overtime", inputs: "Mon–Fri 8:00–17:00, 30 min break, $20/hr", result: "42:30 (42.50 h) · $875.00 gross", note: "40 regular h + 2.50 OT h at 1.5×." },
+    { title: "Overnight shift", inputs: "22:00–06:30, 30 min break", result: "8:00 (8.00 h)" },
+  ],
+};

@@ -1,37 +1,21 @@
-import Link from "next/link";
-import { CATEGORIES, getRelatedTools } from "@/lib/tools";
+import { ToolCard } from "@/components/ToolCard";
+import { getRelatedToolsV2 } from "@/lib/nav";
 
+/** Max 6: same category first, then Most used to fill. */
 export function RelatedTools({ currentHref }: { currentHref: string }) {
-  const related = getRelatedTools(currentHref);
-
+  const related = getRelatedToolsV2(currentHref);
+  if (related.length === 0) return null;
   return (
-    <section className="mt-16" aria-labelledby="related-heading">
-      <h2
-        id="related-heading"
-        className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted"
-      >
-        Other tools
+    <section id="related" data-section="related" className="mt-12" aria-labelledby="related-heading">
+      <h2 id="related-heading" className="t-h2 text-text">
+        Related tools
       </h2>
-      <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-        {related.map((tool) => {
-          const category = CATEGORIES[tool.category];
-          return (
-            <li key={tool.href}>
-              <Link
-                href={tool.href}
-                className="block h-full rounded-2xl border border-line bg-card p-6 hover:border-mint/30"
-              >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-mint">
-                  {category.name}
-                </p>
-                <p className="mt-3 text-xl font-semibold tracking-tight text-text">
-                  {tool.title}
-                </p>
-                <p className="mt-3 text-sm leading-6 text-muted">{tool.description}</p>
-              </Link>
-            </li>
-          );
-        })}
+      <ul className="card-grid mt-5">
+        {related.map((tool) => (
+          <li key={tool.href}>
+            <ToolCard tool={tool} showCategory headingLevel="p" />
+          </li>
+        ))}
       </ul>
     </section>
   );

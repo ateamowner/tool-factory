@@ -70,3 +70,33 @@ export function searchSite(query: string, catalog: IndexedHit[]): SearchHit[] {
       kind: item.kind,
     }));
 }
+
+/** Category id → display name, plus the short entries the ⌘K palette fetches lazily. */
+export function buildSearchIndex(
+  categories: CategoryRecord,
+  categoryOrder: CategoryId[],
+  tools: Tool[],
+  rankOf: (href: string) => number | null,
+) {
+  const cats = Object.fromEntries(
+    categoryOrder.map((id) => [id, categories[id].name]),
+  ) as Record<string, string>;
+  const items = [
+    ...tools.map((tool) => {
+      const aliases = [tool.keyword, ...tool.aliases].filter(
+        (alias, index, all) =>
+          alias.toLowerCase() !== tool.title.toLowerCase() &&
+          all.findIndex((other) => other.toLowerCase() === alias.toLowerCase()) === index,
+      );
+      return { t: tool.title, h: tool.href, c: tool.category, a: aliases, r: rankOf(tool.href) };
+    }),
+    ...categoryOrder.map((id) => ({
+      t: `${categories[id].name} tools`,
+      h: categories[id].href,
+      c: "hub",
+      a: [id],
+      r: null,
+    })),
+  ];
+  return { cats, items };
+}

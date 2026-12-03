@@ -8,11 +8,14 @@ export function homePageJsonLd({
   siteName,
   siteTagline,
   featured,
+  listName = "Featured tools",
 }: {
   siteOrigin: string;
   siteName: string;
   siteTagline: string;
   featured: { title: string; href: string }[];
+  /** Must equal the visible heading of the strip the list mirrors. */
+  listName?: string;
 }) {
   const siteUrl = `${siteOrigin}/`;
   const organizationId = `${siteOrigin}/#organization`;
@@ -43,7 +46,7 @@ export function homePageJsonLd({
       {
         "@type": "ItemList",
         "@id": `${siteOrigin}/#featured-tools`,
-        name: "Featured tools",
+        name: listName,
         numberOfItems: featured.length,
         itemListElement: featured.map((tool, index) => ({
           "@type": "ListItem",
@@ -84,5 +87,39 @@ export function breadcrumbJsonLd(
       name: item.name,
       item: `${siteUrl}${item.href === "/" ? "" : item.href}`,
     })),
+  };
+}
+
+export const APPLICATION_CATEGORY: Record<string, string> = {
+  finance: "FinanceApplication",
+  seo: "BusinessApplication",
+  dev: "DeveloperApplication",
+  convert: "UtilitiesApplication",
+  home: "HomeApplication",
+  math: "EducationalApplication",
+};
+
+/** One `WebApplication` (+ free `Offer`) per tool page. No ratings or reviews. */
+export function webApplicationJsonLd(
+  tool: { title: string; href: string; category: string },
+  description: string,
+  siteOrigin = "https://ateamkit.com",
+) {
+  const url = `${siteOrigin}${tool.href}`;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": `${url}#webapp`,
+    name: tool.title,
+    url,
+    description,
+    applicationCategory: APPLICATION_CATEGORY[tool.category],
+    operatingSystem: "Any (runs in a web browser)",
+    browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true,
+    inLanguage: "en",
+    isPartOf: { "@id": `${siteOrigin}/#website` },
+    publisher: { "@id": `${siteOrigin}/#organization` },
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   };
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { TileCalculator } from "@/components/tools/TileCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/tile-calculator";
 
@@ -60,37 +57,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Tile Calculator — How Many Tiles & Boxes Do I Need?",
+  title: { absolute: toolTitle(href) },
   description:
     "Free tile calculator. Enter room length and width or square feet, tile size, grout gap, and waste percent to get the number of tiles and boxes for a floor, wall, or backsplash.",
   alternates: { canonical: href },
 };
 
 export default function TileCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Tile Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Tile Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Tiles + boxes</li>
+        <li className="chip inline-flex">Any tile size</li>
+        <li className="chip inline-flex">Grout gap + waste</li>
+        </ul>
+      }
+      tool={<TileCalculator />}
+      howtoHeading={<>How to use the tile calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick length × width or total square feet.</li>
+          <li>Enter the floor or wall size.</li>
+          <li>Enter the tile length and width in inches and the grout gap.</li>
+          <li>Set a waste percent (10% for straight layouts, 15% or more for diagonal).</li>
+          <li>Enter tiles per box from the carton and read the tiles and boxes to buy.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Work out how many tiles and boxes to buy for a floor, shower wall, or
         backsplash. Enter the length and width or the total square feet, the
         tile size, grout gap, and a waste percent. Everything runs in the
         browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Tiles + boxes</li>
-        <li className="chip inline-flex">Any tile size</li>
-        <li className="chip inline-flex">Grout gap + waste</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <TileCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -133,22 +140,6 @@ export default function TileCalculatorPage() {
           counts vary by product; check the carton before you buy.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the tile calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick length × width or total square feet.</li>
-          <li>Enter the floor or wall size.</li>
-          <li>Enter the tile length and width in inches and the grout gap.</li>
-          <li>Set a waste percent (10% for straight layouts, 15% or more for diagonal).</li>
-          <li>Enter tiles per box from the carton and read the tiles and boxes to buy.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

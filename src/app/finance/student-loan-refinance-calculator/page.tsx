@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { StudentLoanRefinanceCalculator } from "@/components/tools/StudentLoanRefinanceCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/student-loan-refinance-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Student Loan Refinance Calculator — Payment, Savings & Break-Even",
+  title: { absolute: toolTitle(href) },
   description:
     "Free student loan refinance calculator. Compare current vs new monthly payment, total interest, estimated savings, and fee break-even. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function StudentLoanRefinanceCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Student Loan Refinance Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Student Loan Refinance Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Payment vs current</li>
+        <li className="chip inline-flex">Estimated savings</li>
+        </ul>
+      }
+      tool={<StudentLoanRefinanceCalculator />}
+      howtoHeading={<>How to use the student loan refinance calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the current loan balance (remaining principal, not the original amount).</li>
+          <li>Enter the current annual interest rate and remaining term in years and months.</li>
+          <li>Enter the new refinance rate and the new term in months.</li>
+          <li>Optionally add origination or closing fees.</li>
+          <li>Read the new payment, total interest, estimated savings vs the current loan, and break-even if fees apply.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Compare your current student loan with a refinance offer — new payment,
         total interest, estimated savings vs the current loan, and fee
         break-even — in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Payment vs current</li>
-        <li className="chip inline-flex">Estimated savings</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <StudentLoanRefinanceCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -158,22 +163,6 @@ export default function StudentLoanRefinanceCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the student loan refinance calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the current loan balance (remaining principal, not the original amount).</li>
-          <li>Enter the current annual interest rate and remaining term in years and months.</li>
-          <li>Enter the new refinance rate and the new term in months.</li>
-          <li>Optionally add origination or closing fees.</li>
-          <li>Read the new payment, total interest, estimated savings vs the current loan, and break-even if fees apply.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

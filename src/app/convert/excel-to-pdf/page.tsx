@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { ExcelToPdfConverter } from "@/components/tools/ExcelToPdfConverter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/excel-to-pdf";
 
@@ -50,36 +47,43 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Excel to PDF Converter — Convert Spreadsheets in Your Browser",
+  title: { absolute: toolTitle(href) },
   description:
     "Free excel to pdf converter. Convert .xlsx and .xls files to PDF in your browser. Batch convert and download locally. No upload, no signup.",
   alternates: { canonical: href },
 };
 
 export default function ExcelToPdfPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Excel to PDF Converter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Excel to PDF Converter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">.xlsx / .xls</li>
+        <li className="chip inline-flex">Batch download</li>
+        </ul>
+      }
+      tool={<ExcelToPdfConverter />}
+      howtoHeading={<>How to use the Excel to PDF converter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose one or more .xlsx or .xls files from your device.</li>
+          <li>Wait while this tab reads each workbook. Nothing is uploaded.</li>
+          <li>Download a PDF for each success, or download all when you converted a batch.</li>
+          <li>If a file is not Excel or will not parse, read the error on that row and try another file.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert Excel spreadsheets to PDF in your browser. Files never leave the
         device — no upload, no account.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">.xlsx / .xls</li>
-        <li className="chip inline-flex">Client-side</li>
-        <li className="chip inline-flex">Batch download</li>
-      </ul>
-
-      <div className="mt-8">
-        <ExcelToPdfConverter />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -134,21 +138,6 @@ export default function ExcelToPdfPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the Excel to PDF converter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose one or more .xlsx or .xls files from your device.</li>
-          <li>Wait while this tab reads each workbook. Nothing is uploaded.</li>
-          <li>Download a PDF for each success, or download all when you converted a batch.</li>
-          <li>If a file is not Excel or will not parse, read the error on that row and try another file.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

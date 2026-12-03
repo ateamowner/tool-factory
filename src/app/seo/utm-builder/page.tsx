@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { UtmBuilder } from "@/components/tools/UtmBuilder";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/seo/utm-builder";
 
@@ -45,35 +42,43 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "UTM Builder — Free UTM Generator, Maker & Link Builder",
+  title: { absolute: toolTitle(href) },
   description:
     "Free UTM builder, UTM generator, and UTM link maker. Add source, medium, campaign, optional fields, presets, and bulk CSV. Copy the final URL. Client-side only.",
   alternates: { canonical: href },
 };
 
 export default function UtmBuilderPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        UTM Builder
-      </h1>
-      <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
-        One UTM generator, UTM maker, and UTM link builder for campaign URLs — including bulk CSV.
-      </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>UTM Builder</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
         <li className="chip inline-flex">Meta ads</li>
         <li className="chip inline-flex">Google ads</li>
         <li className="chip inline-flex">Email</li>
-      </ul>
-
-      <div className="mt-8">
-        <UtmBuilder />
-      </div>
+        </ul>
+      }
+      tool={<UtmBuilder />}
+      howtoHeading={<>How to use the UTM builder</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the destination URL (https is added if you omit the protocol).</li>
+          <li>Fill source, medium, and campaign, or apply a Meta, Google, or email preset.</li>
+          <li>Optionally add term, content, and utm_id. Keep naming rules on unless you need exact casing.</li>
+          <li>Copy the final URL, or paste/upload CSV rows and export the generated links.</li>
+        </ol>
+        </>
+      }
+    >
+      <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
+        One UTM generator, UTM maker, and UTM link builder for campaign URLs — including bulk CSV.
+      </p>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -108,21 +113,6 @@ export default function UtmBuilderPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the UTM builder
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the destination URL (https is added if you omit the protocol).</li>
-          <li>Fill source, medium, and campaign, or apply a Meta, Google, or email preset.</li>
-          <li>Optionally add term, content, and utm_id. Keep naming rules on unless you need exact casing.</li>
-          <li>Copy the final URL, or paste/upload CSV rows and export the generated links.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

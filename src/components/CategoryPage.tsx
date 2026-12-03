@@ -1,9 +1,13 @@
+import { AdPlaceholder } from "@/components/AdSlot";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolCard } from "@/components/ToolCard";
 import { breadcrumbJsonLd } from "@/lib/faq-schema";
 import { getSiteUrl } from "@/lib/site";
 import { CATEGORIES, getToolsByCategory, type CategoryId } from "@/lib/tools";
+
+/** Hub ad only on grids of 12+ tools (avoids ad-heavy small hubs). */
+export const HUB_AD_MIN_TOOLS = 12;
 
 export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
   const category = CATEGORIES[categoryId];
@@ -14,28 +18,36 @@ export function CategoryPage({ categoryId }: { categoryId: CategoryId }) {
   ];
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+    <main id="main" className="page-gutter py-8 sm:py-10">
       <JsonLd data={breadcrumbJsonLd(crumbs, getSiteUrl())} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight text-text sm:text-5xl">
-        {category.name} tools
-      </h1>
-      <p className="mt-4 max-w-2xl text-base leading-7 text-muted">
-        {category.description}
-      </p>
-      <section className="mt-12" aria-labelledby="directory-heading">
-        <h2
-          id="directory-heading"
-          className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted"
-        >
-          Directory
-        </h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {tools.map((tool) => (
-            <ToolCard key={tool.href} tool={tool} featured />
-          ))}
+      <div className="content-col">
+        <Breadcrumbs items={crumbs} />
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <h1 className="t-h1 text-text">{category.name} tools</h1>
+          <span className="chip font-mono">
+            {tools.length}
+            <span className="sr-only">&nbsp;tools</span>
+          </span>
         </div>
-      </section>
+        <p className="prose-col mt-4 text-base leading-7 text-muted">{category.description}</p>
+        <section className="mt-10" aria-labelledby="directory-heading">
+          <h2 id="directory-heading" className="mono-label text-mint">
+            Directory
+          </h2>
+          <ul className="card-grid mt-5">
+            {tools.map((tool) => (
+              <li key={tool.href}>
+                <ToolCard tool={tool} />
+              </li>
+            ))}
+          </ul>
+        </section>
+        {tools.length >= HUB_AD_MIN_TOOLS ? (
+          <div className="mt-12">
+            <AdPlaceholder position="a" size="leader" />
+          </div>
+        ) : null}
+      </div>
     </main>
   );
 }

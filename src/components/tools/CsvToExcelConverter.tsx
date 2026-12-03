@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { FileDropZone } from "@/components/FileDropZone";
+import { useEffect, useId, useMemo, useState } from "react";
 import {
   MAX_PREVIEW_ROWS,
   convertCsvToExcel,
@@ -32,8 +33,6 @@ function downloadXlsx(bytes: Uint8Array, fileName: string) {
 
 export function CsvToExcelConverter() {
   const inputId = useId();
-  const fileId = useId();
-  const fileRef = useRef<HTMLInputElement>(null);
   const [csvText, setCsvText] = useState("");
   const [fileName, setFileName] = useState("data.xlsx");
   const [fileError, setFileError] = useState("");
@@ -71,7 +70,7 @@ export function CsvToExcelConverter() {
     return result.rows.slice(0, MAX_PREVIEW_ROWS + 1);
   }, [result]);
 
-  async function onFileChange(fileList: FileList | null) {
+  async function onFileChange(fileList: File[] | null) {
     const file = fileList?.[0];
     if (!file) return;
     setFileError("");
@@ -82,7 +81,6 @@ export function CsvToExcelConverter() {
     } catch {
       setFileError("Could not read that file in this browser.");
     }
-    if (fileRef.current) fileRef.current.value = "";
   }
 
   return (
@@ -152,19 +150,18 @@ export function CsvToExcelConverter() {
           >
             Clear
           </button>
-          <label className="btn-secondary cursor-pointer" htmlFor={fileId}>
-            Choose .csv
-            <input
-              id={fileId}
-              ref={fileRef}
-              type="file"
-              accept=".csv,text/csv,application/csv,text/plain"
-              className="sr-only"
-              onChange={(event) => onFileChange(event.target.files)}
-            />
-          </label>
         </div>
       </form>
+
+      <FileDropZone
+        onIntent={() => void import("xlsx")}
+        accept=".csv,text/csv,application/csv,text/plain"
+        label="Drop a CSV file here or choose a file"
+        hint="Opens .csv files."
+        buttonLabel="Choose .csv"
+        busy={busy}
+        onFiles={(files) => void onFileChange(files)}
+      />
 
       {fileError ? <p className="text-sm text-danger">{fileError}</p> : null}
 

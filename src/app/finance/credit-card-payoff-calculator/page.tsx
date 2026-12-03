@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CreditCardPayoffCalculator } from "@/components/tools/CreditCardPayoffCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/credit-card-payoff-calculator";
 
@@ -60,23 +57,40 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Credit Card Payoff Calculator — Months & Payment to Be Debt-Free",
+  title: { absolute: toolTitle(href) },
   description:
     "Free credit card payoff calculator. See how many months it takes to pay off a card with a fixed payment, or the payment needed to be debt-free by a target date, with total interest and total paid.",
   alternates: { canonical: href },
 };
 
 export default function CreditCardPayoffCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Credit Card Payoff Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Credit Card Payoff Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Months to payoff</li>
+        <li className="chip inline-flex">Payment for a target date</li>
+        <li className="chip inline-flex">Total interest</li>
+        </ul>
+      }
+      tool={<CreditCardPayoffCalculator />}
+      howtoHeading={<>How to use the credit card payoff calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose Months to pay off or Payment for a goal.</li>
+          <li>Enter your card balance and APR.</li>
+          <li>Enter your monthly payment, or the number of months until you want to be debt-free.</li>
+          <li>Read the payoff time or payment, the debt-free date, total interest, and total paid.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find out how long it will take to pay off a credit card with a fixed
         monthly payment, or how much you need to pay each month to be debt-free
@@ -84,16 +98,6 @@ export default function CreditCardPayoffCalculatorPage() {
         warning if your payment doesn&apos;t cover the monthly interest.
         Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Months to payoff</li>
-        <li className="chip inline-flex">Payment for a target date</li>
-        <li className="chip inline-flex">Total interest</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <CreditCardPayoffCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -143,21 +147,6 @@ export default function CreditCardPayoffCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the credit card payoff calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose Months to pay off or Payment for a goal.</li>
-          <li>Enter your card balance and APR.</li>
-          <li>Enter your monthly payment, or the number of months until you want to be debt-free.</li>
-          <li>Read the payoff time or payment, the debt-free date, total interest, and total paid.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

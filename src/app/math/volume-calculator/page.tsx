@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { VolumeCalculator } from "@/components/tools/VolumeCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/volume-calculator";
 
@@ -65,37 +62,35 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Volume Calculator — Cube, Prism, Cylinder, Sphere, Cone",
+  title: { absolute: toolTitle(href) },
   description:
     "Free volume calculator for a cube, rectangular prism, cylinder, sphere, cone and pyramid. Switch between mm, cm, m, in, ft and yd and see liters, gallons and cubic yards. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function VolumeCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Volume Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Volume Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">6 common shapes</li>
+        <li className="chip inline-flex">mm, cm, m, in, ft, yd</li>
+        <li className="chip inline-flex">Liters and gallons</li>
+        </ul>
+      }
+      tool={<VolumeCalculator />}
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the volume of a cube, rectangular prism, cylinder, sphere, cone or
         pyramid. Choose a unit, enter the dimensions, and this volume calculator
         returns the answer in cubic units plus liters, gallons, cubic feet, cubic
         yards and more. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">6 common shapes</li>
-        <li className="chip inline-flex">mm, cm, m, in, ft, yd</li>
-        <li className="chip inline-flex">Liters and gallons</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <VolumeCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">Volume formulas</h2>
@@ -141,9 +136,6 @@ export default function VolumeCalculatorPage() {
           .
         </p>
       </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { FactoringCalculator } from "@/components/tools/FactoringCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/factoring-calculator";
 
@@ -60,35 +57,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Factoring Calculator — Prime Factorization & All Factors",
+  title: { absolute: toolTitle(href) },
   description:
     "Free factoring calculator. Find the prime factorization of a whole number, list every positive factor, see the factor count, and tell whether the number is prime or composite. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function FactoringCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Factoring Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Factoring Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Prime factorization</li>
+        <li className="chip inline-flex">All positive factors</li>
+        <li className="chip inline-flex">Prime or composite</li>
+        </ul>
+      }
+      tool={<FactoringCalculator />}
+      howtoHeading={<>How to use the factoring calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Type a positive whole number (1 up to 1,000,000,000,000).</li>
+          <li>Read the prime factorization written with × and exponents.</li>
+          <li>Scan the full list of positive factors and the factor count.</li>
+          <li>Check whether the number is prime, composite, or 1.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Factor a whole number into primes, list every positive factor, and see
         whether it is prime or composite. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Prime factorization</li>
-        <li className="chip inline-flex">All positive factors</li>
-        <li className="chip inline-flex">Prime or composite</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <FactoringCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -139,21 +145,6 @@ export default function FactoringCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the factoring calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Type a positive whole number (1 up to 1,000,000,000,000).</li>
-          <li>Read the prime factorization written with × and exponents.</li>
-          <li>Scan the full list of positive factors and the factor count.</li>
-          <li>Check whether the number is prime, composite, or 1.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

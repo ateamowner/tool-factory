@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CsvToExcelConverter } from "@/components/tools/CsvToExcelConverter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/csv-to-excel";
 
@@ -60,37 +57,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "CSV to Excel Converter — Convert CSV to XLSX in Your Browser",
+  title: { absolute: toolTitle(href) },
   description:
     "Free csv to excel converter. Paste CSV or open a .csv file to download an .xlsx spreadsheet in your browser. Quoted fields supported. No upload, no signup.",
   alternates: { canonical: href },
 };
 
 export default function CsvToExcelPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        CSV to Excel Converter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>CSV to Excel Converter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">CSV → Excel</li>
+        <li className="chip inline-flex">.xlsx download</li>
+        </ul>
+      }
+      tool={<CsvToExcelConverter />}
+      howtoHeading={<>How to use the CSV to Excel converter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste CSV into the box, or choose a local .csv file.</li>
+          <li>Confirm the column list and table preview look right.</li>
+          <li>Download the .xlsx file for Excel, Google Sheets, or Numbers.</li>
+          <li>If a cell should contain a comma, wrap it in double quotes in the CSV.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert CSV to Excel (.xlsx) in your browser. Paste comma-separated
         values or open a local .csv file — then download a spreadsheet. Files
         never leave the device.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">CSV → Excel</li>
-        <li className="chip inline-flex">Client-side</li>
-        <li className="chip inline-flex">.xlsx download</li>
-      </ul>
-
-      <div className="mt-8">
-        <CsvToExcelConverter />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -143,21 +147,6 @@ export default function CsvToExcelPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the CSV to Excel converter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste CSV into the box, or choose a local .csv file.</li>
-          <li>Confirm the column list and table preview look right.</li>
-          <li>Download the .xlsx file for Excel, Google Sheets, or Numbers.</li>
-          <li>If a cell should contain a comma, wrap it in double quotes in the CSV.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

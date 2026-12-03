@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { MarginCalculator } from "@/components/tools/MarginCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/margin-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Margin Calculator — Gross Margin %, Profit, Selling Price",
+  title: { absolute: toolTitle(href) },
   description:
     "Free margin calculator. Enter cost and selling price to get gross margin %, profit, and markup, or find the price for a target margin. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function MarginCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Margin Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Margin Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Margin + profit</li>
+        <li className="chip inline-flex">Price from target margin</li>
+        </ul>
+      }
+      tool={<MarginCalculator />}
+      howtoHeading={<>How to use the margin calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose a mode: cost + selling price, or cost + target margin %.</li>
+          <li>Enter your cost for the item or job.</li>
+          <li>Enter the selling price, or the margin % you want (under 100%).</li>
+          <li>Read gross margin %, selling price, profit dollars, and markup %.</li>
+          <li>Remember margin is on price and markup is on cost — they will not match.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Enter cost and selling price to see gross margin %, profit, and markup
         % — or enter cost and a target margin % to get the selling price you
         need. Margin is on selling price; markup is on cost.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Margin + profit</li>
-        <li className="chip inline-flex">Price from target margin</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <MarginCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -131,22 +136,6 @@ export default function MarginCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the margin calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose a mode: cost + selling price, or cost + target margin %.</li>
-          <li>Enter your cost for the item or job.</li>
-          <li>Enter the selling price, or the margin % you want (under 100%).</li>
-          <li>Read gross margin %, selling price, profit dollars, and markup %.</li>
-          <li>Remember margin is on price and markup is on cost — they will not match.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

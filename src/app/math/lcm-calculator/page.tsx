@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { LcmCalculator } from "@/components/tools/LcmCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/lcm-calculator";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "LCM Calculator — Least Common Multiple with Steps",
+  title: { absolute: toolTitle(href) },
   description:
     "Free LCM calculator. Find the least common multiple of 2 to 20 numbers with prime factorization, the GCF method, and listing multiples, step by step. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function LcmCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">LCM Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>LCM Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">2 to 20 numbers</li>
+        <li className="chip inline-flex">Prime factorization</li>
+        <li className="chip inline-flex">Step-by-step work</li>
+        </ul>
+      }
+      tool={<LcmCalculator />}
+      howtoHeading={<>How to use the LCM calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Type two or more whole numbers, separated by commas or spaces.</li>
+          <li>Read the LCM and the GCF in the result panel.</li>
+          <li>Check the prime factorization to see the highest power of each prime.</li>
+          <li>Follow the GCF method steps or the listed multiples to see how the LCM was found.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the least common multiple of two or more whole numbers. See the
         prime factorization, the highest power of each prime, the GCF method
         steps, and the listed multiples. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">2 to 20 numbers</li>
-        <li className="chip inline-flex">Prime factorization</li>
-        <li className="chip inline-flex">Step-by-step work</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <LcmCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -130,21 +136,6 @@ export default function LcmCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the LCM calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Type two or more whole numbers, separated by commas or spaces.</li>
-          <li>Read the LCM and the GCF in the result panel.</li>
-          <li>Check the prime factorization to see the highest power of each prime.</li>
-          <li>Follow the GCF method steps or the listed multiples to see how the LCM was found.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

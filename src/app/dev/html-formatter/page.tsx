@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { HtmlFormatter } from "@/components/tools/HtmlFormatter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/dev/html-formatter";
 
@@ -52,36 +49,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "HTML Formatter — Free Online XML Validator & Beautifier",
+  title: { absolute: toolTitle(href) },
   description:
     "Free HTML formatter. Paste HTML to beautify it with 2 or 4 spaces or tabs, or minify it. Runs in your browser, nothing is uploaded.",
   alternates: { canonical: href },
 };
 
 export default function HtmlFormatterPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        HTML Formatter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>HTML Formatter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Beautify</li>
+        <li className="chip inline-flex">Minify</li>
+        <li className="chip inline-flex">Indent: 2, 4, or tab</li>
+        </ul>
+      }
+      tool={<HtmlFormatter />}
+      howtoHeading={<>How to use the XML formatter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste HTML into the box, or load the sample.</li>
+          <li>Choose Beautify or Minify.</li>
+          <li>Pick 2 spaces, 4 spaces, or a tab for the indent.</li>
+          <li>Copy the result or download it as a .html file.</li>
+          <li>Clear the box when you are done. Nothing is stored.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Paste HTML to beautify or minify it in your browser. Pick 2 spaces, 4
         spaces, or a tab for the indent. Nothing is uploaded.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Beautify</li>
-        <li className="chip inline-flex">Minify</li>
-        <li className="chip inline-flex">Indent: 2, 4, or tab</li>
-      </ul>
-
-      <div className="mt-8">
-        <HtmlFormatter />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -122,22 +128,6 @@ export default function HtmlFormatterPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the XML formatter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste HTML into the box, or load the sample.</li>
-          <li>Choose Beautify or Minify.</li>
-          <li>Pick 2 spaces, 4 spaces, or a tab for the indent.</li>
-          <li>Copy the result or download it as a .html file.</li>
-          <li>Clear the box when you are done. Nothing is stored.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

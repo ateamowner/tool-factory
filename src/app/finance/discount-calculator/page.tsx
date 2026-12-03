@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { DiscountCalculator } from "@/components/tools/DiscountCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/discount-calculator";
 
@@ -60,38 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Discount Calculator — Sale Price, $ Off & Stacked %",
+  title: { absolute: toolTitle(href) },
   description:
     "Free discount calculator. Enter list price and discount % or dollars (or reverse from a sale price) to see the sale price. Stack two percent discounts for the combined effective %. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function DiscountCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Discount Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Discount Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">List → sale price</li>
+        <li className="chip inline-flex">Reverse + stacked %</li>
+        </ul>
+      }
+      tool={<DiscountCalculator />}
+      howtoHeading={<>How to use the discount calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose a mode: list + % off, list + $ off, sale + % off, list + sale, or stacked % off.</li>
+          <li>Enter a list price greater than 0 — or a sale price greater than 0 in reverse mode.</li>
+          <li>Enter the matching discount percent, dollars off, sale price, or two stacked percents.</li>
+          <li>Read sale price (or original), discount dollars, and discount percent.</li>
+          <li>In stacked mode, remember the second percent applies to the remaining price, not the original.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Turn a list price and a discount percent or dollars off into the sale
         price — or reverse from a sale price to the original. Stack two sequential
         percent discounts to see the combined effective %. Everything runs in the
         browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">List → sale price</li>
-        <li className="chip inline-flex">Reverse + stacked %</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <DiscountCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -142,22 +147,6 @@ export default function DiscountCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the discount calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose a mode: list + % off, list + $ off, sale + % off, list + sale, or stacked % off.</li>
-          <li>Enter a list price greater than 0 — or a sale price greater than 0 in reverse mode.</li>
-          <li>Enter the matching discount percent, dollars off, sale price, or two stacked percents.</li>
-          <li>Read sale price (or original), discount dollars, and discount percent.</li>
-          <li>In stacked mode, remember the second percent applies to the remaining price, not the original.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

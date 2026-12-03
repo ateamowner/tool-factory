@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { ConfidenceIntervalCalculator } from "@/components/tools/ConfidenceIntervalCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/confidence-interval-calculator";
 
@@ -65,21 +62,29 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Confidence Interval Calculator — Mean & Proportion, 90/95/99%",
+  title: { absolute: toolTitle(href) },
   description:
     "Free confidence interval calculator for a mean (z or t) and a proportion. Choose 90%, 95%, 99% or a custom level and see the margin of error, critical value and interval. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function ConfidenceIntervalCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Confidence Interval Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Confidence Interval Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Mean (z or t)</li>
+        <li className="chip inline-flex">Proportion with Wilson</li>
+        <li className="chip inline-flex">90 / 95 / 99% presets</li>
+        </ul>
+      }
+      tool={<ConfidenceIntervalCalculator />}
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find a confidence interval for a population mean or a proportion. Enter
         your sample statistics, pick 90%, 95%, 99% or a custom confidence level,
@@ -87,16 +92,6 @@ export default function ConfidenceIntervalCalculatorPage() {
         of error, the standard error and the critical value. Everything runs in
         the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Mean (z or t)</li>
-        <li className="chip inline-flex">Proportion with Wilson</li>
-        <li className="chip inline-flex">90 / 95 / 99% presets</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <ConfidenceIntervalCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">Confidence interval formulas</h2>
@@ -135,9 +130,6 @@ export default function ConfidenceIntervalCalculatorPage() {
           .
         </p>
       </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

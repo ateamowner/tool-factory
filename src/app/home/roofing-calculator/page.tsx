@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RoofingCalculator } from "@/components/tools/RoofingCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { type FaqItem } from "@/lib/faq-schema";
 import { PITCH_PRESETS, formatFactor, pitchFactorFromRise } from "@/lib/roofing";
-import { getSiteUrl } from "@/lib/site";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/roofing-calculator";
 
@@ -61,38 +58,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Roofing Calculator — Area, Squares & Waste",
+  title: { absolute: toolTitle(href) },
   description:
     "Free roofing calculator for roof surface area, roofing squares, and waste. Enter length × width or plan area, an optional pitch or pitch factor, and an optional price per square. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RoofingCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Roofing Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Roofing Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Pitch factor</li>
+        <li className="chip inline-flex">1 square = 100 sq ft</li>
+        <li className="chip inline-flex">Educational only</li>
+        </ul>
+      }
+      tool={<RoofingCalculator />}
+      howtoHeading={<>How to use the roofing calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter length and width in feet, or switch to a plan area in square feet.</li>
+          <li>Pick a common pitch (flat, 4/12, 6/12, 8/12, or 12/12), a custom rise/12, or a pitch factor.</li>
+          <li>Leave waste at 10%, or type another percent from 0 to 100.</li>
+          <li>Leave price per square blank, or type your own price if you want a material cost.</li>
+          <li>Read roof surface area, squares, and adjusted squares. Cost appears only after a price is entered.</li>
+          <li>Remember surface ≈ plan × √(1 + (rise / 12)²), and 1 square = 100 sq ft.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate roof surface area, roofing squares, and squares with waste.
         Enter length and width or a plan area, then an optional pitch. Price
         per square stays blank unless you type one. Everything runs in the
         browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Pitch factor</li>
-        <li className="chip inline-flex">1 square = 100 sq ft</li>
-        <li className="chip inline-flex">Educational only</li>
-      </ul>
-
-      <div className="mt-8">
-        <RoofingCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -110,7 +117,7 @@ export default function RoofingCalculatorPage() {
           1,341.6 sq ft, or about 13.42 squares before waste and about 14.76
           squares at 10% waste.
         </p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Pitch multiplier table">
           <table className="min-w-full text-left text-sm">
             <caption className="mb-2 text-left text-base text-text">
               Pitch multiplier table
@@ -184,23 +191,6 @@ export default function RoofingCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the roofing calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter length and width in feet, or switch to a plan area in square feet.</li>
-          <li>Pick a common pitch (flat, 4/12, 6/12, 8/12, or 12/12), a custom rise/12, or a pitch factor.</li>
-          <li>Leave waste at 10%, or type another percent from 0 to 100.</li>
-          <li>Leave price per square blank, or type your own price if you want a material cost.</li>
-          <li>Read roof surface area, squares, and adjusted squares. Cost appears only after a price is entered.</li>
-          <li>Remember surface ≈ plan × √(1 + (rise / 12)²), and 1 square = 100 sq ft.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

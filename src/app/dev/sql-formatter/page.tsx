@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SqlFormatter } from "@/components/tools/SqlFormatter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/dev/sql-formatter";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "SQL Formatter — Free Online SQL Pretty Printer",
+  title: { absolute: toolTitle(href) },
   description:
     "Free SQL formatter. Paste a query to pretty-print with indentation, then copy the formatted SQL. Generic SQL in your browser — nothing uploaded.",
   alternates: { canonical: href },
 };
 
 export default function SqlFormatterPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        SQL Formatter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>SQL Formatter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Pretty-print</li>
+        <li className="chip inline-flex">Generic SQL</li>
+        <li className="chip inline-flex">Copy result</li>
+        </ul>
+      }
+      tool={<SqlFormatter />}
+      howtoHeading={<>How to use the SQL formatter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste a query into the SQL box, or load the sample.</li>
+          <li>Read the pretty-printed output with indented clauses.</li>
+          <li>Optionally press Format to replace the input with that output.</li>
+          <li>Copy the formatted SQL into an editor, ticket, or client.</li>
+          <li>Clear the box when you are done. Nothing is stored.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Paste SQL and pretty-print it in your browser — indentation, uppercase
         keywords, and a copyable result. Nothing is uploaded.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Pretty-print</li>
-        <li className="chip inline-flex">Generic SQL</li>
-        <li className="chip inline-flex">Copy result</li>
-      </ul>
-
-      <div className="mt-8">
-        <SqlFormatter />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -139,22 +145,6 @@ export default function SqlFormatterPage() {
           hubs.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the SQL formatter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste a query into the SQL box, or load the sample.</li>
-          <li>Read the pretty-printed output with indented clauses.</li>
-          <li>Optionally press Format to replace the input with that output.</li>
-          <li>Copy the formatted SQL into an editor, ticket, or client.</li>
-          <li>Clear the box when you are done. Nothing is stored.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

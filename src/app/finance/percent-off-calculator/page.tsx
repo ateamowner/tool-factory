@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PercentOffCalculator } from "@/components/tools/PercentOffCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
 import { formatPercent, formatUsd } from "@/lib/percent-off";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 import {
   PERCENT_OFF_REVERSE_EXAMPLE,
   percentOffFaqs as faqs,
@@ -14,7 +11,6 @@ import {
   percentOffSingleResults,
   percentOffStackedResults,
 } from "@/lib/percent-off-content";
-import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/percent-off-calculator";
 
@@ -25,40 +21,49 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Percent Off Calculator — Discount Amount & Sale Price",
+  title: { absolute: toolTitle(href) },
   description:
     "Free percent off calculator. Enter original price and percent off (or sale price or dollars off) to see the discount amount and final price. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function PercentOffCalculatorPage() {
-  const siteUrl = getSiteUrl();
   const singles = percentOffSingleResults();
   const reverse = percentOffReverseResult();
   const stackedExamples = percentOffStackedResults();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Percent Off Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Percent Off Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Discount + sale price</li>
+        <li className="chip inline-flex">Price, %, or $ off</li>
+        </ul>
+      }
+      tool={<PercentOffCalculator />}
+      howtoHeading={<>How to use the percent off calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose a mode: original + % off, original + sale price, or original + $ off.</li>
+          <li>Enter an original price greater than 0.</li>
+          <li>Enter the matching second number for that mode (percent off, sale price, or dollars off).</li>
+          <li>Read sale price, discount dollars, and percent off.</li>
+          <li>Remember percent off is on the original price. For back-to-back discounts use Stacked % off; tax is not included.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Turn an original price and a percent off into the discount amount and
         sale price — or start from the sale price or dollars off to see the
         matching percent. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Discount + sale price</li>
-        <li className="chip inline-flex">Price, %, or $ off</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <PercentOffCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -134,7 +139,7 @@ export default function PercentOffCalculatorPage() {
                 Stacked example {index + 1}: {example.title}
               </h3>
               <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
-              <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+              <div className="mt-3 overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label={`Step-by-step stacked discount for ${example.title}`}>
                 <table className="w-full min-w-[26rem] text-left text-sm">
                   <caption className="sr-only">Step-by-step stacked discount for {example.title}</caption>
                   <thead className="text-xs text-muted">
@@ -197,22 +202,6 @@ export default function PercentOffCalculatorPage() {
           </article>
         </div>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the percent off calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose a mode: original + % off, original + sale price, or original + $ off.</li>
-          <li>Enter an original price greater than 0.</li>
-          <li>Enter the matching second number for that mode (percent off, sale price, or dollars off).</li>
-          <li>Read sale price, discount dollars, and percent off.</li>
-          <li>Remember percent off is on the original price. For back-to-back discounts use Stacked % off; tax is not included.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

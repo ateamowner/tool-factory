@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { VatNumberValidator } from "@/components/tools/VatNumberValidator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/vat-number-validator";
 
@@ -55,37 +52,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "VAT Number Validator — Free EU VAT Number Checker",
+  title: { absolute: toolTitle(href) },
   description:
     "Free VAT number validator and VAT number checker. Check EU VAT ID format and public check digits in your browser — not a VIES lookup, nothing uploaded.",
   alternates: { canonical: href },
 };
 
 export default function VatNumberValidatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        VAT Number Validator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>VAT Number Validator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">EU + GB format</li>
+        <li className="chip inline-flex">Check digits</li>
+        </ul>
+      }
+      tool={<VatNumberValidator />}
+      howtoHeading={<>How to use the VAT number validator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste a VAT number with or without the country prefix.</li>
+          <li>Optionally choose an EU country, XI, or legacy GB if the prefix is missing.</li>
+          <li>Read valid or invalid, the country, the normalized ID, and the reason.</li>
+          <li>Copy the normalized ID if you want a clean version without spaces.</li>
+          <li>Do not treat a valid format as proof the number is active in VIES.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Check an EU VAT ID for country, length, pattern, and public check
         digits. The same page is the VAT number checker — format only, not a
         registration lookup.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">EU + GB format</li>
-        <li className="chip inline-flex">Check digits</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <VatNumberValidator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -128,22 +133,6 @@ export default function VatNumberValidatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the VAT number validator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste a VAT number with or without the country prefix.</li>
-          <li>Optionally choose an EU country, XI, or legacy GB if the prefix is missing.</li>
-          <li>Read valid or invalid, the country, the normalized ID, and the reason.</li>
-          <li>Copy the normalized ID if you want a clean version without spaces.</li>
-          <li>Do not treat a valid format as proof the number is active in VIES.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

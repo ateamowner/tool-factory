@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { StandardDeviationCalculator } from "@/components/tools/StandardDeviationCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/standard-deviation-calculator";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Standard Deviation Calculator — Sample & Population",
+  title: { absolute: toolTitle(href) },
   description:
     "Free standard deviation calculator. Paste a list of numbers to get sample and population standard deviation, variance, mean, sum, and count with step-by-step work. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function StandardDeviationCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Standard Deviation Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Standard Deviation Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Sample &amp; population</li>
+        <li className="chip inline-flex">Variance &amp; mean</li>
+        <li className="chip inline-flex">Step-by-step work</li>
+        </ul>
+      }
+      tool={<StandardDeviationCalculator />}
+      howtoHeading={<>How to use the standard deviation calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Type or paste your numbers, separated by commas, spaces, or new lines.</li>
+          <li>Read the sample and population standard deviation in the result panel.</li>
+          <li>Check the count, sum, mean, and both variances.</li>
+          <li>Follow the step-by-step work to see each squared deviation and how the totals were found.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Paste a list of numbers to find the sample and population standard
         deviation, variance, mean, sum, and count, with every step shown.
         Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Sample &amp; population</li>
-        <li className="chip inline-flex">Variance &amp; mean</li>
-        <li className="chip inline-flex">Step-by-step work</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <StandardDeviationCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -152,21 +158,6 @@ export default function StandardDeviationCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the standard deviation calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Type or paste your numbers, separated by commas, spaces, or new lines.</li>
-          <li>Read the sample and population standard deviation in the result panel.</li>
-          <li>Check the count, sum, mean, and both variances.</li>
-          <li>Follow the step-by-step work to see each squared deviation and how the totals were found.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

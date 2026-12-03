@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { StandardFormCalculator } from "@/components/tools/StandardFormCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/standard-form-calculator";
 
@@ -60,21 +57,30 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Standard Form Calculator — Ax + By = C and a × 10ⁿ",
+  title: { absolute: toolTitle(href) },
   description:
     "Free standard form calculator. Convert slope-intercept or point-slope form to Ax + By = C with steps, or write a number in standard form a × 10ⁿ. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function StandardFormCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Standard Form Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Standard Form Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Slope-intercept to Ax + By = C</li>
+        <li className="chip inline-flex">Point-slope to Ax + By = C</li>
+        <li className="chip inline-flex">Fractions and decimals</li>
+        <li className="chip inline-flex">Number to a × 10ⁿ</li>
+        </ul>
+      }
+      tool={<StandardFormCalculator />}
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Write a line in standard form, Ax + By = C. Enter a slope and
         y-intercept or a slope and a point, and this standard form calculator
@@ -82,17 +88,6 @@ export default function StandardFormCalculatorPage() {
         tab writes an ordinary number in standard form, a × 10ⁿ. Everything runs
         in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Slope-intercept to Ax + By = C</li>
-        <li className="chip inline-flex">Point-slope to Ax + By = C</li>
-        <li className="chip inline-flex">Fractions and decimals</li>
-        <li className="chip inline-flex">Number to a × 10ⁿ</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <StandardFormCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">How to convert to standard form</h2>
@@ -131,9 +126,6 @@ export default function StandardFormCalculatorPage() {
           .
         </p>
       </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

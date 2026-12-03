@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { TipCalculator } from "@/components/tools/TipCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/tip-calculator";
 
@@ -60,38 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Tip Calculator — Split the Bill & Tip Per Person",
+  title: { absolute: toolTitle(href) },
   description:
     "Free tip calculator. Enter the bill, pick 15%, 18%, 20%, 25%, or a custom tip, and split it between any number of people. See the tip, total, and per-person amount, with optional round up. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function TipCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Tip Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Tip Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">15 / 18 / 20 / 25% presets</li>
+        <li className="chip inline-flex">Split the bill</li>
+        </ul>
+      }
+      tool={<TipCalculator />}
+      howtoHeading={<>How to use the tip calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the bill amount, before or after tax.</li>
+          <li>Pick a 15%, 18%, 20%, or 25% tip, or choose Custom and type your own.</li>
+          <li>Enter the number of people splitting the check (1 if you are paying alone).</li>
+          <li>Optional: round the total or each person&apos;s share up to a whole dollar.</li>
+          <li>Read the tip amount, total with tip, and per-person amounts.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Work out the tip and total for any bill. Pick a 15%, 18%, 20%, or 25%
         tip or enter your own, split the check between any number of people,
         and optionally round up to a whole dollar. Everything runs in the
         browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">15 / 18 / 20 / 25% presets</li>
-        <li className="chip inline-flex">Split the bill</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <TipCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -135,22 +140,6 @@ export default function TipCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the tip calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the bill amount, before or after tax.</li>
-          <li>Pick a 15%, 18%, 20%, or 25% tip, or choose Custom and type your own.</li>
-          <li>Enter the number of people splitting the check (1 if you are paying alone).</li>
-          <li>Optional: round the total or each person&apos;s share up to a whole dollar.</li>
-          <li>Read the tip amount, total with tip, and per-person amounts.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

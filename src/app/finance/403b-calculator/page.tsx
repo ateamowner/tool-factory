@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { FourOhThreeBCalculator } from "@/components/tools/FourOhThreeBCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/403b-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "403b Calculator — Contribution, Match & Retirement Balance",
+  title: { absolute: toolTitle(href) },
   description:
     "Free 403b calculator. Estimate employee contributions, employer match, and projected retirement balance. Runs in your browser — nothing is uploaded.",
   alternates: { canonical: href },
 };
 
 export default function FourOhThreeBCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        403b Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>403b Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Contribution + match</li>
+        <li className="chip inline-flex">Retirement balance</li>
+        </ul>
+      }
+      tool={<FourOhThreeBCalculator />}
+      howtoHeading={<>How to use the 403b calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter your current age, target retirement age, and current 403(b) balance.</li>
+          <li>Add annual salary and an employee contribution percent, or a flat dollar amount.</li>
+          <li>Optionally enter employer match percent and the salary-percent cap it applies to.</li>
+          <li>Set an expected annual return and, if you want, an annual salary raise.</li>
+          <li>Read the projected balance, contribution totals, growth, and the optional year-by-year table.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate 403(b) employee contributions, optional employer match, and a
         projected balance at retirement. Limits are labeled 2026 estimates, not
         tax advice.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Contribution + match</li>
-        <li className="chip inline-flex">Retirement balance</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <FourOhThreeBCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -134,22 +139,6 @@ export default function FourOhThreeBCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the 403b calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter your current age, target retirement age, and current 403(b) balance.</li>
-          <li>Add annual salary and an employee contribution percent, or a flat dollar amount.</li>
-          <li>Optionally enter employer match percent and the salary-percent cap it applies to.</li>
-          <li>Set an expected annual return and, if you want, an annual salary raise.</li>
-          <li>Read the projected balance, contribution totals, growth, and the optional year-by-year table.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

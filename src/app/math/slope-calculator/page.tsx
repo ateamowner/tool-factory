@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SlopeCalculator } from "@/components/tools/SlopeCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/slope-calculator";
 
@@ -60,35 +57,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Slope Calculator — Find Slope From Two Points",
+  title: { absolute: toolTitle(href) },
   description:
     "Free slope calculator. Find the slope from two points with rise over run, angle in degrees, y-intercept, and point-slope form. Handles vertical and horizontal lines. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function SlopeCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Slope Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Slope Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Two points → slope</li>
+        <li className="chip inline-flex">Rise / run &amp; angle</li>
+        <li className="chip inline-flex">Vertical &amp; horizontal</li>
+        </ul>
+      }
+      tool={<SlopeCalculator />}
+      howtoHeading={<>How to use the slope calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the coordinates of the first point (x₁, y₁).</li>
+          <li>Enter the coordinates of the second point (x₂, y₂).</li>
+          <li>Read the slope, rise, run, angle, y-intercept, and equation.</li>
+          <li>If the points share an x-value, the result shows an undefined (vertical) slope.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the slope between two points, plus rise, run, angle, y-intercept,
         and the line equation. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Two points → slope</li>
-        <li className="chip inline-flex">Rise / run &amp; angle</li>
-        <li className="chip inline-flex">Vertical &amp; horizontal</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <SlopeCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -159,21 +165,6 @@ export default function SlopeCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the slope calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the coordinates of the first point (x₁, y₁).</li>
-          <li>Enter the coordinates of the second point (x₂, y₂).</li>
-          <li>Read the slope, rise, run, angle, y-intercept, and equation.</li>
-          <li>If the points share an x-value, the result shows an undefined (vertical) slope.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

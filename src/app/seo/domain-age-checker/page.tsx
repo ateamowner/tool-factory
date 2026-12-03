@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { DomainAgeChecker } from "@/components/tools/DomainAgeChecker";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/seo/domain-age-checker";
 
@@ -55,37 +52,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Domain Age Checker — Free Website & WHOIS Age Lookup",
+  title: { absolute: toolTitle(href) },
   description:
     "Free domain age checker. Look up registration date, domain age, registrar, and expiration from public RDAP in your browser, or paste WHOIS text. Nothing uploaded.",
   alternates: { canonical: href },
 };
 
 export default function DomainAgeCheckerPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Domain Age Checker
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Domain Age Checker</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">RDAP lookup</li>
+        <li className="chip inline-flex">WHOIS paste</li>
+        <li className="chip inline-flex">Years / months / days</li>
+        </ul>
+      }
+      tool={<DomainAgeChecker />}
+      howtoHeading={<>How to use the domain age checker</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter a domain. Protocol, path, and www are stripped as needed.</li>
+          <li>Click Validate to query a public RDAP endpoint from this browser.</li>
+          <li>Read the registration date, age, registrar, and expiration when present.</li>
+          <li>If RDAP is blocked or empty, paste WHOIS or RDAP text and parse it locally.</li>
+          <li>Do not treat domain age as proof of site quality or launch date.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Check domain age from a registration date — the same page is the
         website age checker and WHOIS age lookup. Public RDAP in the browser,
         or paste a record if the lookup is blocked.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">RDAP lookup</li>
-        <li className="chip inline-flex">WHOIS paste</li>
-        <li className="chip inline-flex">Years / months / days</li>
-      </ul>
-
-      <div className="mt-8">
-        <DomainAgeChecker />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -126,22 +132,6 @@ export default function DomainAgeCheckerPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the domain age checker
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter a domain. Protocol, path, and www are stripped as needed.</li>
-          <li>Click Validate to query a public RDAP endpoint from this browser.</li>
-          <li>Read the registration date, age, registrar, and expiration when present.</li>
-          <li>If RDAP is blocked or empty, paste WHOIS or RDAP text and parse it locally.</li>
-          <li>Do not treat domain age as proof of site quality or launch date.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

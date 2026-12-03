@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SquareFootageCalculator } from "@/components/tools/SquareFootageCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/square-footage-calculator";
 
@@ -60,37 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Square Footage Calculator — Area of Rooms & Shapes in Feet",
+  title: { absolute: toolTitle(href) },
   description:
     "Free square footage calculator. Enter feet and inches for rectangles, L-shaped rooms, triangles, and circles, add several rooms, and get sq ft, sq yd, and sq m. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function SquareFootageCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Square Footage Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Square Footage Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Feet and inches</li>
+        <li className="chip inline-flex">4 shapes</li>
+        <li className="chip inline-flex">Multiple rooms</li>
+        </ul>
+      }
+      tool={<SquareFootageCalculator />}
+      howtoHeading={<>How to use the square footage calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick the shape of the room or area: rectangle, L-shape, triangle, or circle.</li>
+          <li>Enter each measurement in feet and inches. Leave a box blank if it is 0.</li>
+          <li>Set a quantity if you have several identical rooms.</li>
+          <li>Add another room or area to include more spaces in the total.</li>
+          <li>Optionally add a waste percent for flooring, tile, or sod.</li>
+          <li>Read the total in square feet, square yards, square meters, and square inches.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the area of a room or space in square feet. Enter lengths in feet
         and inches for a rectangle, an L-shaped room, a triangle, or a circle,
         add as many rooms as you need, and see the total in square feet, square
         yards, and square meters. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Feet and inches</li>
-        <li className="chip inline-flex">4 shapes</li>
-        <li className="chip inline-flex">Multiple rooms</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <SquareFootageCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -166,23 +174,6 @@ export default function SquareFootageCalculatorPage() {
           your supplier before ordering materials.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the square footage calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick the shape of the room or area: rectangle, L-shape, triangle, or circle.</li>
-          <li>Enter each measurement in feet and inches. Leave a box blank if it is 0.</li>
-          <li>Set a quantity if you have several identical rooms.</li>
-          <li>Add another room or area to include more spaces in the total.</li>
-          <li>Optionally add a waste percent for flooring, tile, or sod.</li>
-          <li>Read the total in square feet, square yards, square meters, and square inches.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

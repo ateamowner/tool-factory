@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PaycheckCalculatorHourly } from "@/components/tools/PaycheckCalculatorHourly";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/paycheck-calculator-hourly";
 
@@ -50,36 +47,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Paycheck Calculator Hourly — Gross Pay Per Paycheck",
+  title: { absolute: toolTitle(href) },
   description:
     "Free paycheck calculator hourly for weekly, biweekly, semimonthly, or monthly pay. Enter hourly rate or salary and hours to see gross pay per paycheck, week, month, and year. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function PaycheckCalculatorHourlyPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Paycheck Calculator Hourly
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Paycheck Calculator Hourly</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Hourly or salary</li>
+        <li className="chip inline-flex">Gross / pre-tax</li>
+        <li className="chip inline-flex">Optional overtime</li>
+        </ul>
+      }
+      tool={<PaycheckCalculatorHourly />}
+      howtoHeading={<>How to use the paycheck calculator hourly</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose hourly or salary.</li>
+          <li>Enter your hourly rate, or your annual salary.</li>
+          <li>Set hours per week and your pay frequency.</li>
+          <li>Optionally count hours over 40 as overtime at 1.5×.</li>
+          <li>Read gross pay per paycheck, weekly, monthly, and annual.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Turn an hourly rate or annual salary into gross pay per paycheck, week,
         month, and year.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Hourly or salary</li>
-        <li className="chip inline-flex">Gross / pre-tax</li>
-        <li className="chip inline-flex">Optional overtime</li>
-      </ul>
-
-      <div className="mt-8">
-        <PaycheckCalculatorHourly />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -124,22 +130,6 @@ export default function PaycheckCalculatorHourlyPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the paycheck calculator hourly
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose hourly or salary.</li>
-          <li>Enter your hourly rate, or your annual salary.</li>
-          <li>Set hours per week and your pay frequency.</li>
-          <li>Optionally count hours over 40 as overtime at 1.5×.</li>
-          <li>Read gross pay per paycheck, weekly, monthly, and annual.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

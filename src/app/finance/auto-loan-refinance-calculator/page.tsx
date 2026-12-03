@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { AutoLoanRefinanceCalculator } from "@/components/tools/AutoLoanRefinanceCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/auto-loan-refinance-calculator";
 
@@ -55,37 +52,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Refinance Calculator Auto Loan — Payment, Savings & Break-Even",
+  title: { absolute: toolTitle(href) },
   description:
     "Free refinance calculator auto loan. Compare current vs new monthly payment, total interest, fees break-even, and total cost. Optional extra payment. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function AutoLoanRefinanceCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Refinance Calculator Auto Loan
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Refinance Calculator Auto Loan</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Payment vs current</li>
+        <li className="chip inline-flex">Fee break-even</li>
+        </ul>
+      }
+      tool={<AutoLoanRefinanceCalculator />}
+      howtoHeading={<>How to use the refinance calculator auto loan</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the current loan balance (remaining principal, not the original amount).</li>
+          <li>Enter the current annual interest rate and remaining term in years and months.</li>
+          <li>Enter the new refinance rate and the new term in months.</li>
+          <li>Optionally add fees or closing costs, and an extra monthly payment.</li>
+          <li>Read the new payment, monthly savings, interest, break-even, and total cost.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Compare your current car loan with a refinance offer — new payment,
         monthly savings, interest, fee break-even, and total cost — in the
         browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Payment vs current</li>
-        <li className="chip inline-flex">Fee break-even</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <AutoLoanRefinanceCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -146,22 +151,6 @@ export default function AutoLoanRefinanceCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the refinance calculator auto loan
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the current loan balance (remaining principal, not the original amount).</li>
-          <li>Enter the current annual interest rate and remaining term in years and months.</li>
-          <li>Enter the new refinance rate and the new term in months.</li>
-          <li>Optionally add fees or closing costs, and an extra monthly payment.</li>
-          <li>Read the new payment, monthly savings, interest, break-even, and total cost.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

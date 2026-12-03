@@ -1,5 +1,6 @@
 "use client";
 
+import { FileDropZone } from "@/components/FileDropZone";
 import { useEffect, useId, useRef, useState } from "react";
 import {
   DECODE_ERROR,
@@ -81,13 +82,10 @@ async function convertPngFileToJpg(file: File): Promise<Blob> {
 }
 
 export function PngToJpgConverter() {
-  const inputId = useId();
   const statusId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
   const urlsRef = useRef<string[]>([]);
   const [rows, setRows] = useState<ConversionRow[]>([]);
   const [busy, setBusy] = useState(false);
-  const [dragOver, setDragOver] = useState(false);
   const [formError, setFormError] = useState("");
 
   useEffect(() => {
@@ -164,7 +162,6 @@ export function PngToJpgConverter() {
     }
 
     setBusy(false);
-    if (inputRef.current) inputRef.current.value = "";
   }
 
   const doneRows = rows.filter((row) => row.status === "done" && row.url);
@@ -172,42 +169,16 @@ export function PngToJpgConverter() {
 
   return (
     <div className="space-y-5 rounded-2xl border border-line bg-card p-4 sm:p-6">
-      <div
-        className={`rounded-2xl border border-dashed px-4 py-8 text-center sm:px-6 ${
-          dragOver ? "border-mint/60 bg-mint/5" : "border-line"
-        }`}
-        onDragOver={(event) => {
-          event.preventDefault();
-          setDragOver(true);
-        }}
-        onDragLeave={() => setDragOver(false)}
-        onDrop={(event) => {
-          event.preventDefault();
-          setDragOver(false);
-          void convertFiles(event.dataTransfer.files);
-        }}
-      >
-        <p className="text-sm text-muted">
-          Select one or more .png files. Conversion runs in this tab — images
-          are not uploaded.
-        </p>
-        <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <label htmlFor={inputId} className="btn-primary cursor-pointer">
-            Choose PNG files
-          </label>
-          <input
-            id={inputId}
-            ref={inputRef}
-            type="file"
-            accept=".png,.PNG,image/png"
-            multiple
-            className="sr-only"
-            onChange={(event) => {
-              if (event.target.files) void convertFiles(event.target.files);
-            }}
-          />
-        </div>
-      </div>
+      <FileDropZone
+        accept=".png,.PNG,image/png"
+        multiple
+        validateType={false}
+        label="Drop PNG files here or choose files"
+        hint="Select one or more .png files. Conversion runs in this tab — images are not uploaded."
+        buttonLabel="Choose PNG files"
+        busy={busy}
+        onFiles={(files) => void convertFiles(files)}
+      />
 
       <div id={statusId} aria-live="polite" className="min-h-5 text-sm">
         {formError ? <p className="text-danger">{formError}</p> : null}

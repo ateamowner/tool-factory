@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { MortgageRecastCalculator } from "@/components/tools/MortgageRecastCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
 import { formatPercent, formatUsd } from "@/lib/future-value";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 import {
   RECAST_CLUSTER_LINKS,
   RECAST_COMPARISON_BASE,
@@ -14,7 +11,6 @@ import {
   recastFaqs as faqs,
   recastWorkedExampleResults,
 } from "@/lib/mortgage-recast-content";
-import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/mortgage-recast-calculator";
 
@@ -25,38 +21,48 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Mortgage Recast Calculator — New Payment & Interest Savings",
+  title: { absolute: toolTitle(href) },
   description:
     "Free mortgage recast calculator for a lump-sum principal payment. See the new monthly payment, payment drop, and interest savings with the same remaining term — not a refinance. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function MortgageRecastCalculatorPage() {
-  const siteUrl = getSiteUrl();
   const examples = recastWorkedExampleResults();
   const comparison = recastComparisonRows();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Mortgage Recast Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Mortgage Recast Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Lump-sum recast</li>
+        <li className="chip inline-flex">Same remaining term</li>
+        <li className="chip inline-flex">Not a refinance</li>
+        </ul>
+      }
+      tool={<MortgageRecastCalculator />}
+      howtoHeading={<>How to use the mortgage recast calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the remaining loan balance (current principal, not the original amount).</li>
+          <li>Enter the annual interest rate on the existing loan.</li>
+          <li>Set the remaining term in years and extra months.</li>
+          <li>Enter the lump-sum amount you would apply to principal.</li>
+          <li>Read the new monthly payment, payment drop, and interest savings.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Apply a lump-sum principal payment, keep the remaining term, and see the
         new monthly payment, payment drop, and interest savings.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Lump-sum recast</li>
-        <li className="chip inline-flex">Same remaining term</li>
-        <li className="chip inline-flex">Not a refinance</li>
-      </ul>
-
-      <div className="mt-8">
-        <MortgageRecastCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -144,7 +150,7 @@ export default function MortgageRecastCalculatorPage() {
           {RECAST_COMPARISON_BASE.remainingYears} years left. The payment drop is the same
           share of the payment as the lump sum is of the balance.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label="Recast results for different lump sums on one loan">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <caption className="sr-only">Recast results for different lump sums on one loan</caption>
             <thead className="bg-card text-xs text-muted">
@@ -189,22 +195,6 @@ export default function MortgageRecastCalculatorPage() {
           ))}
         </ul>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the mortgage recast calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the remaining loan balance (current principal, not the original amount).</li>
-          <li>Enter the annual interest rate on the existing loan.</li>
-          <li>Set the remaining term in years and extra months.</li>
-          <li>Enter the lump-sum amount you would apply to principal.</li>
-          <li>Read the new monthly payment, payment drop, and interest savings.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

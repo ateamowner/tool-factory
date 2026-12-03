@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { LogCalculator } from "@/components/tools/LogCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/log-calculator";
 
@@ -60,38 +57,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Log Calculator — Log, Natural Log (ln) & Antilog With Steps",
+  title: { absolute: toolTitle(href) },
   description:
     "Free log calculator. Find the logarithm of any number in base 10, base e (natural log, ln) or any custom base, plus the antilog, with change of base steps written out. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function LogCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Log Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Log Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Log base 10</li>
+        <li className="chip inline-flex">Natural log (ln)</li>
+        <li className="chip inline-flex">Any custom base</li>
+        <li className="chip inline-flex">Antilog</li>
+        </ul>
+      }
+      tool={<LogCalculator />}
+      howtoHeading={<>How to use the log calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick Logarithm or Antilog.</li>
+          <li>Choose Base 10 (log), Base e (ln) or Base 2, or type any other base.</li>
+          <li>Enter the number (it must be positive for a log) or the log value for an antilog.</li>
+          <li>Read the answer, and follow the change of base steps underneath.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the logarithm of a number in base 10, base e or any base you
         choose. This log calculator also works as a natural log (ln)
         calculator and an antilog calculator, and it writes out the change of
         base steps. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Log base 10</li>
-        <li className="chip inline-flex">Natural log (ln)</li>
-        <li className="chip inline-flex">Any custom base</li>
-        <li className="chip inline-flex">Antilog</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <LogCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">Logarithm, natural log and ln calculator in one</h2>
@@ -130,21 +136,6 @@ export default function LogCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the log calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick Logarithm or Antilog.</li>
-          <li>Choose Base 10 (log), Base e (ln) or Base 2, or type any other base.</li>
-          <li>Enter the number (it must be positive for a log) or the log value for an antilog.</li>
-          <li>Read the answer, and follow the change of base steps underneath.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

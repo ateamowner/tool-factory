@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { WallpaperCalculator } from "@/components/tools/WallpaperCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/wallpaper-calculator";
 
@@ -60,37 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Wallpaper Calculator — How Many Rolls Do I Need?",
+  title: { absolute: toolTitle(href) },
   description:
     "Free wallpaper calculator. Enter room walls in feet or meters, subtract doors and windows, add roll size, pattern repeat, and waste % to see how much wallpaper you need in rolls.",
   alternates: { canonical: href },
 };
 
 export default function WallpaperCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Wallpaper Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Wallpaper Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Feet or meters</li>
+        <li className="chip inline-flex">Pattern repeat</li>
+        <li className="chip inline-flex">Doors and windows</li>
+        </ul>
+      }
+      tool={<WallpaperCalculator />}
+      howtoHeading={<>How to use the wallpaper calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose feet or meters and enter the room length, width, and wall height.</li>
+          <li>Enter the number of doors and windows to subtract.</li>
+          <li>Pick your roll size, or choose custom and enter the width and length from the label.</li>
+          <li>Enter the pattern repeat in inches, or 0 for a plain or random-match paper.</li>
+          <li>Set a waste percent (10% is typical).</li>
+          <li>Read the number of rolls, strips, and strip length.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Wondering how much wallpaper you need? Enter the room&apos;s length, width, and
         wall height in feet or meters, subtract doors and windows, pick a roll size,
         and add the pattern repeat and a waste percent. You get the number of rolls to
         buy. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Feet or meters</li>
-        <li className="chip inline-flex">Pattern repeat</li>
-        <li className="chip inline-flex">Doors and windows</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <WallpaperCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -131,23 +139,6 @@ export default function WallpaperCalculatorPage() {
           and repeat, and confirm quantities with your supplier before ordering.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the wallpaper calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose feet or meters and enter the room length, width, and wall height.</li>
-          <li>Enter the number of doors and windows to subtract.</li>
-          <li>Pick your roll size, or choose custom and enter the width and length from the label.</li>
-          <li>Enter the pattern repeat in inches, or 0 for a plain or random-match paper.</li>
-          <li>Set a waste percent (10% is typical).</li>
-          <li>Read the number of rolls, strips, and strip length.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

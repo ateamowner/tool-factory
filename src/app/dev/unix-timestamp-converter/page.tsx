@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { UnixTimestampConverter } from "@/components/tools/UnixTimestampConverter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/dev/unix-timestamp-converter";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Unix Timestamp Converter — Epoch to Date in Your Browser",
+  title: { absolute: toolTitle(href) },
   description:
     "Free Unix timestamp converter. Convert seconds or milliseconds to UTC and local dates, or turn a date into Unix time. Live current timestamp. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function UnixTimestampConverterPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Unix Timestamp Converter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Unix Timestamp Converter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Seconds and milliseconds</li>
+        <li className="chip inline-flex">UTC and local time</li>
+        <li className="chip inline-flex">Live current timestamp</li>
+        </ul>
+      }
+      tool={<UnixTimestampConverter />}
+      howtoHeading={<>How to use the Unix timestamp converter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Read or copy the live current timestamp in seconds or milliseconds.</li>
+          <li>Paste a Unix value and leave Unit on Auto, or choose seconds or milliseconds.</li>
+          <li>Check the UTC, local, ISO 8601, and RFC 2822 results, then copy what you need.</li>
+          <li>To go the other way, pick a date and time and choose UTC or local time.</li>
+          <li>Copy the seconds or milliseconds into your code, logs, or database. Nothing is stored.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert Unix time in seconds or milliseconds to a readable date, or
         turn a date into a timestamp. See UTC and your local time, and watch
         the current Unix time update live. Nothing is uploaded.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Seconds and milliseconds</li>
-        <li className="chip inline-flex">UTC and local time</li>
-        <li className="chip inline-flex">Live current timestamp</li>
-      </ul>
-
-      <div className="mt-8">
-        <UnixTimestampConverter />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -133,22 +139,6 @@ export default function UnixTimestampConverterPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the Unix timestamp converter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Read or copy the live current timestamp in seconds or milliseconds.</li>
-          <li>Paste a Unix value and leave Unit on Auto, or choose seconds or milliseconds.</li>
-          <li>Check the UTC, local, ISO 8601, and RFC 2822 results, then copy what you need.</li>
-          <li>To go the other way, pick a date and time and choose UTC or local time.</li>
-          <li>Copy the seconds or milliseconds into your code, logs, or database. Nothing is stored.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

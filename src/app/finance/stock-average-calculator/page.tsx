@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { StockAverageCalculator } from "@/components/tools/StockAverageCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/stock-average-calculator";
 
@@ -50,30 +47,37 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Stock Average Calculator — Weighted Average Cost & Break-Even",
+  title: { absolute: toolTitle(href) },
   description:
     "Free stock average calculator for multiple lots. Add shares, price, and optional fees to get weighted average cost, total invested, break-even, and unrealized P/L. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function StockAverageCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Stock Average Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Stock Average Calculator</>}
+      tool={<StockAverageCalculator />}
+      howtoHeading={<>How to use the stock average calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Add a lot for each purchase. Include fractional shares if you bought them.</li>
+          <li>Enter shares and price per share. Add an optional fee for that lot.</li>
+          <li>Use Add lot for more fills, or Remove to drop a row.</li>
+          <li>Optionally enter the current price to see market value and unrealized P/L.</li>
+          <li>Read weighted average cost, total shares, total invested, and break-even price.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find your weighted average cost after buying the same stock more than once.
       </p>
-
-      <div className="mt-8">
-        <StockAverageCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -116,22 +120,6 @@ export default function StockAverageCalculatorPage() {
           when you need local identifiers.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the stock average calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Add a lot for each purchase. Include fractional shares if you bought them.</li>
-          <li>Enter shares and price per share. Add an optional fee for that lot.</li>
-          <li>Use Add lot for more fills, or Remove to drop a row.</li>
-          <li>Optionally enter the current price to see market value and unrealized P/L.</li>
-          <li>Read weighted average cost, total shares, total invested, and break-even price.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

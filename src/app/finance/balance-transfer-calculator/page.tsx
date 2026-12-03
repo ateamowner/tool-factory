@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { BalanceTransferCalculator } from "@/components/tools/BalanceTransferCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/balance-transfer-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Balance Transfer Calculator — Promo APR, Fee & Savings",
+  title: { absolute: toolTitle(href) },
   description:
     "Free balance transfer calculator. Compare staying on your current card APR versus a promo APR transfer, including the transfer fee, months to pay off, interest, and estimated savings. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function BalanceTransferCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Balance Transfer Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Balance Transfer Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Promo vs stay put</li>
+        <li className="chip inline-flex">Transfer fee included</li>
+        </ul>
+      }
+      tool={<BalanceTransferCalculator />}
+      howtoHeading={<>How to use the balance transfer calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the current card balance and the APR you pay now.</li>
+          <li>Enter the monthly payment you can keep making on either path.</li>
+          <li>Enter the transfer fee as a percent, a flat dollar amount, or both.</li>
+          <li>Enter the promo APR, promo length in months, and the regular APR after the promo.</li>
+          <li>Read the fee, new starting balance, payoff months, interest, total cost, and estimated savings versus staying put.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Compare keeping your current card APR with transferring the balance to a
         promo APR card — including the transfer fee, months to pay off, and
         estimated savings — in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Promo vs stay put</li>
-        <li className="chip inline-flex">Transfer fee included</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <BalanceTransferCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -150,22 +155,6 @@ export default function BalanceTransferCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the balance transfer calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the current card balance and the APR you pay now.</li>
-          <li>Enter the monthly payment you can keep making on either path.</li>
-          <li>Enter the transfer fee as a percent, a flat dollar amount, or both.</li>
-          <li>Enter the promo APR, promo length in months, and the regular APR after the promo.</li>
-          <li>Read the fee, new starting balance, payoff months, interest, total cost, and estimated savings versus staying put.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

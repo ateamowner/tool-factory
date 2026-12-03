@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { AprCalculator } from "@/components/tools/AprCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/apr-calculator";
 
@@ -60,37 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "APR Calculator — Loan APR & Monthly Payment",
+  title: { absolute: toolTitle(href) },
   description:
     "Free APR calculator for fixed installment loans. Enter loan amount, nominal rate, term, and optional fees to see monthly payment, estimated APR, total interest, and total cost. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function AprCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        APR Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>APR Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Payment + APR</li>
+        <li className="chip inline-flex">Fees → net proceeds</li>
+        </ul>
+      }
+      tool={<AprCalculator />}
+      howtoHeading={<>How to use the APR calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the loan amount (principal before upfront fees).</li>
+          <li>Enter the nominal annual interest rate as a percent.</li>
+          <li>Enter the term in years and months (or months only).</li>
+          <li>Optionally add upfront fees, points, or closing costs.</li>
+          <li>
+            Read the monthly payment, estimated APR, total payments, interest,
+            and total cost including fees.
+          </li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate installment-loan APR from loan amount, nominal annual rate,
         term, and optional upfront fees — plus monthly payment, interest, and
         total cost. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Payment + APR</li>
-        <li className="chip inline-flex">Fees → net proceeds</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <AprCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -176,25 +184,6 @@ export default function AprCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the APR calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the loan amount (principal before upfront fees).</li>
-          <li>Enter the nominal annual interest rate as a percent.</li>
-          <li>Enter the term in years and months (or months only).</li>
-          <li>Optionally add upfront fees, points, or closing costs.</li>
-          <li>
-            Read the monthly payment, estimated APR, total payments, interest,
-            and total cost including fees.
-          </li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

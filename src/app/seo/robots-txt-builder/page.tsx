@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RobotsTxtBuilder } from "@/components/tools/RobotsTxtBuilder";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/seo/robots-txt-builder";
 
@@ -50,36 +47,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Robots.txt Builder — Free Robot.txt Generator",
+  title: { absolute: toolTitle(href) },
   description:
     "Free robots.txt builder and robot.txt generator. Add user-agent groups, allow/disallow rules, sitemap URLs, and optional AI crawler or llms.txt extras. Preview, copy, or download in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RobotsTxtBuilderPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Robots.txt Builder
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Robots.txt Builder</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Allow / Disallow</li>
+        <li className="chip inline-flex">AI crawlers</li>
+        <li className="chip inline-flex">Sitemap + llms.txt</li>
+        </ul>
+      }
+      tool={<RobotsTxtBuilder />}
+      howtoHeading={<>How to use the robots.txt builder</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Start from a preset, or keep the default public group.</li>
+          <li>Set each user-agent. Add allow or disallow paths as needed.</li>
+          <li>Optionally block GPTBot, ClaudeBot, Google-Extended, and other AI crawlers.</li>
+          <li>Enter your sitemap URL. Turn on llms.txt extras if you want a companion comment.</li>
+          <li>Copy or download the generated robots.txt. Place it at the site root.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Build a robots.txt file with allow/disallow rules, user-agent groups,
         and a sitemap URL — the same page works as a robot.txt generator.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Allow / Disallow</li>
-        <li className="chip inline-flex">AI crawlers</li>
-        <li className="chip inline-flex">Sitemap + llms.txt</li>
-      </ul>
-
-      <div className="mt-8">
-        <RobotsTxtBuilder />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -121,22 +127,6 @@ export default function RobotsTxtBuilderPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the robots.txt builder
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Start from a preset, or keep the default public group.</li>
-          <li>Set each user-agent. Add allow or disallow paths as needed.</li>
-          <li>Optionally block GPTBot, ClaudeBot, Google-Extended, and other AI crawlers.</li>
-          <li>Enter your sitemap URL. Turn on llms.txt extras if you want a companion comment.</li>
-          <li>Copy or download the generated robots.txt. Place it at the site root.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

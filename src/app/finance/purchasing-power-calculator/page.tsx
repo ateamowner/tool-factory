@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PurchasingPowerCalculator } from "@/components/tools/PurchasingPowerCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/purchasing-power-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Purchasing Power Calculator — Inflation & Buying Power",
+  title: { absolute: toolTitle(href) },
   description:
     "Free purchasing power calculator. Estimate what past or future dollars buy after inflation, using an average rate or CPI change. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function PurchasingPowerCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Purchasing Power Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Purchasing Power Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Past or future dollars</li>
+        <li className="chip inline-flex">Rate or CPI</li>
+        </ul>
+      }
+      tool={<PurchasingPowerCalculator />}
+      howtoHeading={<>How to use the purchasing power calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the starting amount in USD.</li>
+          <li>Choose average inflation rate or CPI indexes.</li>
+          <li>Enter a start year, then an end year or a number of years.</li>
+          <li>Enter the annual inflation rate (default 3%) or the start and end CPI values.</li>
+          <li>Read the equivalent buying power, percent change, and the plain-language summary.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         See what a dollar amount buys in another year — using an average
         inflation rate or CPI indexes — and how much purchasing power a
         fixed amount loses or gains. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Past or future dollars</li>
-        <li className="chip inline-flex">Rate or CPI</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <PurchasingPowerCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -146,22 +151,6 @@ export default function PurchasingPowerCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the purchasing power calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the starting amount in USD.</li>
-          <li>Choose average inflation rate or CPI indexes.</li>
-          <li>Enter a start year, then an end year or a number of years.</li>
-          <li>Enter the annual inflation rate (default 3%) or the start and end CPI values.</li>
-          <li>Read the equivalent buying power, percent change, and the plain-language summary.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }
