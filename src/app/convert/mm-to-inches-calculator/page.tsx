@@ -5,7 +5,14 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { MmToInchesCalculator } from "@/components/tools/MmToInchesCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
+import { formatLength, MM_PER_INCH } from "@/lib/mm-to-inches";
+import {
+  formatInches4,
+  mmChartRows,
+  mmFaqs as faqs,
+  mmWorkedExampleResults,
+} from "@/lib/mm-to-inches-content";
 import { getSiteUrl } from "@/lib/site";
 
 const href = "/convert/mm-to-inches-calculator";
@@ -14,49 +21,6 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Convert", href: "/convert" },
   { name: "Mm to Inches Calculator", href },
-];
-
-const faqs: FaqItem[] = [
-  {
-    question: "How do I convert millimeters to inches?",
-    answer:
-      "Divide millimeters by 25.4. The international inch is defined as exactly 25.4 mm, so 25.4 mm = 1 in, 12.7 mm = 0.5 in, and 10 mm ≈ 0.393701 in. This mm to inches calculator also shows a nearest 1/64 inch fraction.",
-  },
-  {
-    question: "What is the exact mm to inches formula?",
-    answer:
-      "Inches = millimeters ÷ 25.4. Millimeters = inches × 25.4. There is no rounding in the SI definition of the inch — 1 inch is exactly 25.4 millimeters. Example: 50.8 mm ÷ 25.4 = 2 in.",
-  },
-  {
-    question: "How many millimeters are in an inch?",
-    answer:
-      "There are exactly 25.4 millimeters in one inch. That is the international yard-and-pound definition used for science, manufacturing, and this converter. Older U.S. survey inches differed slightly and are not used here.",
-  },
-  {
-    question: "Can I convert inches back to millimeters?",
-    answer:
-      "Yes. Switch to inches → mm and enter a decimal inch value. The page multiplies by 25.4. 1 in is 25.4 mm, 2 in is 50.8 mm, and 0.5 in is 12.7 mm. The same formula runs both directions in the browser.",
-  },
-  {
-    question: "How do fractional inches work on this calculator?",
-    answer:
-      "After the decimal conversion, the page rounds to the nearest 1/64 inch and reduces the fraction. 12.7 mm is exactly 1/2 in. 10 mm is about 0.393701 in, shown as 25/64 in. Use the decimal result when you need more precision than a 1/64 step.",
-  },
-  {
-    question: "What numbers can I enter?",
-    answer:
-      "Millimeters and inches must be finite and 0 or more. Empty, infinite, or negative values are rejected. Commas in thousands (1,000) are accepted. Results are a unit conversion only — they are not a calibrated measurement or an engineering spec.",
-  },
-  {
-    question: "Does this mm to inches calculator upload my numbers?",
-    answer:
-      "No. Millimeters, inches, and the 25.4 formula are calculated in your browser. Nothing is sent to a server or stored on our side, and there is no account.",
-  },
-  {
-    question: "Is this a measurement or engineering specification?",
-    answer:
-      "No. Results are an educational conversion from the numbers you enter using 1 inch = 25.4 mm. Shop drawings, tape-measure marks, and machining tolerances can differ. Check the drawing or a qualified spec before you cut or order material.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -68,6 +32,8 @@ export const metadata: Metadata = {
 
 export default function MmToInchesCalculatorPage() {
   const siteUrl = getSiteUrl();
+  const chartRows = mmChartRows();
+  const examples = mmWorkedExampleResults();
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
@@ -153,6 +119,69 @@ export default function MmToInchesCalculatorPage() {
         </p>
       </section>
 
+      <section className="mt-12 max-w-3xl" aria-labelledby="chart-heading">
+        <h2 id="chart-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Common mm to inches values, 0.1 mm to 25 mm
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-muted">
+          Decimal inches are millimeters ÷ 25.4, shown to 4 places. Fractions are
+          rounded to the nearest 1/32 in and to the nearest 1/64 in (the precision
+          the calculator above uses). Where a value is smaller than half a fraction
+          step, the cell says so instead of showing zero.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table className="w-full min-w-[30rem] text-left text-sm">
+            <caption className="sr-only">Millimeters to decimal and fractional inches</caption>
+            <thead className="bg-card text-xs text-muted">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-medium">Millimeters</th>
+                <th scope="col" className="px-4 py-3 font-medium">Decimal inches</th>
+                <th scope="col" className="px-4 py-3 font-medium">Nearest 1/32 in</th>
+                <th scope="col" className="px-4 py-3 font-medium">Nearest 1/64 in</th>
+              </tr>
+            </thead>
+            <tbody>
+              {chartRows.map((row) => (
+                <tr key={row.millimeters} className="border-t border-line">
+                  <td className="px-4 py-2 tabular-nums">
+                    {row.millimeters.toLocaleString("en-US", { minimumFractionDigits: row.millimeters < 1 || row.millimeters % 1 !== 0 ? 2 : 0 })} mm
+                  </td>
+                  <td className="px-4 py-2 tabular-nums">{formatInches4(row.inches)} in</td>
+                  <td className="px-4 py-2">{row.nearest32}</td>
+                  <td className="px-4 py-2">{row.nearest64}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="examples-heading">
+        <h2 id="examples-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Worked mm to inches examples
+        </h2>
+        <div className="mt-4 space-y-6">
+          {examples.map((example) => {
+            const isMm = example.input.mode === "mm_to_in";
+            return (
+              <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+                <h3 className="text-lg font-semibold text-text">{example.title}</h3>
+                <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+                <p className="mt-3 text-[15px] font-medium text-text">
+                  {isMm
+                    ? `${formatLength(example.result.millimeters ?? 0, "mm")} ÷ ${MM_PER_INCH} = ${formatLength(example.result.inches ?? 0, "in")}`
+                    : `${formatLength(example.result.inches ?? 0, "in")} × ${MM_PER_INCH} = ${formatLength(example.result.millimeters ?? 0, "mm")}`}
+                </p>
+                {isMm ? (
+                  <p className="mt-1 text-sm text-muted">
+                    Nearest 1/32 in: {example.fraction32}. Nearest 1/64 in: {example.fraction64}.
+                  </p>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90" aria-labelledby="who-heading">
         <h2 id="who-heading" className="text-2xl font-semibold tracking-tight text-text">
