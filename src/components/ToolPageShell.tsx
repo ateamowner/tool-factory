@@ -5,6 +5,7 @@ import { FaqSection } from "@/components/FaqSection";
 import { HowTo } from "@/components/HowTo";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
+import { ServiceQuoteLink } from "@/components/ServiceQuoteLink";
 import { ToolBadge } from "@/components/ToolBadge";
 import { WorkedExamples } from "@/components/WorkedExamples";
 import { breadcrumbJsonLd, faqPageJsonLd, webApplicationJsonLd, type FaqItem } from "@/lib/faq-schema";
@@ -24,6 +25,7 @@ const PANEL_LABEL: Record<Tool["cta"], string> = {
 /**
  * Tool page template. DOM order: breadcrumb → H1 + summary → #tool-panel →
  * #runs-in-browser → #howto → ad A → #examples → #faq → ad B → #related.
+ * Optional quoteHref adds one A Team service link just before #faq.
  */
 export function ToolPageShell({
   href,
@@ -35,6 +37,7 @@ export function ToolPageShell({
   tool,
   howtoHeading,
   howtoSteps,
+  quoteHref,
   children,
 }: {
   href: string;
@@ -47,6 +50,8 @@ export function ToolPageShell({
   tool: ReactNode;
   howtoHeading?: ReactNode;
   howtoSteps?: ReactNode;
+  /** Matching ateamcontractings.com service page. Omitted on unrelated tools. */
+  quoteHref?: string;
   children: ReactNode;
 }) {
   const meta = TOOLS.find((item) => item.href === href);
@@ -93,6 +98,8 @@ export function ToolPageShell({
         </div>
 
         <WorkedExamples slug={meta.slug} toolTitle={meta.title} />
+
+        {quoteHref ? <ServiceQuoteLink href={quoteHref} /> : null}
 
         <FaqSection faqs={faqs} />
 
