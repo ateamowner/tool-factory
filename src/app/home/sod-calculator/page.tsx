@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SodCalculator } from "@/components/tools/SodCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/sod-calculator";
 
@@ -60,37 +57,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Sod Calculator — Square Feet, Rolls & Pallets of Sod",
+  title: { absolute: toolTitle(href) },
   description:
     "Free sod calculator. Enter lawn length and width or total square feet plus a waste percent to get square feet, rolls, and pallets of sod. Roll and pallet sizes are editable.",
   alternates: { canonical: href },
 };
 
 export default function SodCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Sod Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Sod Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Square feet + yards</li>
+        <li className="chip inline-flex">Rolls &amp; pallets</li>
+        <li className="chip inline-flex">Editable sizes</li>
+        </ul>
+      }
+      tool={<SodCalculator />}
+      howtoHeading={<>How to use the sod calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick length × width or total square feet.</li>
+          <li>Enter the lawn size in feet or square feet.</li>
+          <li>Set a waste percent (5% for simple shapes, 10% or more for curves).</li>
+          <li>Change the roll and pallet coverage if your supplier uses different sizes.</li>
+          <li>Read the square feet, rolls, and pallets to order.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Figure out how much sod to order for a new lawn. Enter the length and
         width or the total square feet, add a waste percent, and get square
         feet, rolls, and pallets of sod. Roll and pallet sizes are editable to
         match your sod farm. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Square feet + yards</li>
-        <li className="chip inline-flex">Rolls &amp; pallets</li>
-        <li className="chip inline-flex">Editable sizes</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <SodCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -130,22 +137,6 @@ export default function SodCalculatorPage() {
           farm and grass type; confirm with your supplier before ordering.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the sod calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick length × width or total square feet.</li>
-          <li>Enter the lawn size in feet or square feet.</li>
-          <li>Set a waste percent (5% for simple shapes, 10% or more for curves).</li>
-          <li>Change the roll and pallet coverage if your supplier uses different sizes.</li>
-          <li>Read the square feet, rolls, and pallets to order.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CreditUtilizationCalculator } from "@/components/tools/CreditUtilizationCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/credit-utilization-calculator";
 
@@ -55,36 +52,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Credit Utilization Calculator — Ratio, Available Credit & Paydown",
+  title: { absolute: toolTitle(href) },
   description:
     "Free credit utilization calculator. See overall and per-card utilization, remaining available credit, and how much to pay to reach a target like 30%. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function CreditUtilizationCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Credit Utilization Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Credit Utilization Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Overall + per-card</li>
+        <li className="chip inline-flex">Paydown to target</li>
+        </ul>
+      }
+      tool={<CreditUtilizationCalculator />}
+      howtoHeading={<>How to use the credit utilization calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose totals for combined limits and balances, or per card to enter each account.</li>
+          <li>Enter credit limits above 0 and current balances of 0 or more.</li>
+          <li>Optionally set a target utilization (default 30%), or pick 10% or 50%.</li>
+          <li>Read overall utilization, available credit, and dollars to pay to hit the target.</li>
+          <li>In per-card mode, check each card’s ratio and that card’s paydown amount.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         See overall credit utilization, remaining available credit, optional
         per-card ratios, and how much to pay down to reach a target like 30%.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Overall + per-card</li>
-        <li className="chip inline-flex">Paydown to target</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <CreditUtilizationCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -138,22 +143,6 @@ export default function CreditUtilizationCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the credit utilization calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose totals for combined limits and balances, or per card to enter each account.</li>
-          <li>Enter credit limits above 0 and current balances of 0 or more.</li>
-          <li>Optionally set a target utilization (default 30%), or pick 10% or 50%.</li>
-          <li>Read overall utilization, available credit, and dollars to pay to hit the target.</li>
-          <li>In per-card mode, check each card’s ratio and that card’s paydown amount.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

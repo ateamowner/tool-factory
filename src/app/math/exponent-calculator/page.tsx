@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { ExponentCalculator } from "@/components/tools/ExponentCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/exponent-calculator";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Exponent Calculator — Powers, Negative & Fractional Exponents",
+  title: { absolute: toolTitle(href) },
   description:
     "Free exponent calculator. Raise any number to a power, including negative, decimal and fractional exponents, see very large answers in scientific notation, and solve for a missing base or exponent with steps.",
   alternates: { canonical: href },
 };
 
 export default function ExponentCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Exponent Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Exponent Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Negative & fractional exponents</li>
+        <li className="chip inline-flex">Scientific notation</li>
+        <li className="chip inline-flex">Solve for base or exponent</li>
+        </ul>
+      }
+      tool={<ExponentCalculator />}
+      howtoHeading={<>How to use the exponent calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick “Find the answer,” “Solve for the base,” or “Solve for the exponent.”</li>
+          <li>Type the base and exponent. Exponents can be whole numbers, negatives, decimals like 0.5, or fractions like 2/3.</li>
+          <li>Read the answer, its scientific and E notation, and the steps.</li>
+          <li>For very large or very small answers, use the scientific notation shown in the result panel.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Raise any number to any power, like 2¹⁰ = 1,024. Use negative exponents,
         decimals and fractions such as 8^(2/3), see huge or tiny answers in
         scientific and E notation, and solve for a missing base or exponent with
         steps. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Negative & fractional exponents</li>
-        <li className="chip inline-flex">Scientific notation</li>
-        <li className="chip inline-flex">Solve for base or exponent</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <ExponentCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -128,21 +134,6 @@ export default function ExponentCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the exponent calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick “Find the answer,” “Solve for the base,” or “Solve for the exponent.”</li>
-          <li>Type the base and exponent. Exponents can be whole numbers, negatives, decimals like 0.5, or fractions like 2/3.</li>
-          <li>Read the answer, its scientific and E notation, and the steps.</li>
-          <li>For very large or very small answers, use the scientific notation shown in the result panel.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

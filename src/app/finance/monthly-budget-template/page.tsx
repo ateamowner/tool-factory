@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { MonthlyBudgetTemplate } from "@/components/tools/MonthlyBudgetTemplate";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/monthly-budget-template";
 
@@ -55,37 +52,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Monthly Budget Template — Income, Expenses & Remaining Balance",
+  title: { absolute: toolTitle(href) },
   description:
     "Free monthly budget template. Add income and expense lines, then see total income, total expenses, surplus or deficit, and savings rate. Runs in your browser — nothing is uploaded.",
   alternates: { canonical: href },
 };
 
 export default function MonthlyBudgetTemplatePage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Monthly Budget Template
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Monthly Budget Template</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Income + expenses</li>
+        <li className="chip inline-flex">Surplus or deficit</li>
+        </ul>
+      }
+      tool={<MonthlyBudgetTemplate />}
+      howtoHeading={<>How to use the monthly budget template</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Replace the sample income rows with your paychecks or other monthly income.</li>
+          <li>Edit expense categories, labels, and amounts — or add and remove rows.</li>
+          <li>Include a savings line if you want a savings rate in the results.</li>
+          <li>Read total income, total expenses, remaining surplus or deficit, and savings rate.</li>
+          <li>Copy or print the summary if you want a snapshot. Nothing is uploaded.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Plan one month of income and expenses by category. See the leftover
         surplus or deficit, plus an optional savings rate. Sample rows are
         included so you can start immediately.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Income + expenses</li>
-        <li className="chip inline-flex">Surplus or deficit</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <MonthlyBudgetTemplate />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -131,22 +136,6 @@ export default function MonthlyBudgetTemplatePage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the monthly budget template
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Replace the sample income rows with your paychecks or other monthly income.</li>
-          <li>Edit expense categories, labels, and amounts — or add and remove rows.</li>
-          <li>Include a savings line if you want a savings rate in the results.</li>
-          <li>Read total income, total expenses, remaining surplus or deficit, and savings rate.</li>
-          <li>Copy or print the summary if you want a snapshot. Nothing is uploaded.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

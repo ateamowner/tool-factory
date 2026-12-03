@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { DebtPayoffCalculator } from "@/components/tools/DebtPayoffCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/debt-payoff-calculator";
 
@@ -60,35 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Debt Payoff Calculator — Avalanche vs Snowball, In Your Browser",
+  title: { absolute: toolTitle(href) },
   description:
     "Free debt payoff calculator. Enter several debts with balance, APR, and minimum payment plus an extra payment to compare avalanche vs snowball payoff dates, interest, and schedule.",
   alternates: { canonical: href },
 };
 
 export default function DebtPayoffCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Debt Payoff Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Debt Payoff Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Avalanche vs snowball</li>
+        <li className="chip inline-flex">Monthly schedule</li>
+        </ul>
+      }
+      tool={<DebtPayoffCalculator />}
+      howtoHeading={<>How to use the debt payoff calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter a name, balance, APR, and minimum payment for each debt. Add or remove rows as needed.</li>
+          <li>Enter the extra amount you can pay each month on top of the minimums.</li>
+          <li>Compare the payoff date and total interest for avalanche and snowball.</li>
+          <li>Switch the schedule between the two methods to see each month.</li>
+          <li>Raise the extra payment to see how much sooner you could be debt-free.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Add each debt, set an extra monthly payment, and compare the avalanche
         and snowball methods by payoff date, total interest, and a full monthly
         schedule. It runs in your browser, so nothing is uploaded.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Avalanche vs snowball</li>
-        <li className="chip inline-flex">Monthly schedule</li>
-        <li className="chip inline-flex">Nothing uploaded</li>
-      </ul>
-
-      <div className="mt-8">
-        <DebtPayoffCalculator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -124,22 +131,6 @@ export default function DebtPayoffCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the debt payoff calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter a name, balance, APR, and minimum payment for each debt. Add or remove rows as needed.</li>
-          <li>Enter the extra amount you can pay each month on top of the minimums.</li>
-          <li>Compare the payoff date and total interest for avalanche and snowball.</li>
-          <li>Switch the schedule between the two methods to see each month.</li>
-          <li>Raise the extra payment to see how much sooner you could be debt-free.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

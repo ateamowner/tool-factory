@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { JwtDecoder } from "@/components/tools/JwtDecoder";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/dev/jwt-decoder";
 
@@ -45,36 +42,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "JWT Decoder — Free JWT Token Decoder (Client-Side)",
+  title: { absolute: toolTitle(href) },
   description:
     "Free JWT decoder and JWT token decoder. Paste a token to read the header and payload as JSON. Base64url decode only — no signature check, nothing uploaded.",
   alternates: { canonical: href },
 };
 
 export default function JwtDecoderPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        JWT Decoder
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>JWT Decoder</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Header + payload</li>
+        <li className="chip inline-flex">Base64url only</li>
+        <li className="chip inline-flex">Not verification</li>
+        </ul>
+      }
+      tool={<JwtDecoder />}
+      howtoHeading={<>How to use the JWT decoder</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste a JWT into the box. A Bearer prefix is optional.</li>
+          <li>Read the header JSON (algorithm and type) and the payload claims.</li>
+          <li>Scan formatted exp, iat, and nbf values if those claims are present.</li>
+          <li>Copy the JSON if you need it in a ticket or local script.</li>
+          <li>Do not treat a successful decode as proof the token is authentic.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Decode a JWT token in your browser — header and payload as readable JSON,
         no signature check, nothing uploaded.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Header + payload</li>
-        <li className="chip inline-flex">Base64url only</li>
-        <li className="chip inline-flex">Not verification</li>
-      </ul>
-
-      <div className="mt-8">
-        <JwtDecoder />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -116,22 +122,6 @@ export default function JwtDecoderPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the JWT decoder
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste a JWT into the box. A Bearer prefix is optional.</li>
-          <li>Read the header JSON (algorithm and type) and the payload claims.</li>
-          <li>Scan formatted exp, iat, and nbf values if those claims are present.</li>
-          <li>Copy the JSON if you need it in a ticket or local script.</li>
-          <li>Do not treat a successful decode as proof the token is authentic.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

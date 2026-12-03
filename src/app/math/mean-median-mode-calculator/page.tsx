@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { MeanMedianModeCalculator } from "@/components/tools/MeanMedianModeCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/mean-median-mode-calculator";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Mean Median Mode Calculator — With Range & Steps",
+  title: { absolute: toolTitle(href) },
   description:
     "Free mean, median, mode, and range calculator. Paste a list of numbers to get the average, median, every mode, range, sum, count, min, and max with step-by-step work. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function MeanMedianModeCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Mean Median Mode Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Mean Median Mode Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Mean, median &amp; mode</li>
+        <li className="chip inline-flex">Range, min &amp; max</li>
+        <li className="chip inline-flex">Multiple modes</li>
+        </ul>
+      }
+      tool={<MeanMedianModeCalculator />}
+      howtoHeading={<>How to use the mean median mode calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Type or paste your numbers, separated by commas, spaces, or new lines.</li>
+          <li>Read the mean, median, mode, and range in the result panel.</li>
+          <li>Check the count, sum, minimum, maximum, and midrange.</li>
+          <li>Follow the step-by-step work to see the sorted list and how each value was found.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Paste a list of numbers to find the mean, median, mode, and range, plus
         the count, sum, minimum, maximum, and midrange, with the work shown.
         Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Mean, median &amp; mode</li>
-        <li className="chip inline-flex">Range, min &amp; max</li>
-        <li className="chip inline-flex">Multiple modes</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <MeanMedianModeCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">Mean, median, and mode explained</h2>
@@ -152,21 +158,6 @@ export default function MeanMedianModeCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the mean median mode calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Type or paste your numbers, separated by commas, spaces, or new lines.</li>
-          <li>Read the mean, median, mode, and range in the result panel.</li>
-          <li>Check the count, sum, minimum, maximum, and midrange.</li>
-          <li>Follow the step-by-step work to see the sorted list and how each value was found.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

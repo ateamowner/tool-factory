@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RatioCalculator } from "@/components/tools/RatioCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/ratio-calculator";
 
@@ -60,37 +57,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Ratio Calculator — Simplify Ratios & Solve A:B = C:D",
+  title: { absolute: toolTitle(href) },
   description:
     "Free ratio calculator. Simplify a ratio to lowest terms, solve for a missing value in A : B = C : D, and see the ratio as 1 : n, a decimal, and percentages. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RatioCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Ratio Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Ratio Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Simplify ratios</li>
+        <li className="chip inline-flex">Solve A : B = C : D</li>
+        </ul>
+      }
+      tool={<RatioCalculator />}
+      howtoHeading={<>How to use the ratio calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick Solve A : B = C : D or Simplify a ratio.</li>
+          <li>To solve, fill in three boxes and leave the unknown one blank.</li>
+          <li>To simplify, enter the two numbers in the ratio.</li>
+          <li>Read the answer, plus the 1 : n form, decimal, and percentage split.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Simplify a ratio to its lowest terms or solve for a missing value in
         A : B = C : D. See the result as 1 : n, a decimal, and a percentage
         split. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Simplify ratios</li>
-        <li className="chip inline-flex">Solve A : B = C : D</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <RatioCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -143,21 +147,6 @@ export default function RatioCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the ratio calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick Solve A : B = C : D or Simplify a ratio.</li>
-          <li>To solve, fill in three boxes and leave the unknown one blank.</li>
-          <li>To simplify, enter the two numbers in the ratio.</li>
-          <li>Read the answer, plus the 1 : n form, decimal, and percentage split.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

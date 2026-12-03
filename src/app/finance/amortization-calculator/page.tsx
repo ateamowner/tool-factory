@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { AmortizationCalculator } from "@/components/tools/AmortizationCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/amortization-calculator";
 
@@ -60,38 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Amortization Calculator — Monthly Payment & Loan Schedule",
+  title: { absolute: toolTitle(href) },
   description:
     "Free amortization calculator. Enter loan amount, interest rate, and term to see the monthly payment, total interest, and a full monthly or yearly amortization schedule, with optional extra payments. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function AmortizationCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Amortization Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Amortization Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Monthly &amp; yearly schedule</li>
+        <li className="chip inline-flex">Extra payments</li>
+        </ul>
+      }
+      tool={<AmortizationCalculator />}
+      howtoHeading={<>How to use the amortization calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the loan amount.</li>
+          <li>Enter the annual interest rate (APR).</li>
+          <li>Enter the loan term in years.</li>
+          <li>Optional: add an extra monthly principal payment.</li>
+          <li>Read the monthly payment, total interest, and the yearly or monthly schedule.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the monthly payment on any fixed-rate loan and see exactly how
         each payment splits between principal and interest. Add extra monthly
         principal to see how much sooner you pay off and how much interest you
         save. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Monthly &amp; yearly schedule</li>
-        <li className="chip inline-flex">Extra payments</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <AmortizationCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -139,22 +144,6 @@ export default function AmortizationCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the amortization calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the loan amount.</li>
-          <li>Enter the annual interest rate (APR).</li>
-          <li>Enter the loan term in years.</li>
-          <li>Optional: add an extra monthly principal payment.</li>
-          <li>Read the monthly payment, total interest, and the yearly or monthly schedule.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

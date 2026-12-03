@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RoiCalculator } from "@/components/tools/RoiCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
 import { formatPercent, formatUsd } from "@/lib/roi";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 import {
   formatScenarioRow,
   roiFaqs as faqs,
   roiScenarioRows,
   roiWorkedExampleResults,
 } from "@/lib/roi-content";
-import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/roi-calculator";
 
@@ -24,39 +20,48 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "ROI Calculator — Return on Investment % & Profit",
+  title: { absolute: toolTitle(href) },
   description:
     "Free ROI calculator. Enter an initial investment and final value (or net profit) to see ROI percent and gain. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RoiCalculatorPage() {
-  const siteUrl = getSiteUrl();
   const scenarios = roiScenarioRows();
   const examples = roiWorkedExampleResults();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        ROI Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>ROI Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">ROI %</li>
+        <li className="chip inline-flex">Net profit</li>
+        </ul>
+      }
+      tool={<RoiCalculator />}
+      howtoHeading={<>How to use the ROI calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose a mode: cost + final value, or cost + net profit.</li>
+          <li>Enter an initial investment greater than 0.</li>
+          <li>Enter the final value (0 or more) or the net profit (negative for a loss).</li>
+          <li>Read ROI %, net profit, and final value in the results panel.</li>
+          <li>Remember ROI is on cost — use the markup calculator if you need margin on price.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Measure return on investment from an initial cost and a final value — or
         from cost plus net profit. See ROI %, gain or loss, and ending value.
         Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">ROI %</li>
-        <li className="chip inline-flex">Net profit</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <RoiCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -180,22 +185,6 @@ export default function RoiCalculatorPage() {
           ))}
         </div>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the ROI calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose a mode: cost + final value, or cost + net profit.</li>
-          <li>Enter an initial investment greater than 0.</li>
-          <li>Enter the final value (0 or more) or the net profit (negative for a loss).</li>
-          <li>Read ROI %, net profit, and final value in the results panel.</li>
-          <li>Remember ROI is on cost — use the markup calculator if you need margin on price.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

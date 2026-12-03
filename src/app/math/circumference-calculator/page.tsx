@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CircumferenceCalculator } from "@/components/tools/CircumferenceCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/circumference-calculator";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Circumference Calculator — Radius, Diameter, Circumference & Area",
+  title: { absolute: toolTitle(href) },
   description:
     "Free circumference calculator. Enter the radius, diameter, circumference or area of a circle and get the other three, in terms of π and as decimals, with units and formulas.",
   alternates: { canonical: href },
 };
 
 export default function CircumferenceCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Circumference Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Circumference Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Solve from any one value</li>
+        <li className="chip inline-flex">Exact π form & decimals</li>
+        <li className="chip inline-flex">Inches, feet, meters & more</li>
+        </ul>
+      }
+      tool={<CircumferenceCalculator />}
+      howtoHeading={<>How to use the circumference calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick the measurement you know: radius, diameter, circumference or area.</li>
+          <li>Type the value and choose a unit such as inches, feet, centimeters or meters.</li>
+          <li>Read the other three measurements, each shown in terms of π and as a decimal.</li>
+          <li>Copy the answer you need. Area is in square units of the unit you picked.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the circumference of a circle from its radius, diameter or area, or
         work backward from the circumference to the radius, diameter and area.
         Answers are shown in terms of π and as decimals, with units. Everything
         runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Solve from any one value</li>
-        <li className="chip inline-flex">Exact π form & decimals</li>
-        <li className="chip inline-flex">Inches, feet, meters & more</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <CircumferenceCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>Four formulas connect every measurement of a circle:</p>
@@ -138,21 +144,6 @@ export default function CircumferenceCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the circumference calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick the measurement you know: radius, diameter, circumference or area.</li>
-          <li>Type the value and choose a unit such as inches, feet, centimeters or meters.</li>
-          <li>Read the other three measurements, each shown in terms of π and as a decimal.</li>
-          <li>Copy the answer you need. Area is in square units of the unit you picked.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

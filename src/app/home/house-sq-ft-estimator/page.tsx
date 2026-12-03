@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { HouseSqFtEstimator } from "@/components/tools/HouseSqFtEstimator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/house-sq-ft-estimator";
 
@@ -45,37 +42,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "House Sq-Ft Estimator — Wall & Roof Area for Soft Wash",
+  title: { absolute: toolTitle(href) },
   description:
     "Free house square-foot estimator for walls or roof. Enter L×W or footprint, 1–2 stories, and an optional roof pitch bump. Educational area only — then request a local quote.",
   alternates: { canonical: href },
 };
 
 export default function HouseSqFtEstimatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        House Sq-Ft Estimator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>House Sq-Ft Estimator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Walls or roof</li>
+        <li className="chip inline-flex">L×W or footprint</li>
+        <li className="chip inline-flex">Educational only</li>
+        </ul>
+      }
+      tool={<HouseSqFtEstimator />}
+      howtoHeading={<>How to use the house sq-ft estimator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose walls or roof.</li>
+          <li>Enter length × width, or a footprint in square feet.</li>
+          <li>Set stories to 1 or 2. Stories affect walls only.</li>
+          <li>In roof mode, optionally add a typical 6/12 pitch bump.</li>
+          <li>Read the wall or roof estimate, then optionally open the mix calculator.</li>
+          <li>Optionally submit name, phone, ZIP or city, surface, and square feet for a local quote request.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate wall or roof square feet from length × width or footprint.
         Stories scale walls. An optional pitch bump applies only in roof mode.
         Educational only.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Walls or roof</li>
-        <li className="chip inline-flex">L×W or footprint</li>
-        <li className="chip inline-flex">Educational only</li>
-      </ul>
-
-      <div className="mt-8">
-        <HouseSqFtEstimator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -116,23 +123,6 @@ export default function HouseSqFtEstimatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the house sq-ft estimator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose walls or roof.</li>
-          <li>Enter length × width, or a footprint in square feet.</li>
-          <li>Set stories to 1 or 2. Stories affect walls only.</li>
-          <li>In roof mode, optionally add a typical 6/12 pitch bump.</li>
-          <li>Read the wall or roof estimate, then optionally open the mix calculator.</li>
-          <li>Optionally submit name, phone, ZIP or city, surface, and square feet for a local quote request.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SchemaMarkupValidator } from "@/components/tools/SchemaMarkupValidator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/seo/schema-markup-validator";
 
@@ -45,37 +42,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Schema Markup Validator — Free Schema Checker (JSON-LD)",
+  title: { absolute: toolTitle(href) },
   description:
     "Free schema markup validator and schema checker. Paste JSON-LD to detect @context and @type, catch common errors, and pretty-print. Client-side only — nothing uploaded.",
   alternates: { canonical: href },
 };
 
 export default function SchemaMarkupValidatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Schema Markup Validator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Schema Markup Validator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">JSON-LD</li>
+        <li className="chip inline-flex">@context / @type</li>
+        <li className="chip inline-flex">Pretty-print</li>
+        </ul>
+      }
+      tool={<SchemaMarkupValidator />}
+      howtoHeading={<>How to use the schema markup validator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste JSON-LD or an HTML snippet that contains a JSON-LD script tag.</li>
+          <li>Scan detected @type values and any errors or warnings.</li>
+          <li>Fix missing @context, @type, or renamed keys, then paste again.</li>
+          <li>Use pretty-print and copy when the structure looks clean.</li>
+          <li>Do not treat a clean structure check as proof of rich-result eligibility.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Paste JSON-LD or a schema.org script block to validate structure —
         @context, @type, common errors, and a pretty-printed copy. The same
         page is the schema checker.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">JSON-LD</li>
-        <li className="chip inline-flex">@context / @type</li>
-        <li className="chip inline-flex">Pretty-print</li>
-      </ul>
-
-      <div className="mt-8">
-        <SchemaMarkupValidator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -113,22 +119,6 @@ export default function SchemaMarkupValidatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the schema markup validator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste JSON-LD or an HTML snippet that contains a JSON-LD script tag.</li>
-          <li>Scan detected @type values and any errors or warnings.</li>
-          <li>Fix missing @context, @type, or renamed keys, then paste again.</li>
-          <li>Use pretty-print and copy when the structure looks clean.</li>
-          <li>Do not treat a clean structure check as proof of rich-result eligibility.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

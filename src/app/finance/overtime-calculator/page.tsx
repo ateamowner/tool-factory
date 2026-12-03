@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { OvertimeCalculator } from "@/components/tools/OvertimeCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/overtime-calculator";
 
@@ -60,37 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Overtime Calculator — Time & a Half Pay",
+  title: { absolute: toolTitle(href) },
   description:
     "Free overtime calculator. Enter hourly rate, regular and OT hours (or total hours with a 40-hour threshold), and a 1.5× multiplier to see regular pay, overtime pay, and total gross. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function OvertimeCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Overtime Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Overtime Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">1.5× default</li>
+        <li className="chip inline-flex">40-hour threshold</li>
+        </ul>
+      }
+      tool={<OvertimeCalculator />}
+      howtoHeading={<>How to use the overtime calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter your regular hourly rate.</li>
+          <li>
+            Choose Total hours (plus OT threshold, often 40) or enter Regular +
+            OT hours separately.
+          </li>
+          <li>Set the overtime multiplier (1.5 for time and a half, or 2 for double time).</li>
+          <li>Read regular pay, overtime pay, OT rate, and total gross for the period.</li>
+          <li>Optional: use the biweekly figure if two identical weeks make up your paycheck.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate gross overtime pay from an hourly rate, regular hours, and
         overtime hours — or total hours with a weekly OT threshold. Default
         multiplier is 1.5 (time and a half). Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">1.5× default</li>
-        <li className="chip inline-flex">40-hour threshold</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <OvertimeCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -158,25 +166,6 @@ export default function OvertimeCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the overtime calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter your regular hourly rate.</li>
-          <li>
-            Choose Total hours (plus OT threshold, often 40) or enter Regular +
-            OT hours separately.
-          </li>
-          <li>Set the overtime multiplier (1.5 for time and a half, or 2 for double time).</li>
-          <li>Read regular pay, overtime pay, OT rate, and total gross for the period.</li>
-          <li>Optional: use the biweekly figure if two identical weeks make up your paycheck.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

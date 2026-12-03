@@ -104,7 +104,10 @@ export function UnixTimestampConverter() {
             </p>
           </div>
         ) : (
-          <p className="mt-3 text-sm text-muted">Loading the current timestamp…</p>
+          // Reserve the loaded block's height so the client-only clock causes no layout shift.
+          <p className="mt-4 min-h-[18.75rem] text-sm text-muted sm:min-h-[10.25rem] md:min-h-[9rem]">
+            Loading the current timestamp…
+          </p>
         )}
       </section>
 

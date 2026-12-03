@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { InsulationCalculator } from "@/components/tools/InsulationCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/insulation-calculator";
 
@@ -65,37 +62,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Insulation Calculator — R-Value, Batts, Rolls & Blown-In Bags",
+  title: { absolute: toolTitle(href) },
   description:
     "Free insulation calculator. Enter square footage and climate zone to get the R-value target, then batts, rolls, or bags of blown-in insulation needed for attics, walls, and floors.",
   alternates: { canonical: href },
 };
 
 export default function InsulationCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Insulation Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Insulation Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">R-value by climate zone</li>
+        <li className="chip inline-flex">Batts, rolls, blown-in</li>
+        <li className="chip inline-flex">Existing insulation</li>
+        </ul>
+      }
+      tool={<InsulationCalculator />}
+      howtoHeading={<>How to use the insulation calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the area to insulate in square feet.</li>
+          <li>Pick your climate zone and whether it is an attic, cathedral ceiling, wall, or floor.</li>
+          <li>Choose batts, rolls, blown-in cellulose, or blown-in fiberglass.</li>
+          <li>Enter the R-value of any insulation already there, or leave it at 0.</li>
+          <li>Leave the target blank to use the recommended R-value, or type your own.</li>
+          <li>Add a waste percent and read the count, depth, and weight.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Work out how much insulation you need for an attic, wall, or floor. Enter
         the square footage and your climate zone to see the recommended R-value,
         subtract what you already have, and get the number of batts, rolls, or
         bags of blown-in insulation. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">R-value by climate zone</li>
-        <li className="chip inline-flex">Batts, rolls, blown-in</li>
-        <li className="chip inline-flex">Existing insulation</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <InsulationCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -138,23 +146,6 @@ export default function InsulationCalculatorPage() {
           building department before you buy.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the insulation calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the area to insulate in square feet.</li>
-          <li>Pick your climate zone and whether it is an attic, cathedral ceiling, wall, or floor.</li>
-          <li>Choose batts, rolls, blown-in cellulose, or blown-in fiberglass.</li>
-          <li>Enter the R-value of any insulation already there, or leave it at 0.</li>
-          <li>Leave the target blank to use the recommended R-value, or type your own.</li>
-          <li>Add a waste percent and read the count, depth, and weight.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RuleOf72Calculator } from "@/components/tools/RuleOf72Calculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/rule-of-72-calculator";
 
@@ -60,39 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Rule of 72 Calculator — Years to Double Your Money",
+  title: { absolute: toolTitle(href) },
   description:
     "Free rule of 72 calculator. Estimate years to double an investment from a rate, or the rate to double in N years. Shows exact compound answers plus rules of 69.3 and 70. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RuleOf72CalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Rule of 72 Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Rule of 72 Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Years ↔ rate both ways</li>
+        <li className="chip inline-flex">Exact compound beside 72</li>
+        <li className="chip inline-flex">Rules of 70 &amp; 69.3</li>
+        </ul>
+      }
+      tool={<RuleOf72Calculator />}
+      howtoHeading={<>How to use the rule of 72 calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose years to double (from a rate) or rate to double (from years).</li>
+          <li>Enter the annual rate percent, or the number of years until money doubles.</li>
+          <li>Read the Rule of 72 estimate next to the exact compound answer.</li>
+          <li>Compare the Rules of 70 and 69.3 for the same inputs.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate how many years an investment takes to double from an annual
         rate, or the rate you need to double in a set number of years. See the
         Rule of 72 estimate next to the exact compound answer, plus Rules of 70
         and 69.3. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Years ↔ rate both ways</li>
-        <li className="chip inline-flex">Exact compound beside 72</li>
-        <li className="chip inline-flex">Rules of 70 &amp; 69.3</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <RuleOf72Calculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -129,21 +133,6 @@ export default function RuleOf72CalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the rule of 72 calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose years to double (from a rate) or rate to double (from years).</li>
-          <li>Enter the annual rate percent, or the number of years until money doubles.</li>
-          <li>Read the Rule of 72 estimate next to the exact compound answer.</li>
-          <li>Compare the Rules of 70 and 69.3 for the same inputs.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

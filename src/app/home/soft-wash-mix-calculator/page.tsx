@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SoftWashMixCalculator } from "@/components/tools/SoftWashMixCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/soft-wash-mix-calculator";
 
@@ -50,37 +47,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Soft Wash Mix Calculator — Bleach, Water & Surfactant by Surface",
+  title: { absolute: toolTitle(href) },
   description:
     "Free soft wash mix calculator for siding, roof, concrete, and fence. Enter square feet or L×W and soil level to see typical pro-range SH %, mix gallons, bleach, water, and surfactant. Educational only.",
   alternates: { canonical: href },
 };
 
 export default function SoftWashMixCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Soft Wash Mix Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Soft Wash Mix Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Typical pro ranges</li>
+        <li className="chip inline-flex">Mix + bleach + water</li>
+        <li className="chip inline-flex">Educational only</li>
+        </ul>
+      }
+      tool={<SoftWashMixCalculator />}
+      howtoHeading={<>How to use the soft wash mix calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose siding, roof, concrete, or fence.</li>
+          <li>Enter square feet, or length × width. Add stories only if you used dimensions.</li>
+          <li>Set soil to light, medium, or heavy.</li>
+          <li>Confirm stock SH % and surfactant oz/gal, or keep the defaults.</li>
+          <li>Read mix, bleach, water, surfactant, and the dwell/rinse tip.</li>
+          <li>Optionally submit name, phone, ZIP or city, surface, and square feet for a local quote request.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate gallons of mix, bleach, water, and surfactant from surface,
         square feet, and soil. Ranges are labeled as a typical pro range.
         Educational only.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Typical pro ranges</li>
-        <li className="chip inline-flex">Mix + bleach + water</li>
-        <li className="chip inline-flex">Educational only</li>
-      </ul>
-
-      <div className="mt-8">
-        <SoftWashMixCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -123,23 +130,6 @@ export default function SoftWashMixCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the soft wash mix calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose siding, roof, concrete, or fence.</li>
-          <li>Enter square feet, or length × width. Add stories only if you used dimensions.</li>
-          <li>Set soil to light, medium, or heavy.</li>
-          <li>Confirm stock SH % and surfactant oz/gal, or keep the defaults.</li>
-          <li>Read mix, bleach, water, surfactant, and the dwell/rinse tip.</li>
-          <li>Optionally submit name, phone, ZIP or city, surface, and square feet for a local quote request.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PythagoreanTheoremCalculator } from "@/components/tools/PythagoreanTheoremCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/pythagorean-theorem-calculator";
 
@@ -60,38 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Pythagorean Theorem Calculator — Find Any Side With Steps",
+  title: { absolute: toolTitle(href) },
   description:
     "Free Pythagorean theorem calculator. Solve for the hypotenuse or a missing leg of a right triangle, see every step, and check whether three sides make a right triangle.",
   alternates: { canonical: href },
 };
 
 export default function PythagoreanTheoremCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Pythagorean Theorem Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Pythagorean Theorem Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Solve for a, b or c</li>
+        <li className="chip inline-flex">Steps shown</li>
+        <li className="chip inline-flex">Right triangle check</li>
+        </ul>
+      }
+      tool={<PythagoreanTheoremCalculator />}
+      howtoHeading={<>How to use the Pythagorean theorem calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose which side to solve for: a, b or the hypotenuse c.</li>
+          <li>Enter the other two sides in the same unit.</li>
+          <li>Read the answer, area, perimeter and the steps.</li>
+          <li>To test a triangle, enter three sides in the check box below the calculator.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the hypotenuse or a missing leg of a right triangle from the other
         two sides using a² + b² = c². See the step-by-step work, the area and
         perimeter, and test whether any three side lengths form a right
         triangle. Everything runs in your browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Solve for a, b or c</li>
-        <li className="chip inline-flex">Steps shown</li>
-        <li className="chip inline-flex">Right triangle check</li>
-      </ul>
-
-      <div className="mt-8">
-        <PythagoreanTheoremCalculator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90" aria-labelledby="formula-heading">
         <h2 id="formula-heading" className="text-2xl font-semibold tracking-tight text-text">
@@ -124,21 +129,6 @@ export default function PythagoreanTheoremCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the Pythagorean theorem calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose which side to solve for: a, b or the hypotenuse c.</li>
-          <li>Enter the other two sides in the same unit.</li>
-          <li>Read the answer, area, perimeter and the steps.</li>
-          <li>To test a triangle, enter three sides in the check box below the calculator.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

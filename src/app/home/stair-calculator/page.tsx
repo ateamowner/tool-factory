@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { StairCalculator } from "@/components/tools/StairCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/stair-calculator";
 
@@ -60,21 +57,41 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Stair Calculator — Steps, Riser Height, Run & Stringer Length",
+  title: { absolute: toolTitle(href) },
   description:
     "Free stair calculator. Enter total rise to get the number of steps, riser height, tread depth, total run, stringer length and stair angle, with typical code checks.",
   alternates: { canonical: href },
 };
 
 export default function StairCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Stair Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Stair Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Steps and riser height</li>
+        <li className="chip inline-flex">Run and stringer length</li>
+        <li className="chip inline-flex">Typical limit checks</li>
+        </ul>
+      }
+      tool={<StairCalculator />}
+      howtoHeading={<>How to use the stair calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Measure the total rise from finished floor to finished floor in inches.</li>
+          <li>Enter the tallest riser you want. Leave 7.75 in if you are not sure.</li>
+          <li>Enter the tread depth without the nosing. Leave 10 in if you are not sure.</li>
+          <li>Read the number of steps, riser height, total run, stringer length and angle.</li>
+          <li>Check any warnings, then confirm the numbers against your local code.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Plan a straight staircase from its total rise. Enter the floor-to-floor
         height, your maximum riser height and tread depth, and get the number of
@@ -82,16 +99,6 @@ export default function StairCalculatorPage() {
         Results outside typical residential limits are flagged. Everything runs
         in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Steps and riser height</li>
-        <li className="chip inline-flex">Run and stringer length</li>
-        <li className="chip inline-flex">Typical limit checks</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <StairCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -128,22 +135,6 @@ export default function StairCalculatorPage() {
           handrails and landings with your building department.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the stair calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Measure the total rise from finished floor to finished floor in inches.</li>
-          <li>Enter the tallest riser you want. Leave 7.75 in if you are not sure.</li>
-          <li>Enter the tread depth without the nosing. Leave 10 in if you are not sure.</li>
-          <li>Read the number of steps, riser height, total run, stringer length and angle.</li>
-          <li>Check any warnings, then confirm the numbers against your local code.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

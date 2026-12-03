@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PngToJpgConverter } from "@/components/tools/PngToJpgConverter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/png-to-jpg";
 
@@ -50,36 +47,43 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "PNG to JPG Converter — Convert PNG Images in Your Browser",
+  title: { absolute: toolTitle(href) },
   description:
     "Free png to jpg converter. Convert PNG images to JPG in your browser. Batch convert and download locally. No upload, no signup.",
   alternates: { canonical: href },
 };
 
 export default function PngToJpgPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        PNG to JPG Converter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>PNG to JPG Converter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">.png</li>
+        <li className="chip inline-flex">Batch download</li>
+        </ul>
+      }
+      tool={<PngToJpgConverter />}
+      howtoHeading={<>How to use the PNG to JPG converter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose one or more .png files from your device.</li>
+          <li>Wait while this tab reads each image with FileReader and encodes JPG. Nothing is uploaded.</li>
+          <li>Download a JPG for each success, or download all when you converted a batch.</li>
+          <li>If a file is not PNG or will not decode, read the error on that row and try another file.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert PNG images to JPG in your browser. Files never leave the
         device — no upload, no account.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">.png</li>
-        <li className="chip inline-flex">Client-side</li>
-        <li className="chip inline-flex">Batch download</li>
-      </ul>
-
-      <div className="mt-8">
-        <PngToJpgConverter />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -135,21 +139,6 @@ export default function PngToJpgPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the PNG to JPG converter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose one or more .png files from your device.</li>
-          <li>Wait while this tab reads each image with FileReader and encodes JPG. Nothing is uploaded.</li>
-          <li>Download a JPG for each success, or download all when you converted a batch.</li>
-          <li>If a file is not PNG or will not decode, read the error on that row and try another file.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

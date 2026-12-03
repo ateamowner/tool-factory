@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { ProratedRentCalculator } from "@/components/tools/ProratedRentCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/prorated-rent-calculator";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Prorated Rent Calculator — Move-In & Move-Out",
+  title: { absolute: toolTitle(href) },
   description:
     "Free prorated rent calculator. Find prorated rent for a move-in or move-out using actual days in the month, a 30-day month, or 365 days a year, with the daily rate shown. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function ProratedRentCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Prorated Rent Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Prorated Rent Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Move-in and move-out</li>
+        <li className="chip inline-flex">Daily rate shown</li>
+        <li className="chip inline-flex">Three proration methods</li>
+        </ul>
+      }
+      tool={<ProratedRentCalculator />}
+      howtoHeading={<>How to use the prorated rent calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the full monthly rent.</li>
+          <li>Choose move-in or move-out and pick the date.</li>
+          <li>Read the prorated rent and daily rate for each method.</li>
+          <li>Use the figure that matches the method in your lease.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Figure out prorated rent for a partial month. Enter the monthly rent and a move-in or
         move-out date, and see the daily rate and the amount owed by actual days in the
         month, a 30-day month, and 365 days a year. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Move-in and move-out</li>
-        <li className="chip inline-flex">Daily rate shown</li>
-        <li className="chip inline-flex">Three proration methods</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <ProratedRentCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">How prorated rent works</h2>
@@ -129,21 +135,6 @@ export default function ProratedRentCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the prorated rent calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the full monthly rent.</li>
-          <li>Choose move-in or move-out and pick the date.</li>
-          <li>Read the prorated rent and daily rate for each method.</li>
-          <li>Use the figure that matches the method in your lease.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RealEstateCommissionCalculator } from "@/components/tools/RealEstateCommissionCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/real-estate-commission-calculator";
 
@@ -55,36 +52,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Real Estate Commission Calculator — Seller Net, Split & Fees",
+  title: { absolute: toolTitle(href) },
   description:
     "Free real estate commission calculator. See total commission, listing-side and buyer-side dollars, and seller net proceeds after optional fees. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RealEstateCommissionCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Real Estate Commission Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Real Estate Commission Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Seller net proceeds</li>
+        <li className="chip inline-flex">Listing / buyer split</li>
+        </ul>
+      }
+      tool={<RealEstateCommissionCalculator />}
+      howtoHeading={<>How to use the real estate commission calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the expected home sale price.</li>
+          <li>Enter the total commission rate as a percent of the sale price (default 5.5%).</li>
+          <li>Optionally change the listing and buyer shares of that commission (they should add to 100).</li>
+          <li>Optionally add extra seller fees or concessions.</li>
+          <li>Read total commission, each side in dollars, and seller net proceeds.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate total commission, listing- and buyer-side dollars, and seller
         net proceeds from the sale price, rate, optional split, and extra fees.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Seller net proceeds</li>
-        <li className="chip inline-flex">Listing / buyer split</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <RealEstateCommissionCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -130,22 +135,6 @@ export default function RealEstateCommissionCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the real estate commission calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the expected home sale price.</li>
-          <li>Enter the total commission rate as a percent of the sale price (default 5.5%).</li>
-          <li>Optionally change the listing and buyer shares of that commission (they should add to 100).</li>
-          <li>Optionally add extra seller fees or concessions.</li>
-          <li>Read total commission, each side in dollars, and seller net proceeds.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

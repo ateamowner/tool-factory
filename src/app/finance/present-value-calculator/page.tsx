@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PresentValueCalculator } from "@/components/tools/PresentValueCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/present-value-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Present Value Calculator — Discount a Future Amount",
+  title: { absolute: toolTitle(href) },
   description:
     "Free present value calculator. Enter a future amount, discount rate, years, compounding frequency, and an optional periodic payment to see present value, the formula, and each step. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function PresentValueCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Present Value Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Present Value Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Discount a future amount</li>
+        <li className="chip inline-flex">Formula and steps</li>
+        </ul>
+      }
+      tool={<PresentValueCalculator />}
+      howtoHeading={<>How to use the present value calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the future amount you expect to receive or need. Use 0 if you only have payments.</li>
+          <li>Enter the annual discount rate % you want to apply.</li>
+          <li>Enter the number of years and choose a compounding frequency.</li>
+          <li>Optionally enter a periodic payment, how often it is paid, and whether it falls at the start or end of each period.</li>
+          <li>Read the present value, the split between lump sum and payments, and the formula steps.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find what a future amount — plus optional periodic payments — is worth today from a
         discount rate, compounding frequency, and number of years. See the formula and every
         step. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Discount a future amount</li>
-        <li className="chip inline-flex">Formula and steps</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <PresentValueCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -140,22 +145,6 @@ export default function PresentValueCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the present value calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the future amount you expect to receive or need. Use 0 if you only have payments.</li>
-          <li>Enter the annual discount rate % you want to apply.</li>
-          <li>Enter the number of years and choose a compounding frequency.</li>
-          <li>Optionally enter a periodic payment, how often it is paid, and whether it falls at the start or end of each period.</li>
-          <li>Read the present value, the split between lump sum and payments, and the formula steps.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

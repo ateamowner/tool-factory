@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { JsonToCsvConverter } from "@/components/tools/JsonToCsvConverter";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/json-to-csv";
 
@@ -60,37 +57,44 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "JSON to CSV Converter — Convert JSON in Your Browser",
+  title: { absolute: toolTitle(href) },
   description:
     "Free json to csv converter. Paste JSON or open a .json file to download CSV in your browser. Arrays of objects, single objects, and arrays of arrays. No upload, no signup.",
   alternates: { canonical: href },
 };
 
 export default function JsonToCsvPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        JSON to CSV Converter
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>JSON to CSV Converter</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">JSON → CSV</li>
+        <li className="chip inline-flex">Copy or download</li>
+        </ul>
+      }
+      tool={<JsonToCsvConverter />}
+      howtoHeading={<>How to use the JSON to CSV converter</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Paste JSON into the box, or choose a local .json file.</li>
+          <li>Confirm the column list and CSV preview look right.</li>
+          <li>Copy the CSV, or download a .csv file for Excel or Sheets.</li>
+          <li>If JSON is invalid or the shape is not tabular, fix the error message and try again.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert JSON to CSV in your browser. Paste an array of objects, a single
         object, or an array of arrays — then copy or download. Files never leave
         the device.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">JSON → CSV</li>
-        <li className="chip inline-flex">Client-side</li>
-        <li className="chip inline-flex">Copy or download</li>
-      </ul>
-
-      <div className="mt-8">
-        <JsonToCsvConverter />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -150,21 +154,6 @@ export default function JsonToCsvPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the JSON to CSV converter
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Paste JSON into the box, or choose a local .json file.</li>
-          <li>Confirm the column list and CSV preview look right.</li>
-          <li>Copy the CSV, or download a .csv file for Excel or Sheets.</li>
-          <li>If JSON is invalid or the shape is not tabular, fix the error message and try again.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

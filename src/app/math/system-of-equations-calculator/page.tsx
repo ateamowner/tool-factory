@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SystemOfEquationsCalculator } from "@/components/tools/SystemOfEquationsCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/system-of-equations-calculator";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "System of Equations Calculator — 2x2 & 3x3 With Steps",
+  title: { absolute: toolTitle(href) },
   description:
     "Free system of equations calculator. Solve 2x2 and 3x3 linear systems by substitution and elimination with every step written out, exact fractions, and no-solution or infinite-solution detection. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function SystemOfEquationsCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">System of Equations Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>System of Equations Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">2x2 and 3x3 systems</li>
+        <li className="chip inline-flex">Substitution steps</li>
+        <li className="chip inline-flex">Elimination steps</li>
+        </ul>
+      }
+      tool={<SystemOfEquationsCalculator />}
+      howtoHeading={<>How to use the system of equations calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose a 2x2 or 3x3 system.</li>
+          <li>Enter the coefficients and the constant for each equation, using 0 for a missing variable.</li>
+          <li>Read the solution, the system type, and the determinant in the result panel.</li>
+          <li>Switch between Elimination and Substitution to see the steps written out.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Solve a system of two or three linear equations and see the work. Switch
         between substitution and elimination, get exact fractions, and find out
         right away if a system has no solution or infinitely many. Everything
         runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">2x2 and 3x3 systems</li>
-        <li className="chip inline-flex">Substitution steps</li>
-        <li className="chip inline-flex">Elimination steps</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <SystemOfEquationsCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">Solve a system of equations by substitution or elimination</h2>
@@ -135,21 +141,6 @@ export default function SystemOfEquationsCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the system of equations calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose a 2x2 or 3x3 system.</li>
-          <li>Enter the coefficients and the constant for each equation, using 0 for a missing variable.</li>
-          <li>Read the solution, the system type, and the determinant in the result panel.</li>
-          <li>Switch between Elimination and Substitution to see the steps written out.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

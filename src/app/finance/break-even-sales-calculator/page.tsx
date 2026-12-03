@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { BreakEvenSalesCalculator } from "@/components/tools/BreakEvenSalesCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/break-even-sales-calculator";
 
@@ -55,37 +52,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Break Even Sales Calculator — Units, Revenue & Margin",
+  title: { absolute: toolTitle(href) },
   description:
     "Free break even sales calculator. Enter fixed costs, variable cost, and price to see contribution margin, break-even units, and sales revenue. Optional target profit. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function BreakEvenSalesCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Break Even Sales Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Break Even Sales Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Units + sales</li>
+        <li className="chip inline-flex">Contribution margin</li>
+        </ul>
+      }
+      tool={<BreakEvenSalesCalculator />}
+      howtoHeading={<>How to use the break even sales calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter total fixed costs for the period.</li>
+          <li>Enter variable cost per unit and selling price per unit.</li>
+          <li>Optionally enter a target profit to see units and sales beyond break-even.</li>
+          <li>Read contribution margin, whole break-even units, exact units, and sales revenue.</li>
+          <li>If price is not above variable cost, raise price or lower variable cost — there is no finite break-even.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the units and sales revenue where contribution margin covers fixed
         costs. Optional target profit shows the extra volume to earn that
         amount.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Units + sales</li>
-        <li className="chip inline-flex">Contribution margin</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <BreakEvenSalesCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -138,22 +143,6 @@ export default function BreakEvenSalesCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the break even sales calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter total fixed costs for the period.</li>
-          <li>Enter variable cost per unit and selling price per unit.</li>
-          <li>Optionally enter a target profit to see units and sales beyond break-even.</li>
-          <li>Read contribution margin, whole break-even units, exact units, and sales revenue.</li>
-          <li>If price is not above variable cost, raise price or lower variable cost — there is no finite break-even.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

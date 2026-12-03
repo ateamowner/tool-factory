@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SquareRootCalculator } from "@/components/tools/SquareRootCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/square-root-calculator";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Square Root Calculator — Simplify Radicals & Cube Roots",
+  title: { absolute: toolTitle(href) },
   description:
     "Free square root calculator. Get the decimal answer and the simplified radical (√72 = 6√2), see if a number is a perfect square, switch to cube roots, and handle negative numbers with i. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function SquareRootCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Square Root Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Square Root Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Simplified radical</li>
+        <li className="chip inline-flex">Perfect square check</li>
+        <li className="chip inline-flex">Cube root toggle</li>
+        </ul>
+      }
+      tool={<SquareRootCalculator />}
+      howtoHeading={<>How to use the square root calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose square root or cube root with the toggle.</li>
+          <li>Enter a number. Negatives and decimals are fine.</li>
+          <li>Read the decimal answer and the simplified radical in the result panel.</li>
+          <li>Follow the steps to see which square or cube factor was pulled out.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the square root of any number as a decimal and as a simplified
         radical, like √72 = 6√2. See whether it is a perfect square, switch to
         cube roots, and get imaginary answers for negative numbers. Everything
         runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Simplified radical</li>
-        <li className="chip inline-flex">Perfect square check</li>
-        <li className="chip inline-flex">Cube root toggle</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <SquareRootCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -133,21 +139,6 @@ export default function SquareRootCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the square root calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose square root or cube root with the toggle.</li>
-          <li>Enter a number. Negatives and decimals are fine.</li>
-          <li>Read the decimal answer and the simplified radical in the result panel.</li>
-          <li>Follow the steps to see which square or cube factor was pulled out.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

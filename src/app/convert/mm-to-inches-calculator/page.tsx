@@ -1,19 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { MmToInchesCalculator } from "@/components/tools/MmToInchesCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
 import { formatLength, MM_PER_INCH } from "@/lib/mm-to-inches";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 import {
   formatInches4,
   mmChartRows,
   mmFaqs as faqs,
   mmWorkedExampleResults,
 } from "@/lib/mm-to-inches-content";
-import { getSiteUrl } from "@/lib/site";
 
 const href = "/convert/mm-to-inches-calculator";
 
@@ -24,39 +20,48 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Mm to Inches Calculator — Millimeters to Inches",
+  title: { absolute: toolTitle(href) },
   description:
     "Free mm to inches calculator. Convert millimeters to inches (and inches back to mm) with the exact 1 inch = 25.4 mm formula. Shows decimal and fractional inches. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function MmToInchesCalculatorPage() {
-  const siteUrl = getSiteUrl();
   const chartRows = mmChartRows();
   const examples = mmWorkedExampleResults();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Mm to Inches Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Mm to Inches Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">1 in = 25.4 mm</li>
+        <li className="chip inline-flex">mm ↔ inches</li>
+        </ul>
+      }
+      tool={<MmToInchesCalculator />}
+      howtoHeading={<>How to use the mm to inches calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose millimeters → inches (default) or inches → millimeters.</li>
+          <li>Enter a length of 0 or more in the selected unit.</li>
+          <li>Read the converted decimal value and the nearest 1/64 inch fraction.</li>
+          <li>Remember 1 inch = 25.4 mm exactly — there is no extra rounding in the formula.</li>
+          <li>Use the decimal inches when a sixty-fourth step is not precise enough.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert millimeters to inches — and inches back to millimeters — with
         the exact 1 inch = 25.4 mm formula. See decimal inches plus a nearest
         1/64 inch fraction. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">1 in = 25.4 mm</li>
-        <li className="chip inline-flex">mm ↔ inches</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <MmToInchesCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -235,22 +240,6 @@ export default function MmToInchesCalculatorPage() {
           uploaded.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the mm to inches calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose millimeters → inches (default) or inches → millimeters.</li>
-          <li>Enter a length of 0 or more in the selected unit.</li>
-          <li>Read the converted decimal value and the nearest 1/64 inch fraction.</li>
-          <li>Remember 1 inch = 25.4 mm exactly — there is no extra rounding in the formula.</li>
-          <li>Use the decimal inches when a sixty-fourth step is not precise enough.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

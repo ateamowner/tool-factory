@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { RoofPitchCalculator } from "@/components/tools/RoofPitchCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/home/roof-pitch-calculator";
 
@@ -52,38 +49,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Roof Pitch Calculator — Pitch, Angle, Slope & Rafter Length",
+  title: { absolute: toolTitle(href) },
   description:
     "Free roof pitch calculator. Enter rise and run to get pitch (x/12), angle in degrees, slope percent, and the rafter multiplier. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function RoofPitchCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Roof Pitch Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Roof Pitch Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Pitch x/12</li>
+        <li className="chip inline-flex">Angle in degrees</li>
+        <li className="chip inline-flex">Slope percent</li>
+        <li className="chip inline-flex">Rafter multiplier</li>
+        </ul>
+      }
+      tool={<RoofPitchCalculator />}
+      howtoHeading={<>How to use the roof pitch calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Measure the rise and the run in the same unit.</li>
+          <li>Enter them above, or tap a common pitch like 6/12.</li>
+          <li>Read the pitch, angle, slope percent, and rafter multiplier.</li>
+          <li>Use the angle box to convert degrees back to a pitch.</li>
+          <li>Carry the multiplier into your roof area math.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Enter the rise and run of a roof to get its pitch as x/12, the angle in
         degrees, the slope as a percent, and the rafter multiplier. Everything
         runs in your browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Pitch x/12</li>
-        <li className="chip inline-flex">Angle in degrees</li>
-        <li className="chip inline-flex">Slope percent</li>
-        <li className="chip inline-flex">Rafter multiplier</li>
-      </ul>
-
-      <div className="mt-8">
-        <RoofPitchCalculator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -125,22 +131,6 @@ export default function RoofPitchCalculatorPage() {
           professional with fall protection.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the roof pitch calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Measure the rise and the run in the same unit.</li>
-          <li>Enter them above, or tap a common pitch like 6/12.</li>
-          <li>Read the pitch, angle, slope percent, and rafter multiplier.</li>
-          <li>Use the angle box to convert degrees back to a pitch.</li>
-          <li>Carry the multiplier into your roof area math.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useMemo, useRef, useState } from "react";
+import { FileDropZone } from "@/components/FileDropZone";
+import { useId, useMemo, useState } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import {
   convertJsonToCsv,
@@ -27,8 +28,6 @@ function downloadCsv(csv: string, fileName: string) {
 
 export function JsonToCsvConverter() {
   const inputId = useId();
-  const fileId = useId();
-  const fileRef = useRef<HTMLInputElement>(null);
   const [jsonText, setJsonText] = useState("");
   const [fileName, setFileName] = useState("data.csv");
   const [fileError, setFileError] = useState("");
@@ -36,7 +35,7 @@ export function JsonToCsvConverter() {
   const result = useMemo(() => convertJsonToCsv(jsonText), [jsonText]);
   const idle = jsonText.trim().length === 0;
 
-  async function onFileChange(fileList: FileList | null) {
+  async function onFileChange(fileList: File[] | null) {
     const file = fileList?.[0];
     if (!file) return;
     setFileError("");
@@ -47,7 +46,6 @@ export function JsonToCsvConverter() {
     } catch {
       setFileError("Could not read that file in this browser.");
     }
-    if (fileRef.current) fileRef.current.value = "";
   }
 
   return (
@@ -119,19 +117,16 @@ export function JsonToCsvConverter() {
           >
             Clear
           </button>
-          <label className="btn-secondary cursor-pointer" htmlFor={fileId}>
-            Choose .json
-            <input
-              id={fileId}
-              ref={fileRef}
-              type="file"
-              accept=".json,application/json,text/json"
-              className="sr-only"
-              onChange={(event) => onFileChange(event.target.files)}
-            />
-          </label>
         </div>
       </form>
+
+      <FileDropZone
+        accept=".json,application/json,text/json"
+        label="Drop a JSON file here or choose a file"
+        hint="Opens .json files."
+        buttonLabel="Choose .json"
+        onFiles={(files) => void onFileChange(files)}
+      />
 
       {fileError ? <p className="text-sm text-danger">{fileError}</p> : null}
 

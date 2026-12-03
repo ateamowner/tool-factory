@@ -8,21 +8,26 @@ export type Crumb = {
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
     <nav aria-label="Breadcrumb" className="text-sm text-muted">
-      <ol className="flex flex-wrap items-center gap-1.5">
+      {/* One line on every width; the current page truncates (full name is the H1 and in BreadcrumbList). */}
+      <ol className="flex min-w-0 items-center gap-1.5 whitespace-nowrap">
         {items.map((item, index) => {
           const last = index === items.length - 1;
           return (
-            <li key={item.href} className="flex items-center gap-1.5">
+            <li key={item.href} className={last ? "flex min-w-0 items-center" : "flex shrink-0 items-center gap-1.5"}>
               {last ? (
-                <span aria-current="page" className="text-muted">
+                <span aria-current="page" className="truncate text-muted">
                   {item.name}
                 </span>
               ) : (
-                <Link className="hover:text-text" href={item.href}>
+                <Link className="inline-flex min-h-6 items-center text-text-2 hover:text-mint" href={item.href}>
                   {item.name}
                 </Link>
               )}
-              {!last ? <span aria-hidden="true">/</span> : null}
+              {!last ? (
+                <span aria-hidden="true" className="text-faint">
+                  /
+                </span>
+              ) : null}
             </li>
           );
         })}

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PValueCalculator } from "@/components/tools/PValueCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/p-value-calculator";
 
@@ -60,39 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "P-Value Calculator — Z, T & Chi-Square, One- or Two-Tailed",
+  title: { absolute: toolTitle(href) },
   description:
     "Free p-value calculator. Get the p-value from a z score, t score or chi-square statistic, one-tailed or two-tailed, and check significance against alpha with critical values. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function PValueCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">P-Value Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>P-Value Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Z-test</li>
+        <li className="chip inline-flex">T-test</li>
+        <li className="chip inline-flex">Chi-square</li>
+        <li className="chip inline-flex">One- and two-tailed</li>
+        <li className="chip inline-flex">Alpha check</li>
+        </ul>
+      }
+      tool={<PValueCalculator />}
+      howtoHeading={<>How to use the p-value calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick the test: Z-test, T-test or Chi-square.</li>
+          <li>Choose two-tailed, right-tailed or left-tailed.</li>
+          <li>Enter your test statistic and, for t and chi-square, the degrees of freedom.</li>
+          <li>Set alpha (0.05 is common), then read the p-value and the significance decision.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the p-value from a z score, t score or chi-square statistic. Choose
         a one-tailed or two-tailed test, set your significance level alpha, and
         see right away whether the result is statistically significant.
         Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Z-test</li>
-        <li className="chip inline-flex">T-test</li>
-        <li className="chip inline-flex">Chi-square</li>
-        <li className="chip inline-flex">One- and two-tailed</li>
-        <li className="chip inline-flex">Alpha check</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <PValueCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <h2 className="text-2xl font-semibold tracking-tight text-text">P-value from a z score, t score or chi-square</h2>
@@ -135,21 +141,6 @@ export default function PValueCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the p-value calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick the test: Z-test, T-test or Chi-square.</li>
-          <li>Choose two-tailed, right-tailed or left-tailed.</li>
-          <li>Enter your test statistic and, for t and chi-square, the degrees of freedom.</li>
-          <li>Set alpha (0.05 is common), then read the p-value and the significance decision.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

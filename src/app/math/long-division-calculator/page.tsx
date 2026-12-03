@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { LongDivisionCalculator } from "@/components/tools/LongDivisionCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/long-division-calculator";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Long Division Calculator — Steps, Remainders & Decimals",
+  title: { absolute: toolTitle(href) },
   description:
     "Free long division calculator that shows the work step by step. Get the quotient and remainder, the decimal answer, and repeating decimals. Works with decimals and negatives.",
   alternates: { canonical: href },
 };
 
 export default function LongDivisionCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Long Division Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Long Division Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Step-by-step work</li>
+        <li className="chip inline-flex">Quotient and remainder</li>
+        <li className="chip inline-flex">Decimals and repeating decimals</li>
+        </ul>
+      }
+      tool={<LongDivisionCalculator />}
+      howtoHeading={<>How to use the long division calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the dividend, the number you want to divide.</li>
+          <li>Enter the divisor, the number you are dividing by. Decimals, negatives, and commas are fine.</li>
+          <li>Choose how many decimal places to work out after the remainder (0 for a whole-number answer).</li>
+          <li>Read the quotient, remainder, and decimal answer, then follow each step of the work.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Divide any two numbers the long way and see every step: bring down,
         divide, multiply, and subtract. Get the quotient with its remainder, the
         decimal answer to the places you choose, and a flag when the decimal
         repeats. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Step-by-step work</li>
-        <li className="chip inline-flex">Quotient and remainder</li>
-        <li className="chip inline-flex">Decimals and repeating decimals</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <LongDivisionCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -136,21 +142,6 @@ export default function LongDivisionCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the long division calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the dividend, the number you want to divide.</li>
-          <li>Enter the divisor, the number you are dividing by. Decimals, negatives, and commas are fine.</li>
-          <li>Choose how many decimal places to work out after the remainder (0 for a whole-number answer).</li>
-          <li>Read the quotient, remainder, and decimal answer, then follow each step of the work.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

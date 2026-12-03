@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { QuadraticFormulaCalculator } from "@/components/tools/QuadraticFormulaCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/quadratic-formula-calculator";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Quadratic Formula Calculator — Roots, Discriminant & Vertex",
+  title: { absolute: toolTitle(href) },
   description:
     "Free quadratic formula calculator. Enter a, b, and c to solve ax² + bx + c = 0 with the discriminant shown step by step, real or complex roots, and the parabola's vertex. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function QuadraticFormulaCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Quadratic Formula Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Quadratic Formula Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Discriminant steps</li>
+        <li className="chip inline-flex">Real and complex roots</li>
+        <li className="chip inline-flex">Vertex and axis</li>
+        </ul>
+      }
+      tool={<QuadraticFormulaCalculator />}
+      howtoHeading={<>How to use the quadratic formula calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Write your equation as ax² + bx + c = 0.</li>
+          <li>Enter a, b, and c. Negative numbers and decimals are fine; a cannot be 0.</li>
+          <li>Follow the steps to see the discriminant and the formula worked out.</li>
+          <li>Read the roots, the root type, and the vertex in the result panel.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Solve ax² + bx + c = 0 with the quadratic formula. See the discriminant
         worked out step by step, get real or complex roots, and find the vertex
         of the parabola. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Discriminant steps</li>
-        <li className="chip inline-flex">Real and complex roots</li>
-        <li className="chip inline-flex">Vertex and axis</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <QuadraticFormulaCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -131,21 +137,6 @@ export default function QuadraticFormulaCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the quadratic formula calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Write your equation as ax² + bx + c = 0.</li>
-          <li>Enter a, b, and c. Negative numbers and decimals are fine; a cannot be 0.</li>
-          <li>Follow the steps to see the discriminant and the formula worked out.</li>
-          <li>Read the roots, the root type, and the vertex in the result panel.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

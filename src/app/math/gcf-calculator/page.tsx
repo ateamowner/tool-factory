@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { GcfCalculator } from "@/components/tools/GcfCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/gcf-calculator";
 
@@ -60,36 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "GCF Calculator — Greatest Common Factor with Steps",
+  title: { absolute: toolTitle(href) },
   description:
     "Free GCF calculator. Find the greatest common factor (GCD/HCF) of 2 to 20 numbers with prime factorization, Euclidean algorithm steps, common factors, and the LCM. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function GcfCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">GCF Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>GCF Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">2 to 20 numbers</li>
+        <li className="chip inline-flex">Prime factorization</li>
+        <li className="chip inline-flex">Euclidean steps &amp; LCM</li>
+        </ul>
+      }
+      tool={<GcfCalculator />}
+      howtoHeading={<>How to use the GCF calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Type two or more whole numbers, separated by commas or spaces.</li>
+          <li>Read the GCF, the LCM, and whether the numbers are relatively prime.</li>
+          <li>Check the prime factorization of each number to see the shared primes.</li>
+          <li>Follow the Euclidean algorithm steps to see how the GCF was found.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Find the greatest common factor of two or more whole numbers. See the
         prime factorization, the Euclidean algorithm steps, every common
         factor, and the least common multiple. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">2 to 20 numbers</li>
-        <li className="chip inline-flex">Prime factorization</li>
-        <li className="chip inline-flex">Euclidean steps &amp; LCM</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <GcfCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -139,21 +145,6 @@ export default function GcfCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the GCF calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Type two or more whole numbers, separated by commas or spaces.</li>
-          <li>Read the GCF, the LCM, and whether the numbers are relatively prime.</li>
-          <li>Check the prime factorization of each number to see the shared primes.</li>
-          <li>Follow the Euclidean algorithm steps to see how the GCF was found.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,14 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { FutureValueCalculator } from "@/components/tools/FutureValueCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
 import { formatPercent, formatUsd } from "@/lib/future-value";
 import { fvFaqs as faqs, fvWorkedExampleResults } from "@/lib/future-value-content";
-import { getSiteUrl } from "@/lib/site";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/future-value-calculator";
 
@@ -19,38 +15,47 @@ const crumbs = [
 ];
 
 export const metadata: Metadata = {
-  title: "Future Value Calculator — Compound Interest & Growth",
+  title: { absolute: toolTitle(href) },
   description:
     "Free future value calculator. Enter an initial investment, optional periodic contribution, annual interest rate, compounding frequency, and years to see future value and interest earned. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function FutureValueCalculatorPage() {
-  const siteUrl = getSiteUrl();
   const examples = fvWorkedExampleResults();
 
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Future Value Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Future Value Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">PV + contributions</li>
+        <li className="chip inline-flex">Compound interest</li>
+        </ul>
+      }
+      tool={<FutureValueCalculator />}
+      howtoHeading={<>How to use the future value calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the initial investment (present value). Use 0 if you will only contribute over time.</li>
+          <li>Optionally enter a periodic contribution and how often you add it (monthly is common).</li>
+          <li>Choose end-of-period deposits (ordinary annuity) or start-of-period (annuity due).</li>
+          <li>Enter the annual interest rate % and compounding frequency (annual, monthly, or daily).</li>
+          <li>Enter the number of years, then read future value, total contributions, interest, and the schedule.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate what an initial investment is worth later — plus optional
         periodic contributions — from an annual interest rate, compounding
         frequency, and number of years. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">PV + contributions</li>
-        <li className="chip inline-flex">Compound interest</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <FutureValueCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -181,22 +186,6 @@ export default function FutureValueCalculatorPage() {
           ))}
         </div>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the future value calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the initial investment (present value). Use 0 if you will only contribute over time.</li>
-          <li>Optionally enter a periodic contribution and how often you add it (monthly is common).</li>
-          <li>Choose end-of-period deposits (ordinary annuity) or start-of-period (annuity due).</li>
-          <li>Enter the annual interest rate % and compounding frequency (annual, monthly, or daily).</li>
-          <li>Enter the number of years, then read future value, total contributions, interest, and the schedule.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

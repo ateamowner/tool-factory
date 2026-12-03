@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { DateCalculator } from "@/components/tools/DateCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/date-calculator";
 
@@ -60,38 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Date Calculator — Days Between Dates & Add or Subtract Days",
+  title: { absolute: toolTitle(href) },
   description:
     "Free date calculator. Count the days between two dates, or add and subtract days, weeks, months, and years from any date. Shows years, months, days, weeks, and weekdays. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function DateCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Date Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Date Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Days between dates</li>
+        <li className="chip inline-flex">Add or subtract time</li>
+        </ul>
+      }
+      tool={<DateCalculator />}
+      howtoHeading={<>How to use the date calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose Days between dates or Add or subtract.</li>
+          <li>Pick a start date.</li>
+          <li>Pick an end date, or enter years, months, weeks, and days to add or subtract.</li>
+          <li>Optional: include the end date in the count.</li>
+          <li>Read the total days, the years-months-days breakdown, or the result date.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Count the days between two dates, or add and subtract days, weeks,
         months, and years to find a future or past date. See the gap in
         years, months, and days, total weeks, and weekdays. Everything runs in
         the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Days between dates</li>
-        <li className="chip inline-flex">Add or subtract time</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <DateCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -129,7 +134,6 @@ export default function DateCalculatorPage() {
           .
         </p>
       </section>
-
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90" aria-labelledby="who-heading">
         <h2 id="who-heading" className="text-2xl font-semibold tracking-tight text-text">
@@ -185,22 +189,6 @@ export default function DateCalculatorPage() {
           server.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the date calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose Days between dates or Add or subtract.</li>
-          <li>Pick a start date.</li>
-          <li>Pick an end date, or enter years, months, weeks, and days to add or subtract.</li>
-          <li>Optional: include the end date in the count.</li>
-          <li>Read the total days, the years-months-days breakdown, or the result date.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

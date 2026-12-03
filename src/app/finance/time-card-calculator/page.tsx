@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { TimeCardCalculator } from "@/components/tools/TimeCardCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/time-card-calculator";
 
@@ -60,38 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Time Card Calculator — Weekly Hours & Overtime",
+  title: { absolute: toolTitle(href) },
   description:
     "Free time card calculator. Enter start and end times and unpaid breaks for each day to total weekly hours in h:mm and decimal, split overtime after 40 hours, and estimate gross pay. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function TimeCardCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Time Card Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Time Card Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Mon–Sun time sheet</li>
+        <li className="chip inline-flex">Overnight shifts</li>
+        </ul>
+      }
+      tool={<TimeCardCalculator />}
+      howtoHeading={<>How to use the time card calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter a start and end time for each day you worked; leave other days blank.</li>
+          <li>Add unpaid break minutes for each day (for example, 30 for lunch).</li>
+          <li>Optional: enter your hourly rate to see gross pay.</li>
+          <li>Adjust the overtime threshold (40 by default) and multiplier (1.5 by default) if needed.</li>
+          <li>Read total hours in h:mm and decimal, the regular and overtime split, and gross pay.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Add up a week of clock-in and clock-out times. Enter start, end, and
         unpaid break minutes for each day to get total hours in h:mm and
         decimal, overtime after 40 hours, and optional gross pay. Everything
         runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Mon–Sun time sheet</li>
-        <li className="chip inline-flex">Overnight shifts</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <TimeCardCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -136,22 +141,6 @@ export default function TimeCardCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the time card calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter a start and end time for each day you worked; leave other days blank.</li>
-          <li>Add unpaid break minutes for each day (for example, 30 for lunch).</li>
-          <li>Optional: enter your hourly rate to see gross pay.</li>
-          <li>Adjust the overtime threshold (40 by default) and multiplier (1.5 by default) if needed.</li>
-          <li>Read total hours in h:mm and decimal, the regular and overtime split, and gross pay.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

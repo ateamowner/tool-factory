@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { WattsToAmpsCalculator } from "@/components/tools/WattsToAmpsCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/watts-to-amps";
 
@@ -60,39 +57,48 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Watts to Amps Calculator — DC, AC Single & Three Phase (Amps to Watts Too)",
+  title: { absolute: toolTitle(href) },
   description:
     "Free watts to amps calculator. Convert watts to amps or amps to watts for DC, AC single phase, and AC three phase with voltage and power factor. Shows the formula.",
   alternates: { canonical: href },
 };
 
 export default function WattsToAmpsPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Watts to Amps Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Watts to Amps Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Watts → amps</li>
+        <li className="chip inline-flex">Amps → watts</li>
+        <li className="chip inline-flex">DC, 1φ, 3φ</li>
+        <li className="chip inline-flex">Power factor</li>
+        </ul>
+      }
+      tool={<WattsToAmpsCalculator />}
+      howtoHeading={<>How to use the watts to amps calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose Watts → Amps or Amps → Watts.</li>
+          <li>Pick DC, AC single phase, or AC three phase.</li>
+          <li>Enter the watts (or amps) and the voltage.</li>
+          <li>For AC, enter the power factor. For three phase, say whether the voltage is line to line or line to neutral.</li>
+          <li>Read the result and the formula used.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Convert watts to amps, or amps to watts, for DC, AC single phase, and AC
         three phase circuits. Enter the voltage and, for AC, the power factor.
         See the current, power, apparent power in VA, and the exact formula
         used. Everything runs in your browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Watts → amps</li>
-        <li className="chip inline-flex">Amps → watts</li>
-        <li className="chip inline-flex">DC, 1φ, 3φ</li>
-        <li className="chip inline-flex">Power factor</li>
-      </ul>
-
-      <div className="mt-8">
-        <WattsToAmpsCalculator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90" aria-labelledby="formula-heading">
         <h2 id="formula-heading" className="text-2xl font-semibold tracking-tight text-text">
@@ -131,22 +137,6 @@ export default function WattsToAmpsPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the watts to amps calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose Watts → Amps or Amps → Watts.</li>
-          <li>Pick DC, AC single phase, or AC three phase.</li>
-          <li>Enter the watts (or amps) and the voltage.</li>
-          <li>For AC, enter the power factor. For three phase, say whether the voltage is line to line or line to neutral.</li>
-          <li>Read the result and the formula used.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

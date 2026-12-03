@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { UuidGenerator } from "@/components/tools/UuidGenerator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/dev/uuid-generator";
 
@@ -45,34 +42,42 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "UUID Generator — Free Online GUID Generator (v4 & v7)",
+  title: { absolute: toolTitle(href) },
   description:
     "Free UUID generator and online GUID generator. Create UUID v4 or UUID v7 in bulk, then copy one or copy all. Uses Web Crypto in your browser.",
   alternates: { canonical: href },
 };
 
 export default function UuidGeneratorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        UUID Generator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>UUID Generator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">UUID v4</li>
+        <li className="chip inline-flex">UUID v7</li>
+        </ul>
+      }
+      tool={<UuidGenerator />}
+      howtoHeading={<>How to use the UUID generator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose UUID v4 (random) or UUID v7 (time-ordered).</li>
+          <li>Set how many IDs to create, from 1 to 1,000.</li>
+          <li>Select Generate. Each row is a unique identifier.</li>
+          <li>Copy one ID, or copy all for a list you can paste into a file or script.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Generate UUID v4 and UUID v7 locally — the same page works as an online GUID generator.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">UUID v4</li>
-        <li className="chip inline-flex">UUID v7</li>
-      </ul>
-
-      <div className="mt-8">
-        <UuidGenerator />
-      </div>
 
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -109,21 +114,6 @@ export default function UuidGeneratorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the UUID generator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose UUID v4 (random) or UUID v7 (time-ordered).</li>
-          <li>Set how many IDs to create, from 1 to 1,000.</li>
-          <li>Select Generate. Each row is a unique identifier.</li>
-          <li>Copy one ID, or copy all for a list you can paste into a file or script.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

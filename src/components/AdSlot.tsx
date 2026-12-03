@@ -1,23 +1,38 @@
-export function AdPlaceholder() {
+/**
+ * AD SLOT placeholders only — no publisher ID, no ad script. Heights are
+ * reserved (standard IAB sizes, used only as space) so nothing shifts later.
+ * rect = 300×250 area (280 px reserved) · leader = 320×100 / 728×90.
+ */
+export type AdPosition = "a" | "b" | "c";
+export type AdSize = "rect" | "leader";
+
+export function AdPlaceholder({
+  position = "c",
+  size = "leader",
+}: {
+  position?: AdPosition;
+  size?: AdSize;
+}) {
   return (
-    <div
-      className="ad-slot flex min-h-20 items-center justify-center rounded-2xl px-4 py-8 text-center"
+    <aside
+      aria-label="Advertisement"
+      className={`ad-slot ${size === "rect" ? "ad-rect" : "ad-leader"}`}
       data-ad-slot="placeholder"
+      data-ad-position={position}
     >
       {/* AD SLOT placeholder — no publisher ID or third-party ad script */}
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-        AD SLOT
-      </p>
-    </div>
+      <p className="mono-label text-muted">AD SLOT</p>
+    </aside>
   );
 }
 
+/** Global slot C, above the footer on every page. */
 export function AdSlot() {
   return (
-    <aside className="px-4 pb-4 sm:px-6" aria-label="Advertisement">
-      <div className="mx-auto max-w-6xl">
-        <AdPlaceholder />
+    <div className="page-gutter pb-6">
+      <div className="content-col">
+        <AdPlaceholder position="c" size="leader" />
       </div>
-    </aside>
+    </div>
   );
 }

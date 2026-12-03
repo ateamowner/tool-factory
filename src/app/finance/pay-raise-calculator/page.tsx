@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { PayRaiseCalculator } from "@/components/tools/PayRaiseCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/pay-raise-calculator";
 
@@ -60,39 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Pay Raise Calculator — New Pay & Raise Percentage",
+  title: { absolute: toolTitle(href) },
   description:
     "Free pay raise calculator. Enter a raise as a percent or dollar amount, or find the raise percent between old and new pay. Hourly or salary, with new pay per hour, week, month and year.",
   alternates: { canonical: href },
 };
 
 export default function PayRaiseCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Pay Raise Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Pay Raise Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Percent or dollar raise</li>
+        <li className="chip inline-flex">Reverse raise %</li>
+        <li className="chip inline-flex">Hourly or salary</li>
+        </ul>
+      }
+      tool={<PayRaiseCalculator />}
+      howtoHeading={<>How to use the pay raise calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Choose Raise by %, Raise by $, or Find raise %.</li>
+          <li>Pick hourly or salary and enter your current pay.</li>
+          <li>Enter the raise, or your new pay to find the percent.</li>
+          <li>Set hours per week, then read new pay and the difference per hour, week, month, and year.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         See what a raise is worth. Enter it as a percent or a dollar amount, or
         work backward from your old and new pay to get the raise percent. Works
         for hourly wages and salaries, and shows new pay per hour, week, month,
         and year with the dollar difference. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Percent or dollar raise</li>
-        <li className="chip inline-flex">Reverse raise %</li>
-        <li className="chip inline-flex">Hourly or salary</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <PayRaiseCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -132,21 +136,6 @@ export default function PayRaiseCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the pay raise calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Choose Raise by %, Raise by $, or Find raise %.</li>
-          <li>Pick hourly or salary and enter your current pay.</li>
-          <li>Enter the raise, or your new pay to find the percent.</li>
-          <li>Set hours per week, then read new pay and the difference per hour, week, month, and year.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CdRateCalculator } from "@/components/tools/CdRateCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/cd-rate-calculator";
 
@@ -60,37 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "CD Rate Calculator — APY, Term & Ending Balance",
+  title: { absolute: toolTitle(href) },
   description:
     "Free CD rate calculator. Enter deposit, APY or interest rate, term, and compounding to see ending balance, interest earned, and a year-by-year schedule. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function CdRateCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        CD Rate Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>CD Rate Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">APY or interest rate</li>
+        <li className="chip inline-flex">Term + compounding</li>
+        </ul>
+      }
+      tool={<CdRateCalculator />}
+      howtoHeading={<>How to use the CD rate calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the CD deposit amount (greater than 0).</li>
+          <li>Choose APY (the usual bank quote) or nominal interest rate.</li>
+          <li>Enter the annual percent from the offer.</li>
+          <li>Enter the term in months or years, then pick compounding frequency.</li>
+          <li>Read ending balance, interest earned, APY, and the year-by-year schedule.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate what a certificate of deposit pays — ending balance, interest
         earned, and a year-by-year schedule — from deposit, APY or interest
         rate, term, and compounding. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">APY or interest rate</li>
-        <li className="chip inline-flex">Term + compounding</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <CdRateCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -142,22 +147,6 @@ export default function CdRateCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the CD rate calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the CD deposit amount (greater than 0).</li>
-          <li>Choose APY (the usual bank quote) or nominal interest rate.</li>
-          <li>Enter the annual percent from the offer.</li>
-          <li>Enter the term in months or years, then pick compounding frequency.</li>
-          <li>Read ending balance, interest earned, APY, and the year-by-year schedule.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

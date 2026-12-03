@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { CapRateCalculator } from "@/components/tools/CapRateCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/cap-rate-calculator";
 
@@ -52,37 +49,47 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Cap Rate Calculator — NOI and Capitalization Rate",
+  title: { absolute: toolTitle(href) },
   description:
     "Free cap rate calculator. Enter value, rent, vacancy, and expenses to get NOI and the capitalization rate, plus the value implied by a target cap rate. Nothing is uploaded.",
   alternates: { canonical: href },
 };
 
 export default function CapRateCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Cap Rate Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Cap Rate Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">NOI and cap rate</li>
+        <li className="chip inline-flex">Vacancy loss</li>
+        <li className="chip inline-flex">Implied value</li>
+        </ul>
+      }
+      tool={<CapRateCalculator />}
+      howtoHeading={<>How to use the cap rate calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter the property value or purchase price.</li>
+          <li>Enter gross annual rental income and a vacancy percent.</li>
+          <li>Enter operating expenses in dollars a year or as a percent of income.</li>
+          <li>Read the NOI and cap rate.</li>
+          <li>Enter a target cap rate to see the value it implies.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Work out the capitalization rate of a rental property. Enter the price,
         gross rent, vacancy, and operating expenses to see net operating income
         and the cap rate. Add a target cap rate to see what value it implies.
         Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">NOI and cap rate</li>
-        <li className="chip inline-flex">Vacancy loss</li>
-        <li className="chip inline-flex">Implied value</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <CapRateCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -118,22 +125,6 @@ export default function CapRateCalculatorPage() {
           expenses, and market cap rates vary by property and location.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the cap rate calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter the property value or purchase price.</li>
-          <li>Enter gross annual rental income and a vacancy percent.</li>
-          <li>Enter operating expenses in dollars a year or as a percent of income.</li>
-          <li>Read the NOI and cap rate.</li>
-          <li>Enter a target cap rate to see the value it implies.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

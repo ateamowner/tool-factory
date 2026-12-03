@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { SignificantFiguresCalculator } from "@/components/tools/SignificantFiguresCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/significant-figures-calculator";
 
@@ -60,37 +57,46 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Significant Figures Calculator — Count & Round Sig Figs",
+  title: { absolute: toolTitle(href) },
   description:
     "Free significant figures calculator. Count sig figs in any number, see which zeros count, and round to any number of significant figures. Handles trailing zeros, decimals and scientific notation, with steps.",
   alternates: { canonical: href },
 };
 
 export default function SignificantFiguresCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">Significant Figures Calculator</h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Significant Figures Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Sig fig counter</li>
+        <li className="chip inline-flex">Round to N sig figs</li>
+        <li className="chip inline-flex">Trailing zeros & scientific notation</li>
+        </ul>
+      }
+      tool={<SignificantFiguresCalculator />}
+      howtoHeading={<>How to use the significant figures calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Type a number exactly as written, including any trailing zeros or decimal point. Scientific notation like 6.02e23 or 6.02 × 10^23 works too.</li>
+          <li>Read the sig fig count and see each digit marked as significant, placeholder or ambiguous.</li>
+          <li>Enter how many significant figures you want to round to.</li>
+          <li>Copy the rounded answer in standard form, scientific notation or E notation, and follow the steps.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Count the significant figures in any number and see exactly which digits
         count, which zeros are placeholders and which are ambiguous. Round to any
         number of sig figs and get the answer in standard form, scientific
         notation and E notation, with steps. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Sig fig counter</li>
-        <li className="chip inline-flex">Round to N sig figs</li>
-        <li className="chip inline-flex">Trailing zeros & scientific notation</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <SignificantFiguresCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>Five rules decide which digits are significant:</p>
@@ -141,21 +147,6 @@ export default function SignificantFiguresCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the significant figures calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Type a number exactly as written, including any trailing zeros or decimal point. Scientific notation like 6.02e23 or 6.02 × 10^23 works too.</li>
-          <li>Read the sig fig count and see each digit marked as significant, placeholder or ambiguous.</li>
-          <li>Enter how many significant figures you want to round to.</li>
-          <li>Copy the rounded answer in standard form, scientific notation or E notation, and follow the steps.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

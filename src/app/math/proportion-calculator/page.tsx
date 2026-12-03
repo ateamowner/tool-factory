@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { ProportionCalculator } from "@/components/tools/ProportionCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/math/proportion-calculator";
 
@@ -60,38 +57,45 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Proportion Calculator — Solve x & Check if Ratios Are Proportional",
+  title: { absolute: toolTitle(href) },
   description:
     "Free proportion calculator. Solve A / B = C / D for a missing value by cross-multiplying, or check if two ratios are proportional with cross products and the scale factor. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function ProportionCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        Proportion Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>Proportion Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Solve for x</li>
+        <li className="chip inline-flex">Check proportions</li>
+        <li className="chip inline-flex">Cross products &amp; scale factor</li>
+        </ul>
+      }
+      tool={<ProportionCalculator />}
+      howtoHeading={<>How to use the proportion calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Pick Solve for the missing value or Check if ratios are proportional.</li>
+          <li>To solve, fill in three of A, B, C, and D and leave the unknown blank.</li>
+          <li>To check, enter all four numbers.</li>
+          <li>Read the answer, the cross products A × D and B × C, and the scale factor.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Solve a proportion A / B = C / D for the missing value, or check
         whether two ratios are proportional. See the cross products and the
         scale factor. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Solve for x</li>
-        <li className="chip inline-flex">Check proportions</li>
-        <li className="chip inline-flex">Cross products &amp; scale factor</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <ProportionCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -142,21 +146,6 @@ export default function ProportionCalculatorPage() {
           .
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the proportion calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Pick Solve for the missing value or Check if ratios are proportional.</li>
-          <li>To solve, fill in three of A, B, C, and D and leave the unknown blank.</li>
-          <li>To check, enter all four numbers.</li>
-          <li>Read the answer, the cross products A × D and B × C, and the scale factor.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }

@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { FaqSection } from "@/components/FaqSection";
-import { JsonLd } from "@/components/JsonLd";
-import { RelatedTools } from "@/components/RelatedTools";
 import { HelocCalculator } from "@/components/tools/HelocCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
-import { getSiteUrl } from "@/lib/site";
+import { type FaqItem } from "@/lib/faq-schema";
+import { ToolPageShell } from "@/components/ToolPageShell";
+import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/heloc-calculator";
 
@@ -60,23 +57,42 @@ const faqs: FaqItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "HELOC Calculator — Draw & Repayment Payments, LTV & CLTV",
+  title: { absolute: toolTitle(href) },
   description:
     "Free HELOC calculator. Estimate interest-only draw payments, fully amortizing repayment payments, the payment jump, LTV/CLTV, max HELOC from equity, and total interest — with optional extra payments. Runs in your browser.",
   alternates: { canonical: href },
 };
 
 export default function HelocCalculatorPage() {
-  const siteUrl = getSiteUrl();
-
   return (
-    <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
-      <JsonLd data={faqPageJsonLd(faqs)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs, siteUrl)} />
-      <Breadcrumbs items={crumbs} />
-      <h1 className="mt-6 text-4xl font-[650] tracking-tight sm:text-5xl">
-        HELOC Calculator
-      </h1>
+    <ToolPageShell
+      href={href}
+      crumbs={crumbs}
+      faqs={faqs}
+      description={String(metadata.description)}
+      heading={<>HELOC Calculator</>}
+      chips={
+        <ul className="mt-3 flex flex-wrap gap-2">
+        <li className="chip inline-flex">Draw + repayment phases</li>
+        <li className="chip inline-flex">Payment jump highlighted</li>
+        <li className="chip inline-flex">LTV &amp; CLTV</li>
+        <li className="chip inline-flex">Extra payments</li>
+        </ul>
+      }
+      tool={<HelocCalculator />}
+      howtoHeading={<>How to use the HELOC calculator</>}
+      howtoSteps={
+        <>
+        <ol className="steps">
+          <li>Enter home value and first mortgage balance.</li>
+          <li>Enter the HELOC credit limit and the amount currently drawn.</li>
+          <li>Enter the HELOC APR, draw years, and repayment years.</li>
+          <li>Optional: add extra monthly principal for the repayment phase, and adjust max CLTV %.</li>
+          <li>Read the interest-only draw payment, amortizing repayment payment, payment jump, LTV/CLTV, and schedule.</li>
+        </ol>
+        </>
+      }
+    >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate home equity line of credit payments for both phases: interest-only
         during the draw period on the balance you have drawn, then a fully
@@ -84,17 +100,6 @@ export default function HelocCalculatorPage() {
         combined LTV, max HELOC from a CLTV cap, and optional extra principal in
         repayment. Everything runs in the browser.
       </p>
-      <ul className="mt-5 flex flex-wrap gap-2">
-        <li className="chip inline-flex">Draw + repayment phases</li>
-        <li className="chip inline-flex">Payment jump highlighted</li>
-        <li className="chip inline-flex">LTV &amp; CLTV</li>
-        <li className="chip inline-flex">Extra payments</li>
-        <li className="chip inline-flex">Stays on your device</li>
-      </ul>
-
-      <div className="mt-8">
-        <HelocCalculator />
-      </div>
 
       <section className="prose-tool mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90">
         <p>
@@ -143,22 +148,6 @@ export default function HelocCalculatorPage() {
           hub.
         </p>
       </section>
-
-      <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
-        <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
-          How to use the HELOC calculator
-        </h2>
-        <ol className="mt-4 list-decimal space-y-2 pl-5 leading-7">
-          <li>Enter home value and first mortgage balance.</li>
-          <li>Enter the HELOC credit limit and the amount currently drawn.</li>
-          <li>Enter the HELOC APR, draw years, and repayment years.</li>
-          <li>Optional: add extra monthly principal for the repayment phase, and adjust max CLTV %.</li>
-          <li>Read the interest-only draw payment, amortizing repayment payment, payment jump, LTV/CLTV, and schedule.</li>
-        </ol>
-      </section>
-
-      <FaqSection faqs={faqs} />
-      <RelatedTools currentHref={href} />
-    </main>
+    </ToolPageShell>
   );
 }
