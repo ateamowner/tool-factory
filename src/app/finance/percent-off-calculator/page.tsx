@@ -5,7 +5,15 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { PercentOffCalculator } from "@/components/tools/PercentOffCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
+import { formatPercent, formatUsd } from "@/lib/percent-off";
+import {
+  PERCENT_OFF_REVERSE_EXAMPLE,
+  percentOffFaqs as faqs,
+  percentOffReverseResult,
+  percentOffSingleResults,
+  percentOffStackedResults,
+} from "@/lib/percent-off-content";
 import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/percent-off-calculator";
@@ -14,49 +22,6 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Finance", href: "/finance" },
   { name: "Percent Off Calculator", href },
-];
-
-const faqs: FaqItem[] = [
-  {
-    question: "How does a percent off calculator work?",
-    answer:
-      "A percent off calculator starts from the original (list) price and either a percent off, a sale price, or dollars off. Discount $ = original × (percent off / 100). Sale price = original − discount. From original and sale price it returns percent off and discount dollars. From original and dollars off it returns percent off and the sale price.",
-  },
-  {
-    question: "What is the percent off formula?",
-    answer:
-      "Percent off = ((original price − sale price) / original price) × 100. Discount dollars = original × (percent off / 100). Sale price = original × (1 − percent off / 100). Example: $80 original and 25% off is $20 off and a $60 sale price.",
-  },
-  {
-    question: "How do I find the sale price from a percent off?",
-    answer:
-      "Sale price = original price × (1 − percent off / 100). A 20% off sale on $100 is $80. A 100% off sale is $0. Percent off must be 100% or less — more than 100% would make a negative price.",
-  },
-  {
-    question: "How do I find percent off from the original and sale price?",
-    answer:
-      "Subtract the sale price from the original, divide by the original, and multiply by 100. $80 down to $60 is ($20 / $80) × 100 = 25% off. The sale price cannot be higher than the original — that is a markup, not a discount.",
-  },
-  {
-    question: "Is this the same as a percentage off calculator or percent discount calculator?",
-    answer:
-      "Yes. People also search for a percentage off calculator or a percent discount calculator. Those names point at this same percent off calculator page. There is no second URL for those aliases.",
-  },
-  {
-    question: "What numbers can I enter?",
-    answer:
-      "Original price, percent off, sale price, and discount dollars must be finite and non-negative. Original price must be greater than 0 because percent off divides by that price. Percent off can be 0% (pay full price) through 100% (free). Sale price and dollars off cannot exceed the original.",
-  },
-  {
-    question: "Does this percent off calculator upload my numbers?",
-    answer:
-      "No. Original price, percent off, sale price, and discount dollars are calculated in your browser. Nothing is sent to a server or stored on our side.",
-  },
-  {
-    question: "Is this tax or pricing advice?",
-    answer:
-      "No. Results are an educational estimate of a single percent-off discount from the numbers you enter. Stacked coupons, BOGO, tax, shipping, and how a store rounds can differ. Check the offer or a qualified advisor before you buy or set prices.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -68,6 +33,9 @@ export const metadata: Metadata = {
 
 export default function PercentOffCalculatorPage() {
   const siteUrl = getSiteUrl();
+  const singles = percentOffSingleResults();
+  const reverse = percentOffReverseResult();
+  const stackedExamples = percentOffStackedResults();
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
@@ -98,7 +66,8 @@ export default function PercentOffCalculatorPage() {
           this item is listed at a known price, what do you pay after a percent
           discount, and how many dollars come off? Enter original price plus
           percent off, or original plus sale price. A third mode starts from
-          dollars off and returns the matching percent and sale price.
+          dollars off and returns the matching percent and sale price, and a
+          fourth stacks up to three percents one after another.
         </p>
         <p>
           The formula is percent off = ((original − sale price) / original) ×
@@ -115,7 +84,8 @@ export default function PercentOffCalculatorPage() {
         </p>
         <p>
           Results are educational estimates, not tax or pricing advice.
-          Stacked coupons, tax, and shipping can differ. Everything runs in
+          Tax and shipping can differ, and back-to-back discounts need the
+          Stacked % off mode. Everything runs in
           your browser. Totals never leave the device, and there is no account.
         </p>
         <p>
@@ -147,6 +117,87 @@ export default function PercentOffCalculatorPage() {
         </p>
       </section>
 
+      <section className="mt-12 max-w-3xl" aria-labelledby="stacked-heading">
+        <h2 id="stacked-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Stacked discounts: 20% then 10% is 28% off, not 30%
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-muted">
+          When a second discount applies to the already-reduced price, multiply the
+          remaining fractions: total off = 1 − (1 − 0.20) × (1 − 0.10) = 28%. Choose
+          Stacked % off in the calculator to see every step. These examples use the same
+          calculation.
+        </p>
+        <div className="mt-4 space-y-6">
+          {stackedExamples.map((example, index) => (
+            <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h3 className="text-lg font-semibold text-text">
+                Stacked example {index + 1}: {example.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+              <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+                <table className="w-full min-w-[26rem] text-left text-sm">
+                  <caption className="sr-only">Step-by-step stacked discount for {example.title}</caption>
+                  <thead className="text-xs text-muted">
+                    <tr>
+                      <th scope="col" className="px-3 py-2 font-medium">Step</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Price before</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Percent off</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Dollars off</th>
+                      <th scope="col" className="px-3 py-2 font-medium">Price after</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {example.result.steps.map((step) => (
+                      <tr key={step.step} className="border-t border-line">
+                        <td className="px-3 py-2 tabular-nums">{step.step}</td>
+                        <td className="px-3 py-2 tabular-nums">{formatUsd(step.priceBefore)}</td>
+                        <td className="px-3 py-2 tabular-nums">{formatPercent(step.percentOff)}</td>
+                        <td className="px-3 py-2 tabular-nums">{formatUsd(step.discountAmount)}</td>
+                        <td className="px-3 py-2 tabular-nums">{formatUsd(step.priceAfter)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-3 text-[15px] font-medium text-text">
+                Final price {formatUsd(example.result.finalPrice ?? 0)}; total{" "}
+                {formatUsd(example.result.totalDiscount ?? 0)} off ={" "}
+                {formatPercent(example.result.effectivePercentOff ?? 0)} (the percents sum to{" "}
+                {formatPercent(example.result.naiveSumPercent ?? 0)}).
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="examples-heading">
+        <h2 id="examples-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Worked percent off examples
+        </h2>
+        <div className="mt-4 space-y-6">
+          {singles.map((example) => (
+            <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h3 className="text-lg font-semibold text-text">{example.title}</h3>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+              <p className="mt-3 text-[15px] font-medium text-text">
+                {formatUsd(example.result.originalPrice ?? 0)} × {formatPercent(example.result.percentOff ?? 0)} ={" "}
+                {formatUsd(example.result.discountAmount ?? 0)} off, so the sale price is{" "}
+                {formatUsd(example.result.finalPrice ?? 0)}.
+              </p>
+            </article>
+          ))}
+          <article className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+            <h3 className="text-lg font-semibold text-text">{PERCENT_OFF_REVERSE_EXAMPLE.title}</h3>
+            <p className="mt-2 text-[15px] leading-7 text-muted">{PERCENT_OFF_REVERSE_EXAMPLE.story}</p>
+            <p className="mt-3 text-[15px] font-medium text-text">
+              ({formatUsd(reverse.originalPrice ?? 0)} − {formatUsd(reverse.finalPrice ?? 0)}) /{" "}
+              {formatUsd(reverse.originalPrice ?? 0)} × 100 = {formatPercent(reverse.percentOff ?? 0)} off (
+              {formatUsd(reverse.discountAmount ?? 0)}).
+            </p>
+          </article>
+        </div>
+      </section>
+
       <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
         <h2 id="howto-heading" className="text-2xl font-semibold tracking-tight text-text">
           How to use the percent off calculator
@@ -156,7 +207,7 @@ export default function PercentOffCalculatorPage() {
           <li>Enter an original price greater than 0.</li>
           <li>Enter the matching second number for that mode (percent off, sale price, or dollars off).</li>
           <li>Read sale price, discount dollars, and percent off.</li>
-          <li>Remember percent off is on the original price — stacked coupons and tax are not included.</li>
+          <li>Remember percent off is on the original price. For back-to-back discounts use Stacked % off; tax is not included.</li>
         </ol>
       </section>
 
