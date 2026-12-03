@@ -5,7 +5,15 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { EmergencyFundCalculator } from "@/components/tools/EmergencyFundCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { formatUsd } from "@/lib/future-value";
+import {
+  EMERGENCY_FUND_SOURCES,
+  EMERGENCY_FUND_SOURCES_VERIFIED,
+  emergencyFundFaqs as faqs,
+  householdExampleResults,
+} from "@/lib/emergency-fund-content";
+import { EXPENSE_LINE_ITEMS } from "@/lib/emergency-fund";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
 import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/emergency-fund-calculator";
@@ -14,39 +22,6 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Finance", href: "/finance" },
   { name: "Emergency Fund Calculator", href },
-];
-
-const faqs: FaqItem[] = [
-  {
-    question: "How does an emergency fund calculator work?",
-    answer:
-      "An emergency fund calculator multiplies your monthly essential expenses by a target number of months — usually 3 to 12, with 6 as a common default. That product is the target fund. Subtract what you already have saved to see the gap, or a surplus if you are already over the target.",
-  },
-  {
-    question: "How many months of expenses should I save?",
-    answer:
-      "Three months is a common starter target. Six months is the usual recommendation for a steadier cushion. Twelve months can make sense if income is irregular or a job search would take longer. This emergency fund calculator lets you pick any target from 3 to 12 months.",
-  },
-  {
-    question: "What counts as monthly essential expenses?",
-    answer:
-      "Use costs you would still need in a job loss or emergency: housing, food, utilities, insurance, transport, and minimum debt payments. Skip discretionary spending you can pause. Enter one monthly total, or fill the optional line items and they add up for you.",
-  },
-  {
-    question: "How do you calculate months to fully fund the emergency fund?",
-    answer:
-      "If you enter an optional monthly contribution, months to fully fund is the remaining gap divided by that contribution, rounded up to the next month. If the fund is already at or above the target, the result is 0. With no contribution, the page still shows the target and gap.",
-  },
-  {
-    question: "What is the difference between a 3-month and 6-month emergency fund?",
-    answer:
-      "A 3-month fund is three times monthly essential expenses. A 6-month fund is twice that. The results panel always shows both targets and how much is left to reach each one, even when your chosen target is different.",
-  },
-  {
-    question: "Does this emergency fund calculator upload my numbers?",
-    answer:
-      "No. Expenses, savings, and contributions are calculated in your browser. Nothing is sent to a server or stored on our side.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -58,6 +33,7 @@ export const metadata: Metadata = {
 
 export default function EmergencyFundCalculatorPage() {
   const siteUrl = getSiteUrl();
+  const households = householdExampleResults();
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
@@ -90,12 +66,13 @@ export default function EmergencyFundCalculatorPage() {
           then multiply by the number of months you want covered.
         </p>
         <p>
-          Six months is the default on this page because it is the most common
-          advice. Three months is a solid first target. Nine or twelve months
-          can fit irregular income. Enter current emergency savings to see the
-          gap, and an optional monthly contribution to see how long full funding
-          takes. The results also compare a 3-month fund with a 6-month fund
-          side by side.
+          Six months is the default on this page. FINRA and the FDIC both
+          describe three to six months of expenses as a common recommendation
+          (sources below), and FINRA notes that people with variable income
+          might need more. Enter current emergency savings to see the gap, and
+          an optional monthly contribution to see how long full funding takes.
+          The results also compare a 3-month fund with a 6-month fund side by
+          side.
         </p>
         <p>
           Everything runs in your browser. Totals never leave the device, and
@@ -132,6 +109,80 @@ export default function EmergencyFundCalculatorPage() {
             soft wash mix calculator
           </Link>
           .
+        </p>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="households-heading">
+        <h2 id="households-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Emergency fund examples by household size
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-muted">
+          The formula does not change with household size; your essential expenses
+          do. The monthly amounts below are made-up inputs to show the math, not
+          averages or benchmarks. Replace them with your own bills. Each target uses
+          6 months, and every result comes from the calculator above.
+        </p>
+        <div className="mt-4 space-y-6">
+          {households.map((example) => (
+            <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h3 className="text-lg font-semibold text-text">{example.title}</h3>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+              <ul className="mt-3 grid gap-1 text-sm sm:grid-cols-2">
+                {EXPENSE_LINE_ITEMS.map((item) => (
+                  <li key={item.id} className="flex justify-between gap-4 border-b border-line py-1">
+                    <span className="text-muted">{item.label}</span>
+                    <span className="tabular-nums">{formatUsd(example.lines[item.id] ?? 0)}</span>
+                  </li>
+                ))}
+              </ul>
+              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-muted">Monthly essentials</dt>
+                  <dd className="tabular-nums">{formatUsd(example.monthlyExpenses)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">{example.targetMonths}-month target</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.targetFund ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Gap after {formatUsd(example.currentSavings)} saved</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.gap ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">
+                    Months to fund at {formatUsd(example.monthlyContribution)} a month
+                  </dt>
+                  <dd className="tabular-nums">{example.result.monthsToFund} months</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">3-month target (gap)</dt>
+                  <dd className="tabular-nums">
+                    {formatUsd(example.result.threeMonthTarget ?? 0)} ({formatUsd(example.result.threeMonthGap ?? 0)})
+                  </dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="sources-heading">
+        <h2 id="sources-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Sources for the 3 to 6 month rule of thumb
+        </h2>
+        <ul className="mt-4 list-disc space-y-3 pl-5 text-[15px] leading-7">
+          {EMERGENCY_FUND_SOURCES.map((source) => (
+            <li key={source.id}>
+              <a className="text-mint underline" href={source.url} rel="noopener noreferrer">
+                {source.publisher}: {source.title}
+              </a>
+              . “{source.quote}”
+            </li>
+          ))}
+        </ul>
+        <p className="mt-3 text-sm text-muted">
+          Wording checked on {EMERGENCY_FUND_SOURCES_VERIFIED}. These are general
+          recommendations, not advice for your situation.
         </p>
       </section>
 
