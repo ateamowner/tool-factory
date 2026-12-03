@@ -181,6 +181,8 @@ export default function MmToInchesCalculatorPage() {
             );
           })}
         </div>
+      </section>
+
       <section className="mt-12 max-w-3xl space-y-4 text-[17px] leading-7 text-text/90" aria-labelledby="who-heading">
         <h2 id="who-heading" className="text-2xl font-semibold tracking-tight text-text">
           Who the mm to inches calculator is for
