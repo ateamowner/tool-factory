@@ -190,3 +190,114 @@ export function computePercentOff(input: PercentOffInput): PercentOffResult {
     youSavePercent: percentOff,
   };
 }
+
+export const MAX_STACKED_DISCOUNTS = 3;
+
+/** Trim floating-point noise (for example 28.000000000000004) without rounding to cents. */
+function tidy(value: number): number {
+  return Math.round(value * 1e9) / 1e9;
+}
+
+export type StackedDiscountStep = {
+  step: number;
+  percentOff: number;
+  priceBefore: number;
+  discountAmount: number;
+  priceAfter: number;
+};
+
+export type StackedDiscountStatus = "ok" | "invalid" | "price_required" | "discount_over_price";
+
+export type StackedDiscountResult = {
+  status: StackedDiscountStatus;
+  valid: boolean;
+  error: string | null;
+  originalPrice: number | null;
+  steps: StackedDiscountStep[];
+  finalPrice: number | null;
+  totalDiscount: number | null;
+  /** Total off the original price as a percent: (1 − Π(1 − pᵢ/100)) × 100. */
+  effectivePercentOff: number | null;
+  /** Simple sum of the stacked percents, which overstates the real total when stacked. */
+  naiveSumPercent: number | null;
+};
+
+const emptyStacked = (
+  status: StackedDiscountStatus,
+  error: string,
+): StackedDiscountResult => ({
+  status,
+  valid: false,
+  error,
+  originalPrice: null,
+  steps: [],
+  finalPrice: null,
+  totalDiscount: null,
+  effectivePercentOff: null,
+  naiveSumPercent: null,
+});
+
+/**
+ * Stacked discounts: each percent applies to the price left after the previous one
+ * (for example 20% then 10% is 28% off the original, not 30%). Order does not change the total.
+ */
+export function computeStackedDiscount(input: {
+  originalPrice: number;
+  percents: number[];
+}): StackedDiscountResult {
+  if (!isNonNegativeFinite(input.originalPrice)) {
+    return emptyStacked("invalid", "Enter a finite, non-negative original price.");
+  }
+  if (input.originalPrice <= 0) {
+    return emptyStacked(
+      "price_required",
+      "Original price must be greater than 0 — percent off is a percent of the original price.",
+    );
+  }
+  const percents = input.percents;
+  if (percents.length < 1 || percents.length > MAX_STACKED_DISCOUNTS) {
+    return emptyStacked(
+      "invalid",
+      `Enter between 1 and ${MAX_STACKED_DISCOUNTS} percent-off values to stack.`,
+    );
+  }
+  for (const percent of percents) {
+    if (!isNonNegativeFinite(percent)) {
+      return emptyStacked("invalid", "Enter finite, non-negative percent-off values.");
+    }
+    if (percent > 100) {
+      return emptyStacked(
+        "discount_over_price",
+        "Each percent off must be 100% or less. 100% off makes the price $0.",
+      );
+    }
+  }
+
+  const steps: StackedDiscountStep[] = [];
+  let price = input.originalPrice;
+  percents.forEach((percentOff, index) => {
+    const discountAmount = discountFromPercent(price, percentOff);
+    const priceAfter = finalFromDiscount(price, discountAmount);
+    steps.push({
+      step: index + 1,
+      percentOff,
+      priceBefore: tidy(price),
+      discountAmount: tidy(discountAmount),
+      priceAfter: tidy(priceAfter),
+    });
+    price = priceAfter;
+  });
+
+  const totalDiscount = tidy(input.originalPrice - price);
+  return {
+    status: "ok",
+    valid: true,
+    error: null,
+    originalPrice: input.originalPrice,
+    steps,
+    finalPrice: tidy(price),
+    totalDiscount,
+    effectivePercentOff: tidy((totalDiscount / input.originalPrice) * 100),
+    naiveSumPercent: percents.reduce((sum, p) => sum + p, 0),
+  };
+}

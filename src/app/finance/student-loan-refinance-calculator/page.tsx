@@ -120,6 +120,13 @@ export default function StudentLoanRefinanceCalculatorPage() {
           account.
         </p>
         <p>
+          For a different way to lower a payment without replacing the loan, see
+          the{" "}
+          <Link className="text-mint underline" href="/finance/mortgage-recast-calculator">
+            mortgage recast calculator
+          </Link>
+          , which keeps the rate and term and re-amortizes after a lump-sum
+          principal payment.{" "}
           Browse more calculators on the{" "}
           <Link className="text-mint underline" href="/finance">
             Finance
