@@ -1,6 +1,12 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { TOOLS, getFeaturedTools, getRelatedTools, keywordAlreadyPublished } from "./tools.ts";
+import {
+  RELATED_TOOLS_LIMIT,
+  TOOLS,
+  getFeaturedTools,
+  getRelatedTools,
+  keywordAlreadyPublished,
+} from "./tools.ts";
 
 describe("featured homepage tools", () => {
   it("locks the three Site Design featured slugs to live paths", () => {
@@ -1158,7 +1164,16 @@ describe("getRelatedTools", () => {
 
   it("returns every other convert tool for the mm to inches calculator", () => {
     const related = getRelatedTools("/convert/mm-to-inches-calculator");
-    assert.equal(related.length, 7);
+    const otherConvertTools = TOOLS.filter(
+      (item) => item.category === "convert" && item.href !== "/convert/mm-to-inches-calculator",
+    );
+    assert.equal(related.length, Math.min(RELATED_TOOLS_LIMIT, otherConvertTools.length));
+    if (otherConvertTools.length <= RELATED_TOOLS_LIMIT) {
+      assert.deepEqual(
+        related.map((item) => item.href).sort(),
+        otherConvertTools.map((item) => item.href).sort(),
+      );
+    }
     assert.ok(related.every((item) => item.category === "convert"));
     assert.equal(
       related.some((item) => item.href === "/convert/mm-to-inches-calculator"),
