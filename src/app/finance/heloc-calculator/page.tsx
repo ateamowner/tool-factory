@@ -119,6 +119,15 @@ export default function HelocCalculatorPage() {
           and there is no account.
         </p>
         <p>
+          If you are choosing between borrowing against equity and paying down
+          your first mortgage, the{" "}
+          <Link className="text-mint underline" href="/finance/mortgage-recast-calculator">
+            mortgage recast calculator
+          </Link>{" "}
+          shows how a lump-sum principal payment lowers the monthly payment on
+          the same loan.
+        </p>
+        <p>
           Compare a fixed amortizing schedule with the{" "}
           <Link className="text-mint underline" href="/finance/amortization-calculator">
             amortization calculator

@@ -5,7 +5,15 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { MortgageRecastCalculator } from "@/components/tools/MortgageRecastCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
+import { formatPercent, formatUsd } from "@/lib/future-value";
+import {
+  RECAST_CLUSTER_LINKS,
+  RECAST_COMPARISON_BASE,
+  recastComparisonRows,
+  recastFaqs as faqs,
+  recastWorkedExampleResults,
+} from "@/lib/mortgage-recast-content";
 import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/mortgage-recast-calculator";
@@ -14,39 +22,6 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Finance", href: "/finance" },
   { name: "Mortgage Recast Calculator", href },
-];
-
-const faqs: FaqItem[] = [
-  {
-    question: "How does a mortgage recast calculator work?",
-    answer:
-      "A mortgage recast calculator subtracts your lump-sum principal payment from the remaining loan balance, then re-amortizes that new balance over the same remaining term at the same interest rate. The result is a lower monthly payment — not a shorter loan and not a new rate.",
-  },
-  {
-    question: "What is the difference between a recast and a refinance?",
-    answer:
-      "A recast keeps your existing loan, interest rate, and remaining term, then lowers the payment after a principal reduction. A refinance replaces the loan, can change the rate and term, and usually adds closing costs. This page is a recast mortgage calculator only — it does not model a refinance.",
-  },
-  {
-    question: "Does a mortgage recast shorten the remaining term?",
-    answer:
-      "No. A lump-sum recast keeps the original remaining term and recalculates the payment so the new, lower balance is paid off on the same schedule. Extra principal without a recast would instead shorten the term while the payment stayed the same.",
-  },
-  {
-    question: "How do you calculate interest savings after a recast?",
-    answer:
-      "Interest left without a recast is the current payment times remaining months, minus today’s balance. Interest left after recast is the new payment times the same months, minus the reduced balance. The difference is interest you avoid by paying principal up front.",
-  },
-  {
-    question: "What lump sum do I need for a recast?",
-    answer:
-      "Lenders set their own minimums — often several thousand dollars — and may charge a recast fee. Enter the principal amount you would actually apply. This calculator does not include lender fees or approval rules.",
-  },
-  {
-    question: "Does this mortgage recast calculator upload my loan numbers?",
-    answer:
-      "No. Balance, rate, remaining term, and the lump sum are calculated in your browser. Nothing is sent to a server or stored on our side.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -58,6 +33,8 @@ export const metadata: Metadata = {
 
 export default function MortgageRecastCalculatorPage() {
   const siteUrl = getSiteUrl();
+  const examples = recastWorkedExampleResults();
+  const comparison = recastComparisonRows();
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
@@ -108,28 +85,109 @@ export default function MortgageRecastCalculatorPage() {
           <Link className="text-mint underline" href="/finance">
             Finance
           </Link>{" "}
-          hub, or open the{" "}
-          <Link className="text-mint underline" href="/finance/emergency-fund-calculator">
-            emergency fund calculator
-          </Link>
-          ,{" "}
-          <Link className="text-mint underline" href="/finance/stock-average-calculator">
-            stock average calculator
-          </Link>
-          , and{" "}
-          <Link className="text-mint underline" href="/finance/paycheck-calculator-hourly">
-            paycheck calculator hourly
-          </Link>
-          . For campaign URLs, use the{" "}
-          <Link className="text-mint underline" href="/seo/utm-builder">
-            UTM builder
-          </Link>
-          . Need a photo converted locally? Try the{" "}
-          <Link className="text-mint underline" href="/convert/heic-to-png">
-            HEIC to PNG converter
-          </Link>
-          .
+          hub, or use the related loan pages below.
         </p>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="examples-heading">
+        <h2 id="examples-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Worked mortgage recast examples
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-muted">
+          Figures come from the same calculation as the tool above. The new payment is
+          the standard amortizing payment on the reduced balance, same rate, same
+          remaining months. Cents may differ by one because each figure is rounded
+          separately.
+        </p>
+        <div className="mt-4 space-y-6">
+          {examples.map((example, index) => (
+            <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h3 className="text-lg font-semibold text-text">
+                Example {index + 1}: {example.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+                <div>
+                  <dt className="text-xs text-muted">Remaining term</dt>
+                  <dd className="tabular-nums">{example.result.remainingMonths} months</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Balance after lump sum</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.newBalance ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Payment before → after</dt>
+                  <dd className="tabular-nums">
+                    {formatUsd(example.result.currentMonthlyPayment ?? 0)} →{" "}
+                    {formatUsd(example.result.newMonthlyPayment ?? 0)}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Payment drop</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.paymentDrop ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Interest savings over the term</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.interestSavings ?? 0)}</dd>
+                </div>
+              </dl>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="mt-8 text-lg font-semibold text-text">
+          Comparing lump sums on one loan
+        </h3>
+        <p className="mt-2 text-[15px] leading-7 text-muted">
+          {formatUsd(RECAST_COMPARISON_BASE.remainingBalance)} balance at{" "}
+          {formatPercent(RECAST_COMPARISON_BASE.annualRatePercent)} with{" "}
+          {RECAST_COMPARISON_BASE.remainingYears} years left. The payment drop is the same
+          share of the payment as the lump sum is of the balance.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table className="w-full min-w-[34rem] text-left text-sm">
+            <caption className="sr-only">Recast results for different lump sums on one loan</caption>
+            <thead className="bg-card text-xs text-muted">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-medium">Lump sum</th>
+                <th scope="col" className="px-4 py-3 font-medium">Share of balance</th>
+                <th scope="col" className="px-4 py-3 font-medium">New payment</th>
+                <th scope="col" className="px-4 py-3 font-medium">Payment drop</th>
+                <th scope="col" className="px-4 py-3 font-medium">Interest savings</th>
+              </tr>
+            </thead>
+            <tbody>
+              {comparison.map((row) => (
+                <tr key={row.lumpSum} className="border-t border-line">
+                  <td className="px-4 py-2 tabular-nums">{formatUsd(row.lumpSum)}</td>
+                  <td className="px-4 py-2 tabular-nums">{formatPercent(row.lumpPercentOfBalance)}</td>
+                  <td className="px-4 py-2 tabular-nums">{formatUsd(row.newPayment)}</td>
+                  <td className="px-4 py-2 tabular-nums">
+                    {formatUsd(row.paymentDrop)} ({formatPercent(row.paymentDropPercent)})
+                  </td>
+                  <td className="px-4 py-2 tabular-nums">{formatUsd(row.interestSavings)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="cluster-heading">
+        <h2 id="cluster-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Related loan and recast pages
+        </h2>
+        <ul className="mt-4 list-disc space-y-2 pl-5 leading-7">
+          {RECAST_CLUSTER_LINKS.map((link) => (
+            <li key={link.href}>
+              Use the{" "}
+              <Link className="text-mint underline" href={link.href}>
+                {link.label}
+              </Link>{" "}
+              {link.context}.
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
