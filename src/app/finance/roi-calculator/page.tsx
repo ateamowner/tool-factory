@@ -5,7 +5,14 @@ import { FaqSection } from "@/components/FaqSection";
 import { JsonLd } from "@/components/JsonLd";
 import { RelatedTools } from "@/components/RelatedTools";
 import { RoiCalculator } from "@/components/tools/RoiCalculator";
-import { breadcrumbJsonLd, faqPageJsonLd, type FaqItem } from "@/lib/faq-schema";
+import { breadcrumbJsonLd, faqPageJsonLd } from "@/lib/faq-schema";
+import { formatPercent, formatUsd } from "@/lib/roi";
+import {
+  formatScenarioRow,
+  roiFaqs as faqs,
+  roiScenarioRows,
+  roiWorkedExampleResults,
+} from "@/lib/roi-content";
 import { getSiteUrl } from "@/lib/site";
 
 const href = "/finance/roi-calculator";
@@ -14,49 +21,6 @@ const crumbs = [
   { name: "Home", href: "/" },
   { name: "Finance", href: "/finance" },
   { name: "ROI Calculator", href },
-];
-
-const faqs: FaqItem[] = [
-  {
-    question: "How does an ROI calculator work?",
-    answer:
-      "An ROI calculator starts from an initial investment (cost) and either a final value or a net profit (gain). ROI % = ((final value − initial investment) / initial investment) × 100. Net profit = final value − initial. From cost plus gain it also returns the implied final value. Everything runs in the browser.",
-  },
-  {
-    question: "What is the ROI formula?",
-    answer:
-      "Return on investment percent = ((final value − initial investment) / initial investment) × 100. Net profit = final value − initial investment. Example: $1,000 invested and a $1,500 final value is $500 profit and a 50% ROI. A $0 final value is a total loss and −100% ROI.",
-  },
-  {
-    question: "What is the difference between ROI and profit margin?",
-    answer:
-      "ROI is return relative to what you invested (cost). Margin is profit relative to selling price or revenue. The same $500 profit on a $1,000 investment is a 50% ROI. If that $1,500 were a selling price, margin would be ((1,500 − 1,000) / 1,500) ≈ 33.33%. Use the markup calculator when you need markup vs margin on a product cost.",
-  },
-  {
-    question: "Can ROI be negative?",
-    answer:
-      "Yes. When final value is below the initial investment, net profit is negative and ROI % is negative. Example: $1,000 in and $750 out is −$250 and −25% ROI. A total loss (final value $0) is −100% ROI. This calculator allows those cases as long as final value is not below $0.",
-  },
-  {
-    question: "Is this the same as a return on investment calculator?",
-    answer:
-      "Yes. People also search for return on investment calculator or investment ROI calculator. Those names point at this same ROI calculator page. There is no second URL for those aliases.",
-  },
-  {
-    question: "What numbers can I enter?",
-    answer:
-      "Initial investment, final value, and net profit must be finite. Initial investment must be greater than 0 because ROI divides by cost. Final value must be 0 or more. Net profit can be negative for a loss, but cannot leave a negative final value.",
-  },
-  {
-    question: "Does this ROI calculator upload my numbers?",
-    answer:
-      "No. Initial investment, final value, and net profit are calculated in your browser. Nothing is sent to a server or stored on our side.",
-  },
-  {
-    question: "Is this investment advice?",
-    answer:
-      "No. Results are an educational estimate of return on investment from the numbers you enter. Fees, taxes, time period, and risk can differ. Check a qualified advisor before you invest.",
-  },
 ];
 
 export const metadata: Metadata = {
@@ -68,6 +32,8 @@ export const metadata: Metadata = {
 
 export default function RoiCalculatorPage() {
   const siteUrl = getSiteUrl();
+  const scenarios = roiScenarioRows();
+  const examples = roiWorkedExampleResults();
 
   return (
     <main id="main" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 sm:py-12">
@@ -145,6 +111,74 @@ export default function RoiCalculatorPage() {
           </Link>
           .
         </p>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="scenarios-heading">
+        <h2 id="scenarios-heading" className="text-2xl font-semibold tracking-tight text-text">
+          ROI scenario table: $1,000 invested
+        </h2>
+        <p className="mt-3 text-[15px] leading-7 text-muted">
+          Each row holds the initial investment at $1,000 and changes only the final
+          value. The figures come from the same formula the calculator uses.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+          <table className="w-full min-w-[28rem] text-left text-sm">
+            <caption className="sr-only">ROI for a $1,000 investment at different final values</caption>
+            <thead className="bg-card text-xs text-muted">
+              <tr>
+                <th scope="col" className="px-4 py-3 font-medium">Final value</th>
+                <th scope="col" className="px-4 py-3 font-medium">Net profit</th>
+                <th scope="col" className="px-4 py-3 font-medium">ROI</th>
+              </tr>
+            </thead>
+            <tbody>
+              {scenarios.map((row) => {
+                const f = formatScenarioRow(row);
+                return (
+                  <tr key={row.finalValue} className="border-t border-line">
+                    <td className="px-4 py-2 tabular-nums">{f.final}</td>
+                    <td className="px-4 py-2 tabular-nums">{f.profit}</td>
+                    <td className="px-4 py-2 tabular-nums">{f.roi}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section className="mt-12 max-w-3xl" aria-labelledby="examples-heading">
+        <h2 id="examples-heading" className="text-2xl font-semibold tracking-tight text-text">
+          Three worked ROI examples
+        </h2>
+        <div className="mt-4 space-y-6">
+          {examples.map((example, index) => (
+            <article key={example.id} className="rounded-2xl border border-line bg-card p-4 sm:p-5">
+              <h3 className="text-lg font-semibold text-text">
+                Example {index + 1}: {example.title}
+              </h3>
+              <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
+              <dl className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
+                <div>
+                  <dt className="text-xs text-muted">Initial investment</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.initialInvestment ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Net profit</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.netProfit ?? 0)}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs text-muted">Final value</dt>
+                  <dd className="tabular-nums">{formatUsd(example.result.finalValue ?? 0)}</dd>
+                </div>
+              </dl>
+              <p className="mt-3 text-[15px] font-medium text-text">
+                ROI = {formatUsd(example.result.netProfit ?? 0)} / {formatUsd(example.result.initialInvestment ?? 0)} × 100 ={" "}
+                {formatPercent(example.result.roiPercent ?? 0)}
+              </p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <section className="mt-12 max-w-3xl" aria-labelledby="howto-heading">
