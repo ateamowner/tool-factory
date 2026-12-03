@@ -233,11 +233,15 @@ summary {
   }
 }
 @media (max-width: 639px) {
-  .intro-chips > ul {
-    flex-wrap: nowrap;
+  /* The focusable region itself scrolls (axe scrollable-region-focusable). */
+  .intro-chips {
     overflow-x: auto;
     scrollbar-width: thin;
     padding-bottom: 2px;
+  }
+  .intro-chips > ul {
+    flex-wrap: nowrap;
+    width: max-content;
   }
   .intro-chips .chip {
     flex-shrink: 0;
@@ -582,7 +586,17 @@ summary {
 
 .cv-auto {
   content-visibility: auto;
-  contain-intrinsic-size: auto 640px;
+  contain-intrinsic-size: auto var(--cv-1, 640px);
+}
+@media (min-width: 640px) {
+  .cv-auto {
+    contain-intrinsic-size: auto var(--cv-2, 640px);
+  }
+}
+@media (min-width: 1280px) {
+  .cv-auto {
+    contain-intrinsic-size: auto var(--cv-3, 640px);
+  }
 }
 
 /* ---------- Tool panel ---------- */

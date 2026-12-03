@@ -139,7 +139,7 @@ export default function PercentOffCalculatorPage() {
                 Stacked example {index + 1}: {example.title}
               </h3>
               <p className="mt-2 text-[15px] leading-7 text-muted">{example.story}</p>
-              <div className="mt-3 overflow-x-auto rounded-xl border border-line">
+              <div className="mt-3 overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label={`Step-by-step stacked discount for ${example.title}`}>
                 <table className="w-full min-w-[26rem] text-left text-sm">
                   <caption className="sr-only">Step-by-step stacked discount for {example.title}</caption>
                   <thead className="text-xs text-muted">

@@ -6,6 +6,13 @@
 export type AdPosition = "a" | "b" | "c";
 export type AdSize = "rect" | "leader";
 
+// Unique landmark names (axe landmark-unique) when a page has 2–3 slots.
+const AD_LABEL: Record<AdPosition, string> = {
+  a: "Advertisement (in content)",
+  b: "Advertisement (after FAQ)",
+  c: "Advertisement (page footer)",
+};
+
 export function AdPlaceholder({
   position = "c",
   size = "leader",
@@ -15,7 +22,7 @@ export function AdPlaceholder({
 }) {
   return (
     <aside
-      aria-label="Advertisement"
+      aria-label={AD_LABEL[position]}
       className={`ad-slot ${size === "rect" ? "ad-rect" : "ad-leader"}`}
       data-ad-slot="placeholder"
       data-ad-position={position}

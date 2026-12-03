@@ -93,7 +93,9 @@ describe("recast cluster cross-links", () => {
     const src = pageSource(RECAST_HREF);
     assert.ok(src.includes('const href = "/finance/mortgage-recast-calculator"'));
     assert.ok(src.includes("alternates: { canonical: href }"));
-    assert.ok(src.includes("faqPageJsonLd(faqs)"));
+    // FAQPage JSON-LD is emitted either inline or by ToolPageShell from the same faqs array
+    // (the built HTML is checked by scripts/check-build-output.test.ts).
+    assert.ok(src.includes("faqPageJsonLd(faqs)") || (src.includes("<ToolPageShell") && src.includes("faqs={faqs}")));
   });
 });
 

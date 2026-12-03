@@ -134,7 +134,7 @@ export default function MmToInchesCalculatorPage() {
           the calculator above uses). Where a value is smaller than half a fraction
           step, the cell says so instead of showing zero.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label="Millimeters to decimal and fractional inches">
           <table className="w-full min-w-[30rem] text-left text-sm">
             <caption className="sr-only">Millimeters to decimal and fractional inches</caption>
             <thead className="bg-card text-xs text-muted">

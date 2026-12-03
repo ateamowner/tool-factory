@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AdPlaceholder } from "@/components/AdSlot";
@@ -25,6 +26,15 @@ const trustChips = [
 ];
 
 const mostUsed = getMostUsed();
+
+/**
+ * Per-section placeholder heights for content-visibility (1/2/3-column grid),
+ * so skipped sections reserve about their real size and cards never overlap.
+ */
+function cvSizes(count: number): CSSProperties {
+  const h = (cols: number) => `${Math.ceil(count / cols) * 120 + 48}px`;
+  return { "--cv-1": h(1), "--cv-2": h(2), "--cv-3": h(3) } as CSSProperties;
+}
 
 export default function HomePage() {
   const total = toolCount();
@@ -103,6 +113,7 @@ export default function HomePage() {
               <section
                 id={categoryId}
                 className={`mt-12 lg:mt-16 ${index >= 2 ? "cv-auto" : ""}`}
+                style={index >= 2 ? cvSizes(tools.length) : undefined}
                 aria-labelledby={`${categoryId}-heading`}
               >
                 <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">

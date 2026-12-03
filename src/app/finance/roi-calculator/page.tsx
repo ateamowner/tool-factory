@@ -126,7 +126,7 @@ export default function RoiCalculatorPage() {
           Each row holds the initial investment at $1,000 and changes only the final
           value. The figures come from the same formula the calculator uses.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label="ROI for a $1,000 investment at different final values">
           <table className="w-full min-w-[28rem] text-left text-sm">
             <caption className="sr-only">ROI for a $1,000 investment at different final values</caption>
             <thead className="bg-card text-xs text-muted">

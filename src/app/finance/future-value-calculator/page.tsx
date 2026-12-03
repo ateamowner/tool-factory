@@ -152,7 +152,7 @@ export default function FutureValueCalculatorPage() {
               </dl>
               <p className="mt-3 text-sm leading-6 text-muted">{example.summary}</p>
               {example.showTable ? (
-                <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+                <div className="mt-4 overflow-x-auto rounded-xl border border-line" tabIndex={0} role="region" aria-label={`Year-by-year compounding for ${example.title}`}>
                   <table className="w-full min-w-[32rem] text-left text-sm">
                     <caption className="sr-only">Year-by-year compounding for {example.title}</caption>
                     <thead className="text-xs text-muted">

@@ -150,7 +150,7 @@ export default function MortgageRecastCalculatorPage() {
           {RECAST_COMPARISON_BASE.remainingYears} years left. The payment drop is the same
           share of the payment as the lump sum is of the balance.
         </p>
-        <div className="mt-4 overflow-x-auto rounded-2xl border border-line">
+        <div className="mt-4 overflow-x-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label="Recast results for different lump sums on one loan">
           <table className="w-full min-w-[34rem] text-left text-sm">
             <caption className="sr-only">Recast results for different lump sums on one loan</caption>
             <thead className="bg-card text-xs text-muted">

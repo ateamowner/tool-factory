@@ -117,7 +117,7 @@ export default function RoofingCalculatorPage() {
           1,341.6 sq ft, or about 13.42 squares before waste and about 14.76
           squares at 10% waste.
         </p>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Pitch multiplier table">
           <table className="min-w-full text-left text-sm">
             <caption className="mb-2 text-left text-base text-text">
               Pitch multiplier table
