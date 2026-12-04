@@ -50,7 +50,7 @@ export const CATEGORIES: Record<
     name: "Household",
     href: "/home",
     description:
-      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational — not a service booking, a bid, or a chemical spec.",
+      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a fence calculator for posts, rails, and pickets, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational — not a service booking, a bid, or a chemical spec.",
   },
   math: {
     id: "math",
@@ -1017,6 +1017,20 @@ export const TOOLS: Tool[] = [
       "Square feet, rolls, and pallets of sod from lawn length and width or total area, with a waste percent and editable roll and pallet sizes.",
     summary:
       "Enter lawn size and waste percent. Get square feet, rolls, and pallets. Nothing is uploaded.",
+    cta: "Calculate",
+  },
+  {
+    keyword: "fence calculator",
+    aliases: ["how many fence posts do i need", "fence post calculator", "fence picket calculator"],
+    slug: "fence-calculator",
+    href: "/home/fence-calculator",
+    title: "Fence Calculator",
+    shortTitle: "Fence Calculator",
+    category: "home",
+    description:
+      "Fence posts, sections, rails, and pickets from fence length or a rectangle, gates, post spacing, and a waste percent.",
+    summary:
+      "Enter fence length, gates, and post spacing. Get posts, sections, rails, and pickets. Nothing is uploaded.",
     cta: "Calculate",
   },
   {
