@@ -22,6 +22,28 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 ];
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
+  // ---- /home ----
+  "fence-calculator": [
+    {
+      title: "Straight 100 ft run",
+      inputs: "100 ft open run · 8 ft post spacing · 2 rails per section · no gates",
+      result: "13 sections · 14 posts · 26 rails",
+      note: "100 ÷ 8 = 12.5, rounded up to 13 sections. Open run: 13 + 1 = 14 posts. 13 × 2 = 26 rails.",
+    },
+    {
+      title: "60 × 40 ft yard with one gate",
+      inputs: "60 × 40 ft rectangle · one 4 ft gate · 8 ft post spacing · 2 rails",
+      result: "25 sections · 26 posts · 50 rails",
+      note: "Perimeter 2 × (60 + 40) = 200 ft. Less the gate: 200 − 4 = 196 ft. 196 ÷ 8 = 24.5, up to 25 sections. Closed loop: 25 posts + 1 for the gate = 26.",
+    },
+    {
+      title: "Picket fence with a gate",
+      inputs: "48 ft run · one 4 ft gate · 8 ft spacing · 3 rails · 5.5 in pickets, 0.5 in gap · 10% waste",
+      result: "6 sections · 8 posts · 97 pickets",
+      note: "48 − 4 = 44 ft. 44 ÷ 8 = 5.5, up to 6 sections. Posts: 6 + 1 + 1 gate = 8. Pickets: 44 × 12 ÷ (5.5 + 0.5) = 88, × 1.10 = 96.8, up to 97.",
+    },
+  ],
+
   // ---- /convert (all 9) ----
   "cubic-yard-calculator": [
     { title: "Mulch bed", inputs: "10 ft × 10 ft × 3 in deep", result: "0.9259 yd³ (25 ft³)", note: "25 ft³ ÷ 27 = 0.9259 yd³." },

@@ -95,6 +95,7 @@ describe("toPublicUrl", () => {
     assert.ok(urls.includes("https://ateamkit.com/home/drywall-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/math/lcm-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/home/sod-calculator"));
+    assert.ok(urls.includes("https://ateamkit.com/home/fence-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/home/tile-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/finance/margin-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/finance/simple-interest-calculator"));
@@ -135,7 +136,7 @@ describe("toPublicUrl", () => {
     assert.ok(urls.includes("https://ateamkit.com/finance/present-value-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/convert/watts-to-amps"));
     assert.ok(urls.includes("https://ateamkit.com/math/pythagorean-theorem-calculator"));
-    assert.equal(urls.length, 111);
+    assert.equal(urls.length, 112);
   });
 });
 
