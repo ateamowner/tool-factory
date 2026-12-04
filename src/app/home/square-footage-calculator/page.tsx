@@ -158,7 +158,12 @@ export default function SquareFootageCalculatorPage() {
           <Link className="text-mint underline" href="/home/insulation-calculator">
             insulation calculator
           </Link>{" "}
-          turns it into R-value, batts, rolls and blown-in bags. Only know the distance
+          turns it into R-value, batts, rolls and blown-in bags. Fencing in a yard? Measure the
+          perimeter, then use the{" "}
+          <Link className="text-mint underline" href="/home/fence-calculator">
+            fence calculator
+          </Link>{" "}
+          to turn fence length and gates into posts, rails and pickets. Only know the distance
           around a round area? The{" "}
           <Link className="text-mint underline" href="/math/circumference-calculator">
             circumference calculator
