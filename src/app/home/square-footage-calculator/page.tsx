@@ -163,7 +163,12 @@ export default function SquareFootageCalculatorPage() {
           <Link className="text-mint underline" href="/home/fence-calculator">
             fence calculator
           </Link>{" "}
-          to turn fence length and gates into posts, rails and pickets. Only know the distance
+          to turn fence length and gates into posts, rails and pickets. Planning a deck? Enter the
+          area in the{" "}
+          <Link className="text-mint underline" href="/home/deck-calculator">
+            deck calculator
+          </Link>{" "}
+          to get boards, joists, beams and posts. Only know the distance
           around a round area? The{" "}
           <Link className="text-mint underline" href="/math/circumference-calculator">
             circumference calculator

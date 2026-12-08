@@ -23,6 +23,26 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
   // ---- /home ----
+  "deck-calculator": [
+    {
+      title: "16 × 12 ft deck with a joist frame",
+      inputs: "16 × 12 ft · 5.5 in boards, 0.25 in gap · 12 ft boards · joists 16 in on center · beams 6 ft apart · posts 8 ft apart · freestanding · no waste",
+      result: "192 sq ft · 400.7 ft of board · 34 boards · 13 joists · 9 posts",
+      note: "Board pitch = 5.5 + 0.25 = 5.75 in. Board length = 192 × 12 ÷ 5.75 = 400.7 ft. 400.7 ÷ 12 = 33.4, up to 34 boards. Joists: 16 × 12 = 192 in ÷ 16 = 12, plus 1 = 13. Beam lines: 12 ÷ 6 = 2, plus 1 = 3. Posts per beam: 16 ÷ 8 = 2, plus 1 = 3. 3 × 3 = 9 posts.",
+    },
+    {
+      title: "300 sq ft deck from a known area",
+      inputs: "300 sq ft · 5.5 in boards, 0.125 in gap · 16 ft boards · 10% waste",
+      result: "640 ft of board · 40 boards · 44 with waste",
+      note: "Board pitch = 5.5 + 0.125 = 5.625 in. Board length = 300 × 12 ÷ 5.625 = 640 ft. 640 ÷ 16 = 40 boards. With 10% waste: 640 × 1.10 = 704 ft, and 704 ÷ 16 = 44 boards.",
+    },
+    {
+      title: "20 × 10 ft deck attached to a house",
+      inputs: "20 × 10 ft · 5.5 in boards, 0.25 in gap · 16 ft boards · joists 12 in on center · beams 10 ft apart · posts 8 ft apart · ledger on the house · 5% waste",
+      result: "200 sq ft · 21 joists · 1 beam line · 4 posts · 28 boards with waste",
+      note: "Joists: 20 × 12 = 240 in ÷ 12 = 20, plus 1 = 21. Beam lines: 10 ÷ 10 = 1, plus 1 = 2, less 1 for the ledger = 1. Posts: 20 ÷ 8 = 2.5, up to 3, plus 1 = 4 on that beam. Boards: 200 × 12 ÷ 5.75 = 417.4 ft, × 1.05 = 438.3 ft, ÷ 16 = 27.4, up to 28.",
+    },
+  ],
   "fence-calculator": [
     {
       title: "Straight 100 ft run",

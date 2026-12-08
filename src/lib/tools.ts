@@ -50,7 +50,7 @@ export const CATEGORIES: Record<
     name: "Household",
     href: "/home",
     description:
-      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a fence calculator for posts, rails, and pickets, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational — not a service booking, a bid, or a chemical spec.",
+      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational — not a service booking, a bid, or a chemical spec.",
   },
   math: {
     id: "math",
@@ -1031,6 +1031,20 @@ export const TOOLS: Tool[] = [
       "Fence posts, sections, rails, and pickets from fence length or a rectangle, gates, post spacing, and a waste percent.",
     summary:
       "Enter fence length, gates, and post spacing. Get posts, sections, rails, and pickets. Nothing is uploaded.",
+    cta: "Calculate",
+  },
+  {
+    keyword: "deck calculator",
+    aliases: ["how many deck boards do i need", "decking calculator", "deck board calculator"],
+    slug: "deck-calculator",
+    href: "/home/deck-calculator",
+    title: "Deck Calculator",
+    shortTitle: "Deck Calculator",
+    category: "home",
+    description:
+      "Deck boards, joists, beams, and posts from deck size, board width and gap, joist spacing, and a waste percent.",
+    summary:
+      "Enter deck size, board width and gap, and joist spacing. Get boards, joists, beams, and posts. Nothing is uploaded.",
     cta: "Calculate",
   },
   {

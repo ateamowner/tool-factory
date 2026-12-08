@@ -115,7 +115,11 @@ export default function FenceCalculatorPage() {
           <Link className="text-mint underline" href="/home/square-footage-calculator">
             square footage calculator
           </Link>
-          . Setting posts in concrete? Use the{" "}
+          . Building a deck inside the fence? The{" "}
+          <Link className="text-mint underline" href="/home/deck-calculator">
+            deck calculator
+          </Link>{" "}
+          counts boards, joists, beams, and posts. Setting posts in concrete? Use the{" "}
           <Link className="text-mint underline" href="/home/concrete-calculator">
             concrete calculator
           </Link>
