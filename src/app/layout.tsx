@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { CompanyClickTracker } from "@/components/CompanyClickTracker";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteShell } from "@/components/SiteShell";
 import { HOME_TITLE, PUBLIC_SITE_ORIGIN, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
@@ -54,6 +55,7 @@ export default function RootLayout({
       <body className={`${inter.className} antialiased`}>
         <SiteShell>{children}</SiteShell>
         <GoogleAnalytics />
+        <CompanyClickTracker />
       </body>
     </html>
   );
