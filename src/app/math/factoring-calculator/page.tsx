@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free factoring calculator. Find the prime factorization of a whole number, list every positive factor, see the factor count, and tell whether the number is prime or composite. Runs in your browser.",
+    "Free factoring calculator. Find the prime factorization of a whole number, list every factor, see the factor count, and check if it is prime or composite.",
   alternates: { canonical: href },
 };
 

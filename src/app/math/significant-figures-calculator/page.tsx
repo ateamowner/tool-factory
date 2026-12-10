@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free significant figures calculator. Count sig figs in any number, see which zeros count, and round to any number of significant figures. Handles trailing zeros, decimals and scientific notation, with steps.",
+    "Free significant figures calculator. Count sig figs, see which zeros count, and round to any number of sig figs, including decimals and scientific notation.",
   alternates: { canonical: href },
 };
 

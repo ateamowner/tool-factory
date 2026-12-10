@@ -72,7 +72,7 @@ const faqs: FaqItem[] = [
 
 export const metadata: Metadata = {
   title: "Best Free SEO Tools for 2027 (No Signup)",
-  description: `${ours.length} free browser SEO tools from Tool Factory, plus the free Google and Bing tools every small business site should use in 2027.`,
+  description: `${ours.length} free browser SEO tools from ateamkit, plus the free Google and Bing tools every small business site should use in 2027.`,
   alternates: { canonical: toPublicUrl(href) },
 };
 

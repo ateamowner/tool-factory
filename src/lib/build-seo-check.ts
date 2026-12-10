@@ -8,7 +8,11 @@ export type SeoRule =
   | "trailing-slash"
   | "missing-file"
   | "canonical-mismatch"
-  | "missing-faq";
+  | "missing-faq"
+  | "description-too-long";
+
+/** Longest meta description a tool page may ship (Google truncates longer snippets). */
+export const MAX_META_DESCRIPTION = 160;
 
 export type SeoViolation = {
   rule: SeoRule;
@@ -38,6 +42,29 @@ export function extractCanonical(html: string): string | null {
     if (!rel || rel[2].toLowerCase() !== "canonical") continue;
     const href = tag.match(/\bhref\s*=\s*(["'])([^"']*)\1/i);
     if (href) return href[2].trim();
+  }
+  return null;
+}
+
+function decodeHtmlEntities(text: string): string {
+  return text
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex: string) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec: string) => String.fromCodePoint(Number(dec)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+/** The page's `<meta name="description">` content, entity-decoded, or null. */
+export function extractMetaDescription(html: string): string | null {
+  const tags = html.match(/<meta\b[^>]*>/gi) ?? [];
+  for (const tag of tags) {
+    const name = tag.match(/\bname\s*=\s*(["'])([^"']*)\1/i);
+    if (!name || name[2].toLowerCase() !== "description") continue;
+    const content = tag.match(/\bcontent\s*=\s*"([^"]*)"/i) ?? tag.match(/\bcontent\s*=\s*'([^']*)'/i);
+    if (content) return decodeHtmlEntities(content[1]);
   }
   return null;
 }
@@ -255,6 +282,17 @@ export function checkBuildSeo({
         url: expectedUrl,
         detail: "tool page is missing FAQPage JSON-LD",
       });
+    }
+
+    if (toolPaths.has(page.pathname)) {
+      const description = extractMetaDescription(html);
+      if (description !== null && [...description].length > MAX_META_DESCRIPTION) {
+        violations.push({
+          rule: "description-too-long",
+          url: expectedUrl,
+          detail: `meta description is ${[...description].length} characters (max ${MAX_META_DESCRIPTION})`,
+        });
+      }
     }
   }
 

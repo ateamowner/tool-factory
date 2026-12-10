@@ -2,14 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MmToInchesCalculator } from "@/components/tools/MmToInchesCalculator";
 import { formatLength, MM_PER_INCH } from "@/lib/mm-to-inches";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 import {
   formatInches4,
   mmChartRows,
-  mmFaqs as faqs,
+  mmFaqs,
   mmWorkedExampleResults,
 } from "@/lib/mm-to-inches-content";
+
+const faqs = [...mmFaqs, ...deepDiveFaqs("mm-to-inches-calculator")];
 
 const href = "/convert/mm-to-inches-calculator";
 
@@ -22,7 +26,7 @@ const crumbs = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free mm to inches calculator. Convert millimeters to inches (and inches back to mm) with the exact 1 inch = 25.4 mm formula. Shows decimal and fractional inches. Runs in your browser.",
+    "Free mm to inches calculator. Convert millimeters to inches and back with the exact 25.4 mm per inch formula. Shows decimal and fractional inches.",
   alternates: { canonical: href },
 };
 
@@ -51,14 +55,14 @@ export default function MmToInchesCalculatorPage() {
           <li>Choose millimeters → inches (default) or inches → millimeters.</li>
           <li>Enter a length of 0 or more in the selected unit.</li>
           <li>Read the converted decimal value and the nearest 1/64 inch fraction.</li>
-          <li>Remember 1 inch = 25.4 mm exactly — there is no extra rounding in the formula.</li>
+          <li>Remember 1 inch = 25.4 mm exactly. There is no extra rounding in the formula.</li>
           <li>Use the decimal inches when a sixty-fourth step is not precise enough.</li>
         </ol>
         </>
       }
     >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
-        Convert millimeters to inches — and inches back to millimeters — with
+        Convert millimeters to inches, and inches back to millimeters, with
         the exact 1 inch = 25.4 mm formula. See decimal inches plus a nearest
         1/64 inch fraction. Everything runs in the browser.
       </p>
@@ -240,6 +244,7 @@ export default function MmToInchesCalculatorPage() {
           uploaded.
         </p>
       </section>
+      <ToolDeepDive slug="mm-to-inches-calculator" />
     </ToolPageShell>
   );
 }

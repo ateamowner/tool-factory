@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free SQL formatter. Paste a query to pretty-print with indentation, then copy the formatted SQL. Generic SQL in your browser — nothing uploaded.",
+    "Free SQL formatter. Paste a query to pretty-print with indentation, then copy the formatted SQL. Generic SQL in your browser, nothing uploaded.",
   alternates: { canonical: href },
 };
 

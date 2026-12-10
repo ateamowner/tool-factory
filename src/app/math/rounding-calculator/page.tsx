@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free rounding calculator. Round any number to any number of decimal places or to the nearest whole number, 10, 100 or 1,000 using half up, half even (banker's), always up or always down, with steps.",
+    "Free rounding calculator. Round to any decimal place or the nearest 1, 10, 100, or 1,000 using half up, half even (banker's), always up, or always down.",
   alternates: { canonical: href },
 };
 

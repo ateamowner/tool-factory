@@ -17,7 +17,7 @@ const crumbs = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free future value calculator. Enter an initial investment, optional periodic contribution, annual interest rate, compounding frequency, and years to see future value and interest earned. Runs in your browser.",
+    "Free future value calculator. Enter an initial investment, optional contributions, annual rate, compounding, and years to see future value and interest earned.",
   alternates: { canonical: href },
 };
 

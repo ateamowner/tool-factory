@@ -64,7 +64,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free insulation calculator. Enter square footage and climate zone to get the R-value target, then batts, rolls, or bags of blown-in insulation needed for attics, walls, and floors.",
+    "Free insulation calculator. Enter square footage and climate zone to get the R-value target, then batts, rolls, or blown-in bags for attics, walls, and floors.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free amortization calculator. Enter loan amount, interest rate, and term to see the monthly payment, total interest, and a full monthly or yearly amortization schedule, with optional extra payments. Runs in your browser.",
+    "Free amortization calculator. Enter loan amount, rate, and term to see the monthly payment, total interest, and a full schedule, with optional extra payments.",
   alternates: { canonical: href },
 };
 

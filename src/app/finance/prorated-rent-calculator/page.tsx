@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free prorated rent calculator. Find prorated rent for a move-in or move-out using actual days in the month, a 30-day month, or 365 days a year, with the daily rate shown. Runs in your browser.",
+    "Free prorated rent calculator. Find prorated rent for a move-in or move-out using actual days in the month, a 30-day month, or 365 days, with the daily rate.",
   alternates: { canonical: href },
 };
 

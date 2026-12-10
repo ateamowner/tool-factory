@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free deck calculator. Enter deck size, board width and gap, and joist spacing to get decking boards, board length, joists, beams, and posts. Runs in your browser.",
+    "Free deck calculator. Enter deck size, board width and gap, and joist spacing to get decking boards, board length, joists, beams, and posts.",
   alternates: { canonical: href },
 };
 

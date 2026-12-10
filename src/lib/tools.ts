@@ -36,21 +36,21 @@ export const CATEGORIES: Record<
     name: "Developer",
     href: "/dev",
     description:
-      "Small developer utilities that run locally in your browser — a JSON formatter and validator, a Unix timestamp converter for seconds and milliseconds, UUID generation, JWT decoding, cron expressions, a SQL formatter, an XML formatter that validates with line-numbered errors, and an HTML formatter that beautifies or minifies markup.",
+      "Small developer utilities that run locally in your browser: a JSON formatter and validator, a Unix timestamp converter for seconds and milliseconds, UUID generation, JWT decoding, cron expressions, a SQL formatter, an XML formatter that validates with line-numbered errors, and an HTML formatter that beautifies or minifies markup.",
   },
   convert: {
     id: "convert",
     name: "Convert",
     href: "/convert",
     description:
-      "Client-side converters for files, length, volume, and tabular data. Convert CSV to Excel or JSON to CSV in the browser, calculate cubic yards from length, width, and depth, convert millimeters to inches with the exact 25.4 mm = 1 inch formula, convert watts to amps (and amps to watts) for DC, single-phase, and three-phase circuits, plus spreadsheets and images — nothing is uploaded.",
+      "Client-side converters for files, length, volume, and tabular data. Convert CSV to Excel or JSON to CSV in the browser, calculate cubic yards from length, width, and depth, convert millimeters to inches with the exact 25.4 mm = 1 inch formula, convert watts to amps (and amps to watts) for DC, single-phase, and three-phase circuits, plus spreadsheets and images. Nothing is uploaded.",
   },
   home: {
     id: "home",
     name: "Household",
     href: "/home",
     description:
-      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational — not a service booking, a bid, or a chemical spec.",
+      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational, not a service booking, a bid, or a chemical spec.",
   },
   math: {
     id: "math",
@@ -85,7 +85,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Paycheck Calculator Hourly",
     category: "finance",
     description:
-      "Gross pay per paycheck from an hourly rate or salary — weekly, biweekly, semimonthly, or monthly.",
+      "Gross pay per paycheck from an hourly rate or salary: weekly, biweekly, semimonthly, or monthly.",
     summary:
       "Enter hourly rate or salary, hours per week, and pay frequency to see gross weekly, monthly, and annual pay.",
     cta: "Calculate",
@@ -113,7 +113,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Mortgage Recast Calculator",
     category: "finance",
     description:
-      "New monthly payment, payment drop, and interest savings after a lump-sum recast — same remaining term, not a refinance.",
+      "New monthly payment, payment drop, and interest savings after a lump-sum recast, same remaining term, not a refinance.",
     summary:
       "Enter remaining balance, rate, remaining term, and a lump-sum principal payment to see the recast payment.",
     cta: "Calculate",
@@ -127,7 +127,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Refinance Calculator Auto Loan",
     category: "finance",
     description:
-      "Current vs new monthly payment, interest, fee break-even, and total cost for an auto loan refinance — all in the browser.",
+      "Current vs new monthly payment, interest, fee break-even, and total cost for an auto loan refinance, all in the browser.",
     summary:
       "Enter current balance, rate, remaining term, new rate, and new term. Optional fees and extra payment.",
     cta: "Calculate",
@@ -141,7 +141,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Real Estate Commission Calculator",
     category: "finance",
     description:
-      "Total commission, listing-side and buyer-side dollars, and seller net proceeds from a home sale — all in the browser.",
+      "Total commission, listing-side and buyer-side dollars, and seller net proceeds from a home sale, all in the browser.",
     summary:
       "Enter sale price and commission rate. Optional listing/buyer split and extra fees or concessions.",
     cta: "Calculate",
@@ -158,7 +158,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Credit Utilization Calculator",
     category: "finance",
     description:
-      "Overall credit utilization %, available credit, per-card ratios, and dollars to pay to reach a target — all in the browser.",
+      "Overall credit utilization %, available credit, per-card ratios, and dollars to pay to reach a target, all in the browser.",
     summary:
       "Enter total or per-card limits and balances, plus an optional target utilization, to see the ratio and paydown amount.",
     cta: "Calculate",
@@ -172,7 +172,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "403b Calculator",
     category: "finance",
     description:
-      "Employee contributions, optional employer match, and projected 403(b) balance at retirement — all in the browser.",
+      "Employee contributions, optional employer match, and projected 403(b) balance at retirement, all in the browser.",
     summary:
       "Enter age, salary, contribution percent or dollars, optional match, and return to see a retirement projection.",
     cta: "Calculate",
@@ -186,7 +186,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Monthly Budget Template",
     category: "finance",
     description:
-      "Monthly income and expense lines with totals, leftover surplus or deficit, and savings rate — all in the browser.",
+      "Monthly income and expense lines with totals, leftover surplus or deficit, and savings rate, all in the browser.",
     summary:
       "Add income and category expenses to see totals, remaining cash, and an optional savings rate.",
     cta: "Calculate",
@@ -200,7 +200,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "VAT Number Validator",
     category: "finance",
     description:
-      "VAT number validator and VAT number checker for EU (and legacy GB) IDs — format, country, and check digits in the browser. Not a VIES lookup.",
+      "VAT number validator and VAT number checker for EU (and legacy GB) IDs, format, country, and check digits in the browser. Not a VIES lookup.",
     summary:
       "Paste a VAT ID with or without a country prefix to check format and public check digits. Nothing is uploaded.",
     cta: "Validate",
@@ -214,7 +214,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Break Even Sales Calculator",
     category: "finance",
     description:
-      "Break-even units, sales revenue, and contribution margin from fixed costs, variable cost, and price — optional target profit. All in the browser.",
+      "Break-even units, sales revenue, and contribution margin from fixed costs, variable cost, and price, optional target profit. All in the browser.",
     summary:
       "Enter fixed costs, variable cost per unit, and price. Optional target profit shows units and sales to hit that profit.",
     cta: "Calculate",
@@ -232,7 +232,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Bottleneck Calculator",
     category: "finance",
     description:
-      "Bottleneck step, system throughput, and utilization % from each step’s capacity — Theory of Constraints, all in the browser.",
+      "Bottleneck step, system throughput, and utilization % from each step’s capacity (Theory of Constraints), all in the browser.",
     summary:
       "Add process steps and units per period. The lowest capacity is the bottleneck and sets throughput.",
     cta: "Calculate",
@@ -246,7 +246,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Time Card Calculator",
     category: "finance",
     description:
-      "Total a week of start and end times with unpaid breaks in h:mm and decimal hours, split overtime after 40 hours, and estimate gross pay — all in the browser.",
+      "Total a week of start and end times with unpaid breaks in h:mm and decimal hours, split overtime after 40 hours, and estimate gross pay, all in the browser.",
     summary:
       "Enter clock-in, clock-out, and break minutes for each day to total weekly hours, overtime, and optional gross pay.",
     cta: "Calculate",
@@ -260,7 +260,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Date Calculator",
     category: "finance",
     description:
-      "Count the days between two dates, or add and subtract days, weeks, months, and years from any date — all in the browser.",
+      "Count the days between two dates, or add and subtract days, weeks, months, and years from any date, all in the browser.",
     summary:
       "Pick two dates to see days, weeks, weekdays, and years-months-days between them, or move a date forward or back.",
     cta: "Calculate",
@@ -274,7 +274,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Amortization Calculator",
     category: "finance",
     description:
-      "Monthly payment, total interest, and a full monthly or yearly amortization schedule for any fixed-rate loan, with optional extra payments — all in the browser.",
+      "Monthly payment, total interest, and a full monthly or yearly amortization schedule for any fixed-rate loan, with optional extra payments, all in the browser.",
     summary:
       "Enter loan amount, rate, and term to see the monthly payment and how each payment splits between principal and interest.",
     cta: "Calculate",
@@ -288,7 +288,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Tip Calculator",
     category: "finance",
     description:
-      "Tip amount, total with tip, and per-person split from a bill and a 15%, 18%, 20%, 25%, or custom tip — optional round up, all in the browser.",
+      "Tip amount, total with tip, and per-person split from a bill and a 15%, 18%, 20%, 25%, or custom tip, optional round up, all in the browser.",
     summary:
       "Enter the bill, pick a tip percentage, and set the number of people to see the tip, total, and each person's share.",
     cta: "Calculate",
@@ -306,7 +306,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Overtime Calculator",
     category: "finance",
     description:
-      "Regular pay, overtime pay, and total gross from hourly rate, regular/OT hours or total hours with a weekly threshold — default 1.5×, all in the browser.",
+      "Regular pay, overtime pay, and total gross from hourly rate, regular/OT hours or total hours with a weekly threshold, default 1.5×, all in the browser.",
     summary:
       "Enter hourly rate, hours (split or total with a 40-hour threshold), and OT multiplier to see regular, OT, and total pay.",
     cta: "Calculate",
@@ -323,7 +323,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "APR Calculator",
     category: "finance",
     description:
-      "Monthly payment, estimated APR, total interest, and total cost for a fixed installment loan — optional upfront fees reduce net proceeds, all in the browser.",
+      "Monthly payment, estimated APR, total interest, and total cost for a fixed installment loan, optional upfront fees reduce net proceeds, all in the browser.",
     summary:
       "Enter loan amount, nominal rate, term, and optional fees to see payment, APR, and total cost.",
     cta: "Calculate",
@@ -337,7 +337,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Student Loan Refinance Calculator",
     category: "finance",
     description:
-      "Current vs new monthly payment, total interest, estimated savings vs the current loan, and fee break-even for a student loan refinance — all in the browser.",
+      "Current vs new monthly payment, total interest, estimated savings vs the current loan, and fee break-even for a student loan refinance, all in the browser.",
     summary:
       "Enter current balance, rate, remaining term, new rate, and new term. Optional fees show break-even months.",
     cta: "Calculate",
@@ -354,7 +354,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Balance Transfer Calculator",
     category: "finance",
     description:
-      "Stay-put vs promo APR payoff, transfer fee, months to pay off, total interest, and estimated savings for a credit card balance transfer — all in the browser.",
+      "Stay-put vs promo APR payoff, transfer fee, months to pay off, total interest, and estimated savings for a credit card balance transfer, all in the browser.",
     summary:
       "Enter current balance, APR, and payment, plus the transfer fee, promo APR, promo length, and go-to APR.",
     cta: "Calculate",
@@ -371,7 +371,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Purchasing Power Calculator",
     category: "finance",
     description:
-      "Equivalent buying power across years, % change in purchasing power, and a plain-language inflation summary — average rate or CPI indexes, all in the browser.",
+      "Equivalent buying power across years, % change in purchasing power, and a plain-language inflation summary, average rate or CPI indexes, all in the browser.",
     summary:
       "Enter an amount, start and end year or a year span, plus an inflation rate or CPI indexes to see equivalent purchasing power.",
     cta: "Calculate",
@@ -388,7 +388,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Straight Line Depreciation",
     category: "finance",
     description:
-      "Annual straight-line expense, depreciable basis, optional monthly (annual ÷ 12), and a year-by-year book-value schedule — all in the browser.",
+      "Annual straight-line expense, depreciable basis, optional monthly (annual ÷ 12), and a year-by-year book-value schedule, all in the browser.",
     summary:
       "Enter asset cost, salvage, and useful life. Optional first-year fraction or placed-in-service date.",
     cta: "Calculate",
@@ -402,7 +402,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "CD Rate Calculator",
     category: "finance",
     description:
-      "Ending balance, interest earned, APY or interest rate, and a year-by-year schedule from deposit, term, and compounding — all in the browser.",
+      "Ending balance, interest earned, APY or interest rate, and a year-by-year schedule from deposit, term, and compounding, all in the browser.",
     summary:
       "Enter deposit, APY or interest rate, term in months or years, and compounding to see maturity value and interest.",
     cta: "Calculate",
@@ -416,7 +416,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Markup Calculator",
     category: "finance",
     description:
-      "Selling price, profit dollars, markup %, and margin % from cost plus markup percent or selling price — all in the browser.",
+      "Selling price, profit dollars, markup %, and margin % from cost plus markup percent or selling price, all in the browser.",
     summary:
       "Enter cost and markup %, selling price, or a desired margin % to see price, profit, and the other percent.",
     cta: "Calculate",
@@ -430,7 +430,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Margin Calculator",
     category: "finance",
     description:
-      "Gross margin %, profit dollars, and markup % from cost and selling price, or the selling price for a target margin — all in the browser.",
+      "Gross margin %, profit dollars, and markup % from cost and selling price, or the selling price for a target margin, all in the browser.",
     summary:
       "Enter cost and selling price, or cost and a target margin %, to see margin, price, profit, and markup.",
     cta: "Calculate",
@@ -444,7 +444,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Simple Interest Calculator",
     category: "finance",
     description:
-      "Simple interest and total amount from principal, annual rate, and a term in days, months, or years using I = P × r × t — all in the browser.",
+      "Simple interest and total amount from principal, annual rate, and a term in days, months, or years using I = P × r × t, all in the browser.",
     summary:
       "Enter principal, annual rate, and a term in days, months, or years to see interest and the total amount.",
     cta: "Calculate",
@@ -458,7 +458,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Percent Off Calculator",
     category: "finance",
     description:
-      "Discount amount, sale price, and percent off from original price plus percent off, sale price, or dollars off — all in the browser.",
+      "Discount amount, sale price, and percent off from original price plus percent off, sale price, or dollars off, all in the browser.",
     summary:
       "Enter original price and percent off, sale price, or dollars off to see the discount and final price.",
     cta: "Calculate",
@@ -472,7 +472,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Discount Calculator",
     category: "finance",
     description:
-      "Sale price, discount dollars, and discount % from list price plus % or $ off — plus reverse (sale + % → original) and stacked/successive percent discounts. All in the browser.",
+      "Sale price, discount dollars, and discount % from list price plus % or $ off, plus reverse (sale + % → original) and stacked/successive percent discounts. All in the browser.",
     summary:
       "Enter list price and discount % or dollars, reverse from a sale price, or stack two percent discounts for the combined effective %.",
     cta: "Calculate",
@@ -486,7 +486,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Future Value Calculator",
     category: "finance",
     description:
-      "Future value, total contributions, and interest earned from an initial investment, optional deposits, annual rate, and compounding — all in the browser.",
+      "Future value, total contributions, and interest earned from an initial investment, optional deposits, annual rate, and compounding, all in the browser.",
     summary:
       "Enter present value, optional periodic contribution, annual interest rate, compounding frequency, and years to see future value.",
     cta: "Calculate",
@@ -500,7 +500,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "ROI Calculator",
     category: "finance",
     description:
-      "ROI %, net profit, and final value from an initial investment plus ending value or gain — all in the browser.",
+      "ROI %, net profit, and final value from an initial investment plus ending value or gain, all in the browser.",
     summary:
       "Enter initial investment and final value (or net profit) to see return on investment percent and gain.",
     cta: "Calculate",
@@ -514,7 +514,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "UTM Builder",
     category: "seo",
     description:
-      "UTM generator, maker, and link builder for campaign URLs — including bulk CSV — all in the browser.",
+      "UTM generator, maker, and link builder for campaign URLs, including bulk CSV, all in the browser.",
     summary:
       "Add utm_source, medium, campaign, and optional fields, or generate a batch from CSV.",
     cta: "Copy URL",
@@ -542,7 +542,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Schema Markup Validator",
     category: "seo",
     description:
-      "Schema markup validator and schema checker for JSON-LD — detect @context and @type, flag common errors, and pretty-print in the browser.",
+      "Schema markup validator and schema checker for JSON-LD, detect @context and @type, flag common errors, and pretty-print in the browser.",
     summary:
       "Paste JSON-LD or a script tag, validate structure, then copy a pretty-printed document.",
     cta: "Validate",
@@ -561,7 +561,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Domain Age Checker",
     category: "seo",
     description:
-      "Domain age checker for registration date, age in years/months/days, registrar, and expiration — public RDAP in the browser, or paste WHOIS. Nothing uploaded.",
+      "Domain age checker for registration date, age in years/months/days, registrar, and expiration, public RDAP in the browser, or paste WHOIS. Nothing uploaded.",
     summary:
       "Enter a domain to query public RDAP, or paste WHOIS/RDAP text to parse creation and expiry dates locally.",
     cta: "Validate",
@@ -575,7 +575,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "CPM Calculator",
     category: "seo",
     description:
-      "CPM calculator for cost per 1,000 impressions — solve CPM, cost, or impressions, plus CPC and CTR, all in the browser.",
+      "CPM calculator for cost per 1,000 impressions: solve CPM, cost, or impressions, plus CPC and CTR, all in the browser.",
     summary:
       "Enter cost and impressions to see CPM, or switch modes to solve cost, impressions, or CPM from CPC and CTR.",
     cta: "Calculate",
@@ -616,7 +616,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Cron Expression Generator",
     category: "dev",
     description:
-      "Build a standard 5-field cron expression with presets, a human-readable summary, and upcoming run times — all in the browser.",
+      "Build a standard 5-field cron expression with presets, a human-readable summary, and upcoming run times, all in the browser.",
     summary:
       "Pick minute, hour, day, month, and weekday fields or a preset, then copy the expression.",
     cta: "Generate",
@@ -630,7 +630,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "SQL Formatter",
     category: "dev",
     description:
-      "Pretty-print SQL with indentation and uppercase keywords in the browser. Copy the formatted query — nothing uploaded.",
+      "Pretty-print SQL with indentation and uppercase keywords in the browser. Copy the formatted query. Nothing uploaded.",
     summary:
       "Paste a query to format SELECT, JOIN, and nested subqueries, then copy the result.",
     cta: "Format",
@@ -644,7 +644,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "JSON Formatter",
     category: "dev",
     description:
-      "Validate and pretty-print JSON in the browser with 2 or 4 spaces or tabs, minify, or sort keys. Copy or download — nothing uploaded.",
+      "Validate and pretty-print JSON in the browser with 2 or 4 spaces or tabs, minify, or sort keys. Copy or download. Nothing uploaded.",
     summary:
       "Paste JSON to validate it, pretty-print or minify it, then copy or download the result.",
     cta: "Format",
@@ -658,7 +658,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "XML Formatter",
     category: "dev",
     description:
-      "Validate, pretty-print, and minify XML in the browser with line-numbered errors. Copy or download — nothing uploaded.",
+      "Validate, pretty-print, and minify XML in the browser with line-numbered errors. Copy or download. Nothing uploaded.",
     summary:
       "Paste XML to validate it, pretty-print or minify it, then copy or download the result.",
     cta: "Format",
@@ -672,7 +672,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "HTML Formatter",
     category: "dev",
     description:
-      "Beautify or minify HTML in the browser with 2 or 4 spaces or tabs. Copy or download — nothing uploaded.",
+      "Beautify or minify HTML in the browser with 2 or 4 spaces or tabs. Copy or download. Nothing uploaded.",
     summary:
       "Paste HTML to beautify or minify it, then copy or download the result.",
     cta: "Format",
@@ -686,7 +686,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Unix Timestamp Converter",
     category: "dev",
     description:
-      "Convert Unix time in seconds or milliseconds to UTC and local dates, or turn a date into a timestamp. Live current Unix time — nothing uploaded.",
+      "Convert Unix time in seconds or milliseconds to UTC and local dates, or turn a date into a timestamp. Live current Unix time. Nothing uploaded.",
     summary:
       "Paste a timestamp or pick a date to convert both ways in UTC or local time, then copy the result.",
     cta: "Convert",
@@ -700,7 +700,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "HEIC to PNG Converter",
     category: "convert",
     description:
-      "Convert HEIC and HEIF photos to PNG in the browser. Batch convert, then download — files never leave the device.",
+      "Convert HEIC and HEIF photos to PNG in the browser. Batch convert, then download. Files never leave the device.",
     summary:
       "Select one or more .heic or .heif files and download PNG copies. Decoding stays in your browser.",
     cta: "Convert",
@@ -714,7 +714,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "HEIC to PDF Converter",
     category: "convert",
     description:
-      "Convert HEIC and HEIF photos to PDF in the browser. Batch convert, then download — files never leave the device.",
+      "Convert HEIC and HEIF photos to PDF in the browser. Batch convert, then download. Files never leave the device.",
     summary:
       "Select one or more .heic or .heif files and download a one-page PDF for each. Decoding stays in your browser.",
     cta: "Convert",
@@ -728,7 +728,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Excel to PDF Converter",
     category: "convert",
     description:
-      "Convert Excel .xlsx and .xls spreadsheets to PDF in the browser. Batch convert, then download — files never leave the device.",
+      "Convert Excel .xlsx and .xls spreadsheets to PDF in the browser. Batch convert, then download. Files never leave the device.",
     summary:
       "Select one or more .xlsx or .xls files and download a table PDF for each workbook. Parsing stays in your browser.",
     cta: "Convert",
@@ -746,7 +746,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "CSV to Excel",
     category: "convert",
     description:
-      "Convert CSV to Excel (.xlsx) in the browser. Paste or open a .csv file, then download a spreadsheet — nothing is uploaded.",
+      "Convert CSV to Excel (.xlsx) in the browser. Paste or open a .csv file, then download a spreadsheet. Nothing is uploaded.",
     summary:
       "Paste CSV or choose a .csv file to get Excel columns, a preview, and an .xlsx download. Parsing stays in your browser.",
     cta: "Convert",
@@ -764,7 +764,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "JSON to CSV",
     category: "convert",
     description:
-      "Convert JSON arrays and objects to CSV in the browser. Paste or open a .json file, then copy or download — nothing is uploaded.",
+      "Convert JSON arrays and objects to CSV in the browser. Paste or open a .json file, then copy or download. Nothing is uploaded.",
     summary:
       "Paste JSON or choose a .json file to get CSV columns, a preview, and a download. Parsing stays in your browser.",
     cta: "Convert",
@@ -778,7 +778,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "PNG to JPG Converter",
     category: "convert",
     description:
-      "Convert PNG images to JPG in the browser. Batch convert, then download — files never leave the device.",
+      "Convert PNG images to JPG in the browser. Batch convert, then download. Files never leave the device.",
     summary:
       "Select one or more .png files and download JPG copies. Encoding stays in your browser.",
     cta: "Convert",
@@ -792,7 +792,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Mm to Inches",
     category: "convert",
     description:
-      "Convert millimeters to inches (and inches back to mm) with the exact 1 inch = 25.4 mm formula — decimal and fractional inches, all in the browser.",
+      "Convert millimeters to inches (and inches back to mm) with the exact 1 inch = 25.4 mm formula, decimal and fractional inches, all in the browser.",
     summary:
       "Enter millimeters or inches to see the other unit, plus a nearest 1/64 inch fraction. Nothing is uploaded.",
     cta: "Convert",
@@ -820,7 +820,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Cubic Yard Calculator",
     category: "convert",
     description:
-      "Cubic yards and cubic feet from length × width × depth (or a cylinder) in feet or inches — mulch, gravel, concrete, soil, and sand, all in the browser.",
+      "Cubic yards and cubic feet from length × width × depth (or a cylinder) in feet or inches, mulch, gravel, concrete, soil, and sand, all in the browser.",
     summary:
       "Enter rectangle or cylinder dimensions in feet or inches. Optional bag count. Nothing is uploaded.",
     cta: "Calculate",
@@ -838,7 +838,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Soft Wash Mix Calculator",
     category: "home",
     description:
-      "Educational gallons of mix, bleach, water, and surfactant from surface, square feet, and soil — then request a local quote.",
+      "Educational gallons of mix, bleach, water, and surfactant from surface, square feet, and soil, then request a local quote.",
     summary:
       "Pick siding, roof, concrete, or fence, enter square feet or L×W, and see a typical pro-range SH mix. Optional quote form after results.",
     cta: "Calculate",
@@ -856,7 +856,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "House Sq-Ft Estimator",
     category: "home",
     description:
-      "Educational wall or roof square feet from L×W or footprint, 1–2 stories, and an optional roof pitch bump — then request a local quote.",
+      "Educational wall or roof square feet from L×W or footprint, 1–2 stories, and an optional roof pitch bump, then request a local quote.",
     summary:
       "Toggle walls vs roof, enter length × width or footprint, and see an envelope estimate. Optional quote form after results.",
     cta: "Calculate",
@@ -874,7 +874,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Vinyl Siding Cleanability",
     category: "home",
     description:
-      "Educational good / caution / skip soft-wash fit from siding type, soil, age, and shade — then request a local quote.",
+      "Educational good / caution / skip soft-wash fit from siding type, soil, age, and shade, then request a local quote.",
     summary:
       "Choose vinyl, fiber cement, wood, or other, plus soil and shade, for a short educational fit score. Optional quote form after results.",
     cta: "Calculate",
@@ -888,7 +888,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Roof Algae Severity Quiz",
     category: "home",
     description:
-      "Educational 1–4 streak score from coverage, roof age, trees, and north face, plus a typical soft-wash candidate note — not a diagnosis.",
+      "Educational 1–4 streak score from coverage, roof age, trees, and north face, plus a typical soft-wash candidate note, not a diagnosis.",
     summary:
       "Describe streak coverage and shade factors for a 1–4 appearance score. Optional quote form after results.",
     cta: "Calculate",
@@ -1140,7 +1140,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Slope Calculator",
     category: "math",
     description:
-      "Find the slope from two points with rise over run, angle in degrees, y-intercept, and point-slope form — handles vertical and horizontal lines.",
+      "Find the slope from two points with rise over run, angle in degrees, y-intercept, and point-slope form. Handles vertical and horizontal lines.",
     summary:
       "Enter (x1, y1) and (x2, y2). Nothing is uploaded.",
     cta: "Calculate",
@@ -1420,7 +1420,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Rule of 72 Calculator",
     category: "finance",
     description:
-      "Years to double from a rate, or the rate to double in N years, with Rule of 72 estimates beside exact compound answers plus Rules of 70 and 69.3 — all in the browser.",
+      "Years to double from a rate, or the rate to double in N years, with Rule of 72 estimates beside exact compound answers plus Rules of 70 and 69.3, all in the browser.",
     summary:
       "Enter an annual rate or years to double. See Rule of 72, 70, and 69.3 estimates next to the exact compound answer.",
     cta: "Calculate",
@@ -1434,7 +1434,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "HELOC Calculator",
     category: "finance",
     description:
-      "Interest-only draw payment, fully amortizing repayment payment, payment jump, LTV/CLTV, max HELOC from equity, and optional extra payments — all in the browser.",
+      "Interest-only draw payment, fully amortizing repayment payment, payment jump, LTV/CLTV, max HELOC from equity, and optional extra payments, all in the browser.",
     summary:
       "Enter home value, mortgage, HELOC limit, drawn amount, APR, and draw/repayment years to see both phase payments and LTV/CLTV.",
     cta: "Calculate",
@@ -1448,7 +1448,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Pay Raise Calculator",
     category: "finance",
     description:
-      "Raise as a percent or dollar amount, or the raise percent between old and new pay, for hourly or salary, with new pay per hour, week, month, and year — all in the browser.",
+      "Raise as a percent or dollar amount, or the raise percent between old and new pay, for hourly or salary, with new pay per hour, week, month, and year, all in the browser.",
     summary:
       "Enter current pay and a raise, or old and new pay. See the raise percent and the new pay and difference per hour, week, month, and year.",
     cta: "Calculate",
@@ -1462,7 +1462,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Credit Card Payoff Calculator",
     category: "finance",
     description:
-      "Months to pay off a card from a fixed payment, or the payment needed to be debt-free by a target date, with total interest, total paid, and a warning when the payment doesn't cover interest — all in the browser.",
+      "Months to pay off a card from a fixed payment, or the payment needed to be debt-free by a target date, with total interest, total paid, and a warning when the payment doesn't cover interest, all in the browser.",
     summary:
       "Enter balance, APR, and a monthly payment or target months. See the payoff time or payment, total interest, and total paid.",
     cta: "Calculate",
@@ -1476,7 +1476,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Dividend Calculator",
     category: "finance",
     description:
-      "Annual and per-payout dividend income from shares or an amount invested, plus a DRIP projection with optional dividend and price growth — all in the browser.",
+      "Annual and per-payout dividend income from shares or an amount invested, plus a DRIP projection with optional dividend and price growth, all in the browser.",
     summary:
       "Enter shares or amount, price, and dividend or yield. See income per year and payout, and a year-by-year DRIP projection.",
     cta: "Calculate",
@@ -1546,7 +1546,7 @@ export const TOOLS: Tool[] = [
     shortTitle: "Present Value Calculator",
     category: "finance",
     description:
-      "Present value of a future amount plus optional periodic payments from a discount rate, years, and compounding, with the formula and steps — all in the browser.",
+      "Present value of a future amount plus optional periodic payments from a discount rate, years, and compounding, with the formula and steps, all in the browser.",
     summary:
       "Enter a future amount, discount rate, years, compounding, and optional payment to see what it is worth today.",
     cta: "Calculate",

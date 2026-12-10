@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free rule of 72 calculator. Estimate years to double an investment from a rate, or the rate to double in N years. Shows exact compound answers plus rules of 69.3 and 70. Runs in your browser.",
+    "Free rule of 72 calculator. Estimate years to double money at a rate, or the rate to double in N years. Shows exact compound answers plus rules of 69.3 and 70.",
   alternates: { canonical: href },
 };
 

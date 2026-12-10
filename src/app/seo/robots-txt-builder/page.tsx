@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free robots.txt builder and robot.txt generator. Add user-agent groups, allow/disallow rules, sitemap URLs, and optional AI crawler or llms.txt extras. Preview, copy, or download in your browser.",
+    "Free robots.txt builder and robot.txt generator. Add user-agent groups, allow and disallow rules, sitemaps, and AI crawler extras. Preview, copy, or download.",
   alternates: { canonical: href },
 };
 

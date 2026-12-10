@@ -23,7 +23,7 @@ const crumbs = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free mortgage recast calculator for a lump-sum principal payment. See the new monthly payment, payment drop, and interest savings with the same remaining term — not a refinance. Runs in your browser.",
+    "Free mortgage recast calculator for a lump-sum principal payment. See the new monthly payment, payment drop, and interest saved over the same remaining term.",
   alternates: { canonical: href },
 };
 

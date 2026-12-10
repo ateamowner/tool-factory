@@ -56,8 +56,8 @@ export function CubicYardCalculator() {
         ? `(${formatFeet(result.lengthFt)} × ${formatFeet(result.widthFt)} × ${formatFeet(result.depthFt)}) / 27`
         : result.diameterFt !== null
           ? `(π × (${formatFeet(result.diameterFt / 2)})² × ${formatFeet(result.depthFt)}) / 27`
-          : "—"
-      : "—";
+          : "-"
+      : "-";
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
@@ -167,7 +167,7 @@ export function CubicYardCalculator() {
             value={
               result.valid && result.cubicYards !== null
                 ? formatVolume(result.cubicYards, "yd³")
-                : "—"
+                : "-"
             }
             emphasize
           />
@@ -176,7 +176,7 @@ export function CubicYardCalculator() {
             value={
               result.valid && result.cubicFeet !== null
                 ? formatVolume(result.cubicFeet, "ft³")
-                : "—"
+                : "-"
             }
           />
           <ResultRow
@@ -184,7 +184,7 @@ export function CubicYardCalculator() {
             value={
               result.valid && result.bags !== null
                 ? `${result.bags.toLocaleString("en-US")} bags`
-                : "—"
+                : "-"
             }
           />
           <ResultRow label="Formula" value={formula} />

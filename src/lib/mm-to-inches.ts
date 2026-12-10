@@ -107,7 +107,7 @@ export function inchesToNearestFraction(
       numerator: 0,
       denominator: 1,
       remainderInches: Number.NaN,
-      label: "—",
+      label: "-",
     };
   }
 

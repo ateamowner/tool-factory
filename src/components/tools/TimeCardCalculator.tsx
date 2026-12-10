@@ -102,7 +102,7 @@ export function TimeCardCalculator() {
                         ? `${formatHoursMinutes(dayResult.minutes)}${dayResult.overnight ? " ↻" : ""}`
                         : dayResult?.status === "invalid"
                           ? "!"
-                          : "—"}
+                          : "-"}
                     </td>
                   </tr>
                 );
@@ -159,7 +159,7 @@ export function TimeCardCalculator() {
 
         <p className="text-sm leading-6 text-muted">
           Totals are gross hours and pay before taxes and deductions. Overtime
-          rules differ by employer and jurisdiction — this page is not legal
+          rules differ by employer and jurisdiction. This page is not legal
           advice. Times stay on this device.
         </p>
       </form>
@@ -172,32 +172,32 @@ export function TimeCardCalculator() {
         <dl className="mt-4 space-y-3 text-sm">
           <ResultRow
             label="Total hours (h:mm)"
-            value={result.valid ? formatHoursMinutes(result.totalMinutes) : "—"}
+            value={result.valid ? formatHoursMinutes(result.totalMinutes) : "-"}
             emphasize
           />
           <ResultRow
             label="Decimal hours"
-            value={result.valid ? formatDecimalHours(result.totalMinutes) : "—"}
+            value={result.valid ? formatDecimalHours(result.totalMinutes) : "-"}
           />
           <ResultRow
             label="Regular hours"
-            value={result.valid ? formatDecimalHours(result.regularHours * 60) : "—"}
+            value={result.valid ? formatDecimalHours(result.regularHours * 60) : "-"}
           />
           <ResultRow
             label="Overtime hours"
-            value={result.valid ? formatDecimalHours(result.overtimeHours * 60) : "—"}
+            value={result.valid ? formatDecimalHours(result.overtimeHours * 60) : "-"}
           />
           <ResultRow
             label="Regular pay"
-            value={result.valid && result.regularPay !== null ? formatTimeCardUsd(result.regularPay) : "—"}
+            value={result.valid && result.regularPay !== null ? formatTimeCardUsd(result.regularPay) : "-"}
           />
           <ResultRow
             label="Overtime pay"
-            value={result.valid && result.overtimePay !== null ? formatTimeCardUsd(result.overtimePay) : "—"}
+            value={result.valid && result.overtimePay !== null ? formatTimeCardUsd(result.overtimePay) : "-"}
           />
           <ResultRow
             label="Total gross pay"
-            value={result.valid && result.totalPay !== null ? formatTimeCardUsd(result.totalPay) : "—"}
+            value={result.valid && result.totalPay !== null ? formatTimeCardUsd(result.totalPay) : "-"}
           />
         </dl>
 

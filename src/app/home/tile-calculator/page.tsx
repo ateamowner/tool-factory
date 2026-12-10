@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free tile calculator. Enter room length and width or square feet, tile size, grout gap, and waste percent to get the number of tiles and boxes for a floor, wall, or backsplash.",
+    "Free tile calculator. Enter room size or square feet, tile size, grout gap, and waste % to get the number of tiles and boxes for a floor, wall, or backsplash.",
   alternates: { canonical: href },
 };
 

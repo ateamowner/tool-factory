@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free present value calculator. Enter a future amount, discount rate, years, compounding frequency, and an optional periodic payment to see present value, the formula, and each step. Runs in your browser.",
+    "Free present value calculator. Enter a future amount, discount rate, years, compounding, and an optional payment to see present value, the formula, and steps.",
   alternates: { canonical: href },
 };
 

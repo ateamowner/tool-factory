@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free credit card payoff calculator. See how many months it takes to pay off a card with a fixed payment, or the payment needed to be debt-free by a target date, with total interest and total paid.",
+    "Free credit card payoff calculator. See months to pay off a card at a fixed payment, or the payment to be debt-free by a date, with total interest and paid.",
   alternates: { canonical: href },
 };
 

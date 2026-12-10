@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free square footage calculator. Enter feet and inches for rectangles, L-shaped rooms, triangles, and circles, add several rooms, and get sq ft, sq yd, and sq m. Runs in your browser.",
+    "Free square footage calculator. Enter feet and inches for rectangles, L-shaped rooms, triangles, and circles, add several rooms, and get sq ft, sq yd, and sq m.",
   alternates: { canonical: href },
 };
 

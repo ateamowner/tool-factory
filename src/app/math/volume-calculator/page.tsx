@@ -64,7 +64,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free volume calculator for a cube, rectangular prism, cylinder, sphere, cone and pyramid. Switch between mm, cm, m, in, ft and yd and see liters, gallons and cubic yards. Runs in your browser.",
+    "Free volume calculator for a cube, prism, cylinder, sphere, cone, and pyramid. Use mm, cm, m, in, ft, or yd and see liters, gallons, and cubic yards.",
   alternates: { canonical: href },
 };
 

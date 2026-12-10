@@ -162,13 +162,13 @@ describe("homePageJsonLd", () => {
     itemListElement?: { name?: string; url?: string }[];
   }>;
 
-  it("emits Organization and WebSite for Tool Factory on ateamkit.com", () => {
+  it("emits Organization and WebSite for ateamkit on ateamkit.com", () => {
     const organization = graph.find((node) => node["@type"] === "Organization");
     const website = graph.find((node) => node["@type"] === "WebSite");
 
-    assert.equal(organization?.name, "Tool Factory");
+    assert.equal(organization?.name, "ateamkit");
     assert.equal(organization?.url, "https://ateamkit.com/");
-    assert.equal(website?.name, "Tool Factory");
+    assert.equal(website?.name, "ateamkit");
     assert.equal(website?.url, "https://ateamkit.com/");
     assert.equal(website?.publisher?.["@id"], "https://ateamkit.com/#organization");
   });

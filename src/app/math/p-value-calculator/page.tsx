@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free p-value calculator. Get the p-value from a z score, t score or chi-square statistic, one-tailed or two-tailed, and check significance against alpha with critical values. Runs in your browser.",
+    "Free p-value calculator. Get the p-value from a z score, t score, or chi-square statistic, one or two-tailed, and check significance against alpha.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free CD rate calculator. Enter deposit, APY or interest rate, term, and compounding to see ending balance, interest earned, and a year-by-year schedule. Runs in your browser.",
+    "Free CD rate calculator. Enter deposit, APY or interest rate, term, and compounding to see ending balance, interest earned, and a year-by-year schedule.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free watts to amps calculator. Convert watts to amps or amps to watts for DC, AC single phase, and AC three phase with voltage and power factor. Shows the formula.",
+    "Free watts to amps calculator. Convert watts to amps or amps to watts for DC, AC single phase, and three phase with voltage and power factor.",
   alternates: { canonical: href },
 };
 

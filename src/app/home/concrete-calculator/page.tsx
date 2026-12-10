@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free concrete calculator. Estimate cubic yards and cubic feet for slabs, patios, footings, and round columns, with waste and 40, 60, and 80 lb bag counts. Runs in your browser.",
+    "Free concrete calculator. Estimate cubic yards and cubic feet for slabs, patios, footings, and round columns, with waste and 40, 60, and 80 lb bag counts.",
   alternates: { canonical: href },
 };
 

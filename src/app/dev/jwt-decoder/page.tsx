@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free JWT decoder and JWT token decoder. Paste a token to read the header and payload as JSON. Base64url decode only — no signature check, nothing uploaded.",
+    "Free JWT decoder and JWT token decoder. Paste a token to read the header and payload as JSON. Base64url decode only, no signature check, nothing uploaded.",
   alternates: { canonical: href },
 };
 

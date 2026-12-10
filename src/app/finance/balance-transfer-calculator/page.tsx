@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free balance transfer calculator. Compare staying on your current card APR versus a promo APR transfer, including the transfer fee, months to pay off, interest, and estimated savings. Runs in your browser.",
+    "Free balance transfer calculator. Compare your current card APR with a promo APR transfer: transfer fee, months to pay off, interest, and estimated savings.",
   alternates: { canonical: href },
 };
 

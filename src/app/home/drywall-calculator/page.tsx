@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free drywall calculator. Enter room length, width, and wall height to get 4×8, 4×10, or 4×12 sheets for walls and ceiling, minus doors and windows, plus mud, tape, and screws.",
+    "Free drywall calculator. Enter room length, width, and wall height to get 4x8, 4x10, or 4x12 sheets for walls and ceiling, less openings, plus mud and tape.",
   alternates: { canonical: href },
 };
 

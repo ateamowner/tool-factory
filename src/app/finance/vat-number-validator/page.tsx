@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free VAT number validator and VAT number checker. Check EU VAT ID format and public check digits in your browser — not a VIES lookup, nothing uploaded.",
+    "Free VAT number validator and VAT number checker. Check EU VAT ID format and public check digits in your browser, not a VIES lookup, nothing uploaded.",
   alternates: { canonical: href },
 };
 

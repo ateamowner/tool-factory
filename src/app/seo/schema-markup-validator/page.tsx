@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free schema markup validator and schema checker. Paste JSON-LD to detect @context and @type, catch common errors, and pretty-print. Client-side only — nothing uploaded.",
+    "Free schema markup validator and schema checker. Paste JSON-LD to detect @context and @type, catch common errors, and pretty-print.",
   alternates: { canonical: href },
 };
 

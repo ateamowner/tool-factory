@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free real estate commission calculator. See total commission, listing-side and buyer-side dollars, and seller net proceeds after optional fees. Runs in your browser.",
+    "Free real estate commission calculator. See total commission, listing-side and buyer-side dollars, and seller net proceeds after optional fees.",
   alternates: { canonical: href },
 };
 

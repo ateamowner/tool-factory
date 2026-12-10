@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free soft wash mix calculator for siding, roof, concrete, and fence. Enter square feet or L×W and soil level to see typical pro-range SH %, mix gallons, bleach, water, and surfactant. Educational only.",
+    "Free soft wash mix calculator for siding, roof, concrete, and fence. Enter square feet and soil level for typical SH %, mix, bleach, water. Educational only.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free bottleneck calculator. Add process steps and capacities to find the constraint, system throughput, and utilization % for Theory of Constraints capacity planning. Runs in your browser.",
+    "Free bottleneck calculator. Add process steps and capacities to find the constraint, system throughput, and utilization % for Theory of Constraints planning.",
   alternates: { canonical: href },
 };
 

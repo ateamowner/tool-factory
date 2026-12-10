@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CubicYardCalculator } from "@/components/tools/CubicYardCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/convert/cubic-yard-calculator";
@@ -27,7 +29,7 @@ const faqs: FaqItem[] = [
   {
     question: "How do I convert inches to feet before calculating cubic yards?",
     answer:
-      "Divide inches by 12 before multiplying. A 3 inch depth is 3 / 12 = 0.25 feet. Length and width work the same way, and each side can be feet or inches. Do not multiply raw inch measurements and then divide by 27 — that understates the volume.",
+      "Divide inches by 12 before multiplying. A 3 inch depth is 3 / 12 = 0.25 feet. Length and width work the same way, and each side can be feet or inches. Do not multiply raw inch measurements and then divide by 27, because that overstates the volume many times over.",
   },
   {
     question: "How many cubic feet are in a cubic yard?",
@@ -42,7 +44,7 @@ const faqs: FaqItem[] = [
   {
     question: "How many bags of mulch, soil, or gravel do I need?",
     answer:
-      "Enter the bag size in cubic feet, or leave it blank to skip bags. A common mulch or soil bag is 2 cubic feet. Bags needed are cubic feet divided by the bag size, rounded up. A 25 cubic foot bed is 13 bags at 2 cubic feet each. Gravel, sand, and concrete are often sold by the cubic yard — use the yard total for those orders. The count is a shopping estimate, not a delivery ticket.",
+      "Enter the bag size in cubic feet, or leave it blank to skip bags. A common mulch or soil bag is 2 cubic feet. Bags needed are cubic feet divided by the bag size, rounded up. A 25 cubic foot bed is 13 bags at 2 cubic feet each. Gravel, sand, and concrete are often sold by the cubic yard, so use the yard total for those orders. The count is a shopping estimate, not a delivery ticket.",
   },
   {
     question: "What numbers can I enter?",
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "No. Results are an educational volume from the dimensions you type. They are not a contractor bid, a site survey, or an engineering specification. Compaction, waste, slope, and overage are not included. Confirm quantities with a supplier before you order mulch, gravel, concrete, soil, or sand.",
   },
+  ...deepDiveFaqs("cubic-yard-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free cubic yard calculator for mulch, gravel, concrete, soil, and sand. Convert length × width × depth in feet or inches to cubic yards and cubic feet. Runs in your browser.",
+    "Free cubic yard calculator for mulch, gravel, concrete, soil, and sand. Convert length × width × depth in feet or inches to cubic yards and cubic feet.",
   alternates: { canonical: href },
 };
 
@@ -93,7 +96,7 @@ export default function CubicYardCalculatorPage() {
     >
       <p className="mt-4 max-w-3xl text-base leading-7 text-muted">
         Estimate cubic yards and cubic feet for mulch, gravel, concrete, soil,
-        or sand. Enter length, width, and depth — or a cylinder — in feet or
+        or sand. Enter length, width, and depth, or a cylinder, in feet or
         inches. Everything runs in the browser.
       </p>
 
@@ -156,6 +159,7 @@ export default function CubicYardCalculatorPage() {
           .
         </p>
       </section>
+      <ToolDeepDive slug="cubic-yard-calculator" />
     </ToolPageShell>
   );
 }

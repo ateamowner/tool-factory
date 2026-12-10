@@ -65,7 +65,7 @@ export function computePercentage(mode: PercentageMode, rawX: unknown, rawY: unk
   if (mode === "what-percent") {
     const value = whatPercent(x, y);
     if (value === null) {
-      return { valid: false, error: "The whole (Y) can't be 0 — you can't take a percent of zero." };
+      return { valid: false, error: "The whole (Y) can't be 0. You can't take a percent of zero." };
     }
     return { valid: true, mode, x, y, value };
   }

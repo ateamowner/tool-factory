@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free tip calculator. Enter the bill, pick 15%, 18%, 20%, 25%, or a custom tip, and split it between any number of people. See the tip, total, and per-person amount, with optional round up. Runs in your browser.",
+    "Free tip calculator. Enter the bill, pick 15%, 18%, 20%, 25%, or a custom tip, and split it among any number of people. See tip, total, and per-person amount.",
   alternates: { canonical: href },
 };
 

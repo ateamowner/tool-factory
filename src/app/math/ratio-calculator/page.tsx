@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free ratio calculator. Simplify a ratio to lowest terms, solve for a missing value in A : B = C : D, and see the ratio as 1 : n, a decimal, and percentages. Runs in your browser.",
+    "Free ratio calculator. Simplify a ratio to lowest terms, solve for a missing value in A : B = C : D, and see the ratio as 1 : n, a decimal, and percentages.",
   alternates: { canonical: href },
 };
 

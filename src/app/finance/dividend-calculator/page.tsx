@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DividendCalculator } from "@/components/tools/DividendCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/dividend-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "No. Your shares, price, and dividend are calculated in your browser. Nothing is sent to a server or stored on our side, and there is no account.",
   },
+  ...deepDiveFaqs("dividend-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free dividend calculator. Enter shares or amount invested, price, and dividend or yield to see annual and per-payout income, plus a DRIP projection over the years with optional dividend growth.",
+    "Free dividend calculator. Enter shares or amount invested, price, and dividend or yield to see annual and per-payout income, plus a DRIP projection with growth.",
   alternates: { canonical: href },
 };
 
@@ -137,6 +140,7 @@ export default function DividendCalculatorPage() {
           hub.
         </p>
       </section>
+      <ToolDeepDive slug="dividend-calculator" />
     </ToolPageShell>
   );
 }

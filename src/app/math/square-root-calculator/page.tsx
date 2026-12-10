@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free square root calculator. Get the decimal answer and the simplified radical (√72 = 6√2), see if a number is a perfect square, switch to cube roots, and handle negative numbers with i. Runs in your browser.",
+    "Free square root calculator. Get the decimal answer and simplified radical (√72 = 6√2), check for perfect squares, switch to cube roots, and handle negatives.",
   alternates: { canonical: href },
 };
 

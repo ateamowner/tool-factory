@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free vinyl siding cleanability checker. Enter siding type, soil, age band, and shade for an educational good / caution / skip soft-wash fit score. Not a diagnosis — then request a local quote.",
+    "Free vinyl siding cleanability checker. Enter siding type, soil, age, and shade for an educational good, caution, or skip soft-wash fit. Then get a local quote.",
   alternates: { canonical: href },
 };
 

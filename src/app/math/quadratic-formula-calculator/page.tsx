@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free quadratic formula calculator. Enter a, b, and c to solve ax² + bx + c = 0 with the discriminant shown step by step, real or complex roots, and the parabola's vertex. Runs in your browser.",
+    "Free quadratic formula calculator. Enter a, b, and c to solve ax² + bx + c = 0 with the discriminant step by step, real or complex roots, and the vertex.",
   alternates: { canonical: href },
 };
 

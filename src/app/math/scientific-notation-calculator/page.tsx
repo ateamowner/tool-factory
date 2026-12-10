@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free scientific notation calculator. Convert numbers to scientific notation and back to standard form, see E notation and engineering notation, and add, subtract, multiply or divide with steps. Runs in your browser.",
+    "Free scientific notation calculator. Convert to scientific notation and back, see E and engineering notation, and add, subtract, multiply, or divide with steps.",
   alternates: { canonical: href },
 };
 

@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free break even sales calculator. Enter fixed costs, variable cost, and price to see contribution margin, break-even units, and sales revenue. Optional target profit. Runs in your browser.",
+    "Free break even sales calculator. Enter fixed costs, variable cost, and price to see contribution margin, break-even units, and sales, plus a target profit.",
   alternates: { canonical: href },
 };
 
