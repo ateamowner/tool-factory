@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free log calculator. Find the logarithm of any number in base 10, base e (natural log, ln) or any custom base, plus the antilog, with change of base steps written out. Runs in your browser.",
+    "Free log calculator. Find the logarithm of any number in base 10, base e (ln), or any custom base, plus the antilog, with change of base steps written out.",
   alternates: { canonical: href },
 };
 

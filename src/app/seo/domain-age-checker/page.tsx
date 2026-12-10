@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free domain age checker. Look up registration date, domain age, registrar, and expiration from public RDAP in your browser, or paste WHOIS text. Nothing uploaded.",
+    "Free domain age checker. Look up registration date, domain age, registrar, and expiration from public RDAP in your browser, or paste WHOIS text.",
   alternates: { canonical: href },
 };
 

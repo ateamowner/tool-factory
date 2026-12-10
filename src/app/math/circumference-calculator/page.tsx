@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CircumferenceCalculator } from "@/components/tools/CircumferenceCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/math/circumference-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "It uses JavaScript's built-in value of π, about 3.141592653589793, and rounds the decimal answers to 4 places. Using 3.14 instead gives slightly different results, so if your class says to use 3.14, expect small differences in the last digits. Everything runs in your browser, and nothing is uploaded.",
   },
+  ...deepDiveFaqs("circumference-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free circumference calculator. Enter the radius, diameter, circumference or area of a circle and get the other three, in terms of π and as decimals, with units and formulas.",
+    "Free circumference calculator. Enter a circle's radius, diameter, circumference, or area to get the other three in terms of π and as decimals, with formulas.",
   alternates: { canonical: href },
 };
 
@@ -144,6 +147,7 @@ export default function CircumferenceCalculatorPage() {
           hub.
         </p>
       </section>
+      <ToolDeepDive slug="circumference-calculator" />
     </ToolPageShell>
   );
 }

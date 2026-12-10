@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free LCM calculator. Find the least common multiple of 2 to 20 numbers with prime factorization, the GCF method, and listing multiples, step by step. Runs in your browser.",
+    "Free LCM calculator. Find the least common multiple of 2 to 20 numbers with prime factorization, the GCF method, and listing multiples, step by step.",
   alternates: { canonical: href },
 };
 

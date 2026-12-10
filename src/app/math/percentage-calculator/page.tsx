@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PercentageCalculator } from "@/components/tools/PercentageCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/math/percentage-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "No. This is a general percentage calculator for percents of numbers, part-to-whole percentages, and percent change. To find a sale price after a discount, use the percent off calculator, which handles original price, percent off, and dollars off.",
   },
+  ...deepDiveFaqs("percentage-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free percentage calculator. Find X% of Y, what percent X is of Y, and the percent increase or decrease from X to Y, with step-by-step work. Runs in your browser.",
+    "Free percentage calculator. Find X% of Y, what percent X is of Y, and the percent increase or decrease from X to Y, with step-by-step work.",
   alternates: { canonical: href },
 };
 
@@ -160,6 +163,7 @@ export default function PercentageCalculatorPage() {
           hub.
         </p>
       </section>
+      <ToolDeepDive slug="percentage-calculator" />
     </ToolPageShell>
   );
 }

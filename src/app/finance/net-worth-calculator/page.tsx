@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free net worth calculator. Enter cash, investments, retirement, home, and vehicles plus mortgage, loans, and credit cards to see net worth and your asset-to-debt ratio.",
+    "Free net worth calculator. Enter cash, investments, retirement, home, and vehicles plus mortgage, loans, and cards to see net worth and asset-to-debt ratio.",
   alternates: { canonical: href },
 };
 

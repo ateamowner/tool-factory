@@ -1,6 +1,10 @@
 export const PUBLIC_SITE_ORIGIN = "https://ateamkit.com";
 
-export const SITE_NAME = "Tool Factory";
+export const SITE_NAME = "ateamkit";
+/** Homepage <title> and og:title. Brand matches the tool-page ladder ("| ateamkit"); no em dash. */
+export const HOME_TITLE = "Free Online Calculators and Tools, No Sign-up | ateamkit";
+export const HOME_DESCRIPTION =
+  "Free online calculators and converters for money, home projects, math, SEO, and code. No sign-up, and everything runs in your browser.";
 export const SITE_TAGLINE = "Free browser tools. No signup. Nothing uploaded.";
 export const SITE_FOOTER_LINE = "Free browser tools. Nothing leaves the device.";
 

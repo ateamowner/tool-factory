@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free overtime calculator. Enter hourly rate, regular and OT hours (or total hours with a 40-hour threshold), and a 1.5× multiplier to see regular pay, overtime pay, and total gross. Runs in your browser.",
+    "Free overtime calculator. Enter hourly rate and regular and OT hours, or total hours over a 40-hour threshold, to see regular pay, overtime pay, and gross.",
   alternates: { canonical: href },
 };
 

@@ -51,7 +51,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free GPA calculator. Enter letter grades and credit hours for a semester GPA, add honors and AP weighting, and combine with your prior GPA for a cumulative GPA. Nothing is uploaded.",
+    "Free GPA calculator. Enter letter grades and credit hours for a semester GPA, add honors and AP weighting, and combine with your prior GPA for a cumulative GPA.",
   alternates: { canonical: href },
 };
 

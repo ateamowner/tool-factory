@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free standard form calculator. Convert slope-intercept or point-slope form to Ax + By = C with steps, or write a number in standard form a × 10ⁿ. Runs in your browser.",
+    "Free standard form calculator. Convert slope-intercept or point-slope form to Ax + By = C with steps, or write a number in standard form a × 10ⁿ.",
   alternates: { canonical: href },
 };
 

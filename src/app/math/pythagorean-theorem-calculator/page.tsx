@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free Pythagorean theorem calculator. Solve for the hypotenuse or a missing leg of a right triangle, see every step, and check whether three sides make a right triangle.",
+    "Free Pythagorean theorem calculator. Solve for the hypotenuse or a missing leg of a right triangle with steps, or check if three sides form a right triangle.",
   alternates: { canonical: href },
 };
 

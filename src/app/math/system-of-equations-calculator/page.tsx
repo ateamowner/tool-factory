@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free system of equations calculator. Solve 2x2 and 3x3 linear systems by substitution and elimination with every step written out, exact fractions, and no-solution or infinite-solution detection. Runs in your browser.",
+    "Free system of equations calculator. Solve 2x2 and 3x3 linear systems by substitution and elimination with every step, exact fractions, and special cases.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free stair calculator. Enter total rise to get the number of steps, riser height, tread depth, total run, stringer length and stair angle, with typical code checks.",
+    "Free stair calculator. Enter total rise to get steps, riser height, tread depth, total run, stringer length, and stair angle, with typical code checks.",
   alternates: { canonical: href },
 };
 

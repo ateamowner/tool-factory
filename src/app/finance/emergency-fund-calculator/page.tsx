@@ -23,7 +23,7 @@ const crumbs = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free emergency fund calculator for a 3–12 month cash cushion. Enter monthly essential expenses, current savings, and an optional contribution to see your target, gap, and months to fully fund. Runs in your browser.",
+    "Free emergency fund calculator for a 3 to 12 month cushion. Enter essential expenses, savings, and a monthly contribution to see your target, gap, and timeline.",
   alternates: { canonical: href },
 };
 

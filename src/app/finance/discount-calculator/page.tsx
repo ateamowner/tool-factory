@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free discount calculator. Enter list price and discount % or dollars (or reverse from a sale price) to see the sale price. Stack two percent discounts for the combined effective %. Runs in your browser.",
+    "Free discount calculator. Enter list price and % or dollars off, or reverse from a sale price, to see the sale price. Stack two discounts for the combined %.",
   alternates: { canonical: href },
 };
 

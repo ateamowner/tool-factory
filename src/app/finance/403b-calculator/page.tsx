@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free 403b calculator. Estimate employee contributions, employer match, and projected retirement balance. Runs in your browser — nothing is uploaded.",
+    "Free 403b calculator. Estimate employee contributions, employer match, and projected retirement balance. Runs in your browser, nothing is uploaded.",
   alternates: { canonical: href },
 };
 

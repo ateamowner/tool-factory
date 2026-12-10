@@ -60,7 +60,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free roofing calculator for roof surface area, roofing squares, and waste. Enter length × width or plan area, an optional pitch or pitch factor, and an optional price per square. Runs in your browser.",
+    "Free roofing calculator for roof area, roofing squares, and waste. Enter length × width or plan area, plus an optional pitch factor and price per square.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free HELOC calculator. Estimate interest-only draw payments, fully amortizing repayment payments, the payment jump, LTV/CLTV, max HELOC from equity, and total interest — with optional extra payments. Runs in your browser.",
+    "Free HELOC calculator. Estimate interest-only draw payments, repayment payments, the payment jump, LTV/CLTV, max HELOC from equity, and total interest.",
   alternates: { canonical: href },
 };
 

@@ -23,7 +23,7 @@ const crumbs = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free percent off calculator. Enter original price and percent off (or sale price or dollars off) to see the discount amount and final price. Runs in your browser.",
+    "Free percent off calculator. Enter original price and percent off (or sale price or dollars off) to see the discount amount and final price.",
   alternates: { canonical: href },
 };
 

@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import {
   checkBuildSeo,
   extractCanonical,
+  extractMetaDescription,
   formatViolations,
   hasDisallowedTrailingSlash,
   hasFaqPageJsonLd,
@@ -101,6 +102,16 @@ describe("hasFaqPageJsonLd", () => {
       hasFaqPageJsonLd(pageHtml({ canonical: TOOL, exampleFaqText: true })),
       false,
     );
+  });
+});
+
+describe("extractMetaDescription", () => {
+  it("reads and entity-decodes the description meta tag", () => {
+    assert.equal(
+      extractMetaDescription('<meta name="description" content="Tom&#x27;s 5 &amp; 6 &quot;tools&quot;"/>'),
+      `Tom's 5 & 6 "tools"`,
+    );
+    assert.equal(extractMetaDescription('<meta property="og:description" content="x"/>'), null);
   });
 });
 
@@ -236,6 +247,36 @@ describe("checkBuildSeo", () => {
           detail: "tool page is missing FAQPage JSON-LD",
         },
       ],
+    );
+  });
+
+  it("fails a tool meta description over 160 characters, but not a hub", () => {
+    const long = "x".repeat(161);
+    const withDesc = (canonical: string, text: string) =>
+      pageHtml({ canonical, faq: true }).replace("</head>", `<meta name="description" content="${text}"/></head>`);
+    const dir = writeBuild({
+      "sitemap.xml": sitemapXml([HOME, FINANCE, TOOL]),
+      "index.html": pageHtml({ canonical: HOME }),
+      "finance/index.html": withDesc(FINANCE, long),
+      "finance/tip-calculator/index.html": withDesc(TOOL, long),
+    });
+    const found = checkBuildSeo({ outDir: dir, toolPathnames: ["/finance/tip-calculator"] }).filter(
+      (item) => item.rule === "description-too-long",
+    );
+    assert.deepEqual(found, [
+      { rule: "description-too-long", url: TOOL, detail: "meta description is 161 characters (max 160)" },
+    ]);
+
+    const okDir = writeBuild({
+      "sitemap.xml": sitemapXml([HOME, TOOL]),
+      "index.html": pageHtml({ canonical: HOME }),
+      "finance/tip-calculator/index.html": withDesc(TOOL, "x".repeat(160)),
+    });
+    assert.equal(
+      checkBuildSeo({ outDir: okDir, toolPathnames: ["/finance/tip-calculator"] }).filter(
+        (item) => item.rule === "description-too-long",
+      ).length,
+      0,
     );
   });
 

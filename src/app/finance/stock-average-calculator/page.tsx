@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free stock average calculator for multiple lots. Add shares, price, and optional fees to get weighted average cost, total invested, break-even, and unrealized P/L. Runs in your browser.",
+    "Free stock average calculator for multiple lots. Add shares, price, and fees to get weighted average cost, total invested, break-even, and unrealized P/L.",
   alternates: { canonical: href },
 };
 

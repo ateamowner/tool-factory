@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free mean, median, mode, and range calculator. Paste a list of numbers to get the average, median, every mode, range, sum, count, min, and max with step-by-step work. Runs in your browser.",
+    "Free mean, median, mode, and range calculator. Paste numbers to get the average, median, every mode, range, sum, count, min, and max with step-by-step work.",
   alternates: { canonical: href },
 };
 

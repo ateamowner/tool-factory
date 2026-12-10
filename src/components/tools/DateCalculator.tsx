@@ -15,7 +15,7 @@ function num(value: string): number {
 
 function longDate(iso: string): string {
   const p = parseIsoDate(iso);
-  if (!p) return "—";
+  if (!p) return "-";
   return `${weekdayName(p)}, ${new Date(Date.UTC(p.y, p.m - 1, p.d)).toLocaleDateString(undefined, { timeZone: "UTC", year: "numeric", month: "long", day: "numeric" })}`;
 }
 

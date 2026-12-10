@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter } from "next/font/google";
 import type { ReactNode } from "react";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { SiteShell } from "@/components/SiteShell";
-import { PUBLIC_SITE_ORIGIN, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { HOME_TITLE, PUBLIC_SITE_ORIGIN, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
 import "./globals.css";
 
 const inter = Inter({
@@ -23,8 +24,8 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(`${PUBLIC_SITE_ORIGIN}/`),
   title: {
-    default: `${SITE_NAME} — Free Browser Tools`,
-    template: `%s · ${SITE_NAME}`,
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
   description: SITE_TAGLINE,
   // Throwaway preview builds (NEXT_PUBLIC_PREVIEW=1) are noindex; canonicals
@@ -52,6 +53,7 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} ${ibmPlexMono.variable}`}>
       <body className={`${inter.className} antialiased`}>
         <SiteShell>{children}</SiteShell>
+        <GoogleAnalytics />
       </body>
     </html>
   );

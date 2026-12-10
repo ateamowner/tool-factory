@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free wallpaper calculator. Enter room walls in feet or meters, subtract doors and windows, add roll size, pattern repeat, and waste % to see how much wallpaper you need in rolls.",
+    "Free wallpaper calculator. Enter walls in feet or meters, subtract doors and windows, and add roll size, pattern repeat, and waste % to see the rolls you need.",
   alternates: { canonical: href },
 };
 

@@ -49,4 +49,8 @@ describe("build output SEO", () => {
   it("includes FAQPage JSON-LD on every tool page", () => {
     assertRuleClean("missing-faq");
   });
+
+  it("keeps every tool meta description at 160 characters or less", () => {
+    assertRuleClean("description-too-long");
+  });
 });

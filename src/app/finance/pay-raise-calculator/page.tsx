@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PayRaiseCalculator } from "@/components/tools/PayRaiseCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/pay-raise-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "No. Pay, raise, and hours are calculated in your browser. Nothing is sent to a server or stored on our side, and there is no account.",
   },
+  ...deepDiveFaqs("pay-raise-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free pay raise calculator. Enter a raise as a percent or dollar amount, or find the raise percent between old and new pay. Hourly or salary, with new pay per hour, week, month and year.",
+    "Free pay raise calculator. Enter a raise as a percent or dollar amount, or find the raise % between old and new pay, hourly or salary, per hour to per year.",
   alternates: { canonical: href },
 };
 
@@ -136,6 +139,7 @@ export default function PayRaiseCalculatorPage() {
           hub.
         </p>
       </section>
+      <ToolDeepDive slug="pay-raise-calculator" />
     </ToolPageShell>
   );
 }

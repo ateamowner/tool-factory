@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free sod calculator. Enter lawn length and width or total square feet plus a waste percent to get square feet, rolls, and pallets of sod. Roll and pallet sizes are editable.",
+    "Free sod calculator. Enter lawn length and width or total square feet plus waste % to get square feet, rolls, and pallets. Roll and pallet sizes are editable.",
   alternates: { canonical: href },
 };
 

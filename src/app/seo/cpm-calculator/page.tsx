@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free CPM calculator for cost per mille. Find CPM from cost and impressions, or solve cost, impressions, CPC, and CTR. Client-side only — not ad-platform billing advice.",
+    "Free CPM calculator for cost per mille. Find CPM from cost and impressions, or solve for cost, impressions, CPC, and CTR. Not ad-platform billing advice.",
   alternates: { canonical: href },
 };
 

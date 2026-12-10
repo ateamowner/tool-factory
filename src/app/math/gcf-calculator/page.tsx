@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free GCF calculator. Find the greatest common factor (GCD/HCF) of 2 to 20 numbers with prime factorization, Euclidean algorithm steps, common factors, and the LCM. Runs in your browser.",
+    "Free GCF calculator. Find the greatest common factor (GCD/HCF) of 2 to 20 numbers with prime factorization, Euclidean algorithm steps, and the LCM.",
   alternates: { canonical: href },
 };
 

@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free APR calculator for fixed installment loans. Enter loan amount, nominal rate, term, and optional fees to see monthly payment, estimated APR, total interest, and total cost. Runs in your browser.",
+    "Free APR calculator for installment loans. Enter amount, nominal rate, term, and fees to see monthly payment, estimated APR, total interest, and total cost.",
   alternates: { canonical: href },
 };
 

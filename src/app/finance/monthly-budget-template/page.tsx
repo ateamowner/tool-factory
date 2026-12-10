@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free monthly budget template. Add income and expense lines, then see total income, total expenses, surplus or deficit, and savings rate. Runs in your browser — nothing is uploaded.",
+    "Free monthly budget template. Add income and expense lines, then see total income, total expenses, surplus or deficit, and savings rate.",
   alternates: { canonical: href },
 };
 

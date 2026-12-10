@@ -51,7 +51,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free cap rate calculator. Enter value, rent, vacancy, and expenses to get NOI and the capitalization rate, plus the value implied by a target cap rate. Nothing is uploaded.",
+    "Free cap rate calculator. Enter value, rent, vacancy, and expenses to get NOI and the capitalization rate, plus the value implied by a target cap rate.",
   alternates: { canonical: href },
 };
 

@@ -133,18 +133,18 @@ export function SimpleInterestCalculator() {
         <dl className="mt-4 space-y-3 text-sm">
           <ResultRow
             label="Interest (I)"
-            value={result.valid && result.interest !== null ? formatUsd(result.interest) : "—"}
+            value={result.valid && result.interest !== null ? formatUsd(result.interest) : "-"}
             emphasize
           />
           <ResultRow
             label="Total amount (P + I)"
             value={
-              result.valid && result.totalAmount !== null ? formatUsd(result.totalAmount) : "—"
+              result.valid && result.totalAmount !== null ? formatUsd(result.totalAmount) : "-"
             }
           />
           <ResultRow
             label="Term in years"
-            value={result.valid && result.years !== null ? formatYears(result.years) : "—"}
+            value={result.valid && result.years !== null ? formatYears(result.years) : "-"}
           />
         </dl>
 

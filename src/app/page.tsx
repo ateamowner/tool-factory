@@ -7,16 +7,22 @@ import { PaletteTrigger } from "@/components/PaletteTrigger";
 import { ToolCard } from "@/components/ToolCard";
 import { homePageJsonLd } from "@/lib/faq-schema";
 import { categoryCount, getMostUsed, toolCount } from "@/lib/nav";
-import { PUBLIC_SITE_ORIGIN, SITE_NAME, SITE_TAGLINE, toPublicUrl } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, PUBLIC_SITE_ORIGIN, SITE_NAME, SITE_TAGLINE, toPublicUrl } from "@/lib/site";
 import { CATEGORIES, CATEGORY_ORDER, getToolsByCategory } from "@/lib/tools";
 
 export const metadata: Metadata = {
   title: {
-    absolute: `${SITE_NAME} — Free Browser Tools`,
+    absolute: HOME_TITLE,
   },
-  description:
-    "Free online calculators and SEO/dev tools — stock average, paycheck, UTM builder, robots.txt, schema validator, and more. Runs in your browser.",
+  description: HOME_DESCRIPTION,
   alternates: { canonical: toPublicUrl("/") },
+  openGraph: {
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    url: toPublicUrl("/"),
+    siteName: SITE_NAME,
+    type: "website",
+  },
 };
 
 const trustChips = [

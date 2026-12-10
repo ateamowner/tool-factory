@@ -64,7 +64,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free confidence interval calculator for a mean (z or t) and a proportion. Choose 90%, 95%, 99% or a custom level and see the margin of error, critical value and interval. Runs in your browser.",
+    "Free confidence interval calculator for a mean (z or t) or a proportion. Pick 90%, 95%, 99%, or custom to see the margin of error, critical value, and interval.",
   alternates: { canonical: href },
 };
 

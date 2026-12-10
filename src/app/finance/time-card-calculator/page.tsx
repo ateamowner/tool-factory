@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { TimeCardCalculator } from "@/components/tools/TimeCardCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/time-card-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "No. Start times, end times, breaks, and rates are calculated in your browser. Nothing is sent to a server or stored on our side, and there is no account.",
   },
+  ...deepDiveFaqs("time-card-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free time card calculator. Enter start and end times and unpaid breaks for each day to total weekly hours in h:mm and decimal, split overtime after 40 hours, and estimate gross pay. Runs in your browser.",
+    "Free time card calculator. Enter start and end times and unpaid breaks to total weekly hours in h:mm and decimal, split overtime after 40, and estimate pay.",
   alternates: { canonical: href },
 };
 
@@ -141,6 +144,7 @@ export default function TimeCardCalculatorPage() {
           .
         </p>
       </section>
+      <ToolDeepDive slug="time-card-calculator" />
     </ToolPageShell>
   );
 }

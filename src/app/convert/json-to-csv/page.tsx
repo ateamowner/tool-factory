@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free json to csv converter. Paste JSON or open a .json file to download CSV in your browser. Arrays of objects, single objects, and arrays of arrays. No upload, no signup.",
+    "Free json to csv converter. Paste JSON or open a .json file to download CSV in your browser. Arrays of objects, single objects, and arrays of arrays.",
   alternates: { canonical: href },
 };
 

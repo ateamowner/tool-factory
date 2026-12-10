@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free standard deviation calculator. Paste a list of numbers to get sample and population standard deviation, variance, mean, sum, and count with step-by-step work. Runs in your browser.",
+    "Free standard deviation calculator. Paste numbers to get sample and population standard deviation, variance, mean, sum, and count with step-by-step work.",
   alternates: { canonical: href },
 };
 

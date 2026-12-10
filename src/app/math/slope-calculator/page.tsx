@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free slope calculator. Find the slope from two points with rise over run, angle in degrees, y-intercept, and point-slope form. Handles vertical and horizontal lines. Runs in your browser.",
+    "Free slope calculator. Find the slope from two points with rise over run, angle in degrees, y-intercept, and point-slope form, including vertical lines.",
   alternates: { canonical: href },
 };
 

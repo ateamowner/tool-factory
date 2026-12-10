@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SimpleInterestCalculator } from "@/components/tools/SimpleInterestCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/simple-interest-calculator";
@@ -54,6 +56,7 @@ const faqs: FaqItem[] = [
     answer:
       "No. Principal, rate, and term are calculated in your browser. Nothing is sent to a server or stored on our side. Results are an educational estimate, not financial advice.",
   },
+  ...deepDiveFaqs("simple-interest-calculator"),
 ];
 
 export const metadata: Metadata = {
@@ -82,7 +85,7 @@ export default function SimpleInterestCalculatorPage() {
       howtoSteps={
         <>
         <ol className="steps">
-          <li>Enter the principal — the amount borrowed or invested.</li>
+          <li>Enter the principal: the amount borrowed or invested.</li>
           <li>Enter the annual interest rate as a percent.</li>
           <li>Enter the term and choose days, months, or years.</li>
           <li>For days, pick a 365-day or 360-day year.</li>
@@ -135,6 +138,7 @@ export default function SimpleInterestCalculatorPage() {
           hub.
         </p>
       </section>
+      <ToolDeepDive slug="simple-interest-calculator" />
     </ToolPageShell>
   );
 }

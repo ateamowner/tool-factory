@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free proportion calculator. Solve A / B = C / D for a missing value by cross-multiplying, or check if two ratios are proportional with cross products and the scale factor. Runs in your browser.",
+    "Free proportion calculator. Solve A / B = C / D for a missing value by cross-multiplying, or check if two ratios are proportional with the scale factor.",
   alternates: { canonical: href },
 };
 

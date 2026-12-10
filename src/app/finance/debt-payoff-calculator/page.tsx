@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free debt payoff calculator. Enter several debts with balance, APR, and minimum payment plus an extra payment to compare avalanche vs snowball payoff dates, interest, and schedule.",
+    "Free debt payoff calculator. Enter debts with balance, APR, and minimum payment plus extra to compare avalanche vs snowball payoff dates and total interest.",
   alternates: { canonical: href },
 };
 

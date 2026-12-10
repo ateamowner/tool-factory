@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free paycheck calculator hourly for weekly, biweekly, semimonthly, or monthly pay. Enter hourly rate or salary and hours to see gross pay per paycheck, week, month, and year. Runs in your browser.",
+    "Free paycheck calculator hourly for weekly, biweekly, semimonthly, or monthly pay. Enter rate or salary and hours to see gross pay per check, month, and year.",
   alternates: { canonical: href },
 };
 

@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free roof algae severity quiz. Enter streak coverage, roof age, tree cover, and north face for an educational 1–4 score and a typical soft-wash candidate note. Not a diagnosis — then request a local quote.",
+    "Free roof algae severity quiz. Rate streak coverage, roof age, trees, and north face for an educational 1 to 4 score. Not a diagnosis; request a local quote.",
   alternates: { canonical: href },
 };
 

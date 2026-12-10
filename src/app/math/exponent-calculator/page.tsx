@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free exponent calculator. Raise any number to a power, including negative, decimal and fractional exponents, see very large answers in scientific notation, and solve for a missing base or exponent with steps.",
+    "Free exponent calculator. Raise any number to a power, including negative, decimal, and fractional exponents, or solve for a missing base or exponent.",
   alternates: { canonical: href },
 };
 

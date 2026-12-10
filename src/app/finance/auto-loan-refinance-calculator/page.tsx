@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free refinance calculator auto loan. Compare current vs new monthly payment, total interest, fees break-even, and total cost. Optional extra payment. Runs in your browser.",
+    "Free refinance calculator auto loan. Compare current vs new monthly payment, total interest, fees break-even, and total cost. Optional extra payment.",
   alternates: { canonical: href },
 };
 

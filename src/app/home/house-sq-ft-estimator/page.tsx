@@ -44,7 +44,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free house square-foot estimator for walls or roof. Enter L×W or footprint, 1–2 stories, and an optional roof pitch bump. Educational area only — then request a local quote.",
+    "Free house square-foot estimator for walls or roof. Enter L×W or footprint, 1 or 2 stories, and an optional pitch bump. Educational area, then get a quote.",
   alternates: { canonical: href },
 };
 

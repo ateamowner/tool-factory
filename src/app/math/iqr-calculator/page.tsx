@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free IQR calculator and quartile calculator. Paste your numbers to get Q1, median, Q3, the interquartile range, the five-number summary and outliers by the 1.5 × IQR rule. Runs in your browser.",
+    "Free IQR calculator and quartile calculator. Paste numbers to get Q1, median, Q3, the interquartile range, the five-number summary, and 1.5 × IQR outliers.",
   alternates: { canonical: href },
 };
 

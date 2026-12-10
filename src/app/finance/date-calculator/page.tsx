@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { DateCalculator } from "@/components/tools/DateCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/finance/date-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "No. The date calculator runs entirely in your browser. Dates are not sent to a server or stored on our side, and there is no account.",
   },
+  ...deepDiveFaqs("date-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free date calculator. Count the days between two dates, or add and subtract days, weeks, months, and years from any date. Shows years, months, days, weeks, and weekdays. Runs in your browser.",
+    "Free date calculator. Count the days between two dates, or add and subtract days, weeks, months, and years. Shows years, months, days, weeks, and weekdays.",
   alternates: { canonical: href },
 };
 
@@ -177,7 +180,7 @@ export default function DateCalculatorPage() {
         <p>
           Include end date adds one day to both the total and the weekday count.
           When you add or subtract months, a start date past the end of the target
-          month moves to that month's last day: January 31, 2026 plus one month is
+          month moves to that month&apos;s last day: January 31, 2026 plus one month is
           February 28, 2026, and January 31, 2024 plus one month is February 29,
           2024 because 2024 is a leap year. Day counts use the real calendar, so
           leap days are included when they fall in the range.
@@ -189,6 +192,7 @@ export default function DateCalculatorPage() {
           server.
         </p>
       </section>
+      <ToolDeepDive slug="date-calculator" />
     </ToolPageShell>
   );
 }

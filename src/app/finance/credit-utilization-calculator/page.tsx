@@ -54,7 +54,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free credit utilization calculator. See overall and per-card utilization, remaining available credit, and how much to pay to reach a target like 30%. Runs in your browser.",
+    "Free credit utilization calculator. See overall and per-card utilization, remaining available credit, and how much to pay to reach a target like 30%.",
   alternates: { canonical: href },
 };
 

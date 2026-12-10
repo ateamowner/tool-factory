@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LongDivisionCalculator } from "@/components/tools/LongDivisionCalculator";
 import { type FaqItem } from "@/lib/faq-schema";
+import { ToolDeepDive } from "@/components/ToolDeepDive";
 import { ToolPageShell } from "@/components/ToolPageShell";
+import { deepDiveFaqs } from "@/data/deep-dives";
 import { toolTitle } from "@/lib/seo";
 
 const href = "/math/long-division-calculator";
@@ -54,12 +56,13 @@ const faqs: FaqItem[] = [
     answer:
       "Multiply the quotient by the divisor and add the remainder. If you get the dividend back, the division is right. For a decimal answer, multiply the decimal by the divisor and you should land on (or very close to) the dividend.",
   },
+  ...deepDiveFaqs("long-division-calculator"),
 ];
 
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free long division calculator that shows the work step by step. Get the quotient and remainder, the decimal answer, and repeating decimals. Works with decimals and negatives.",
+    "Free long division calculator that shows the work step by step. Get the quotient, remainder, decimal answer, and repeating decimals. Works with decimals.",
   alternates: { canonical: href },
 };
 
@@ -142,6 +145,7 @@ export default function LongDivisionCalculatorPage() {
           hub.
         </p>
       </section>
+      <ToolDeepDive slug="long-division-calculator" />
     </ToolPageShell>
   );
 }

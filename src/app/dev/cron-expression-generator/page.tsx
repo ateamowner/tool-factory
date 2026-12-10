@@ -49,7 +49,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free cron expression generator and cron maker. Build a 5-field crontab with presets, a human-readable summary, and upcoming run times, then copy the expression. Runs in your browser.",
+    "Free cron expression generator and cron maker. Build a 5-field crontab with presets, a human-readable summary, and upcoming run times, then copy the expression.",
   alternates: { canonical: href },
 };
 

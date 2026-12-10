@@ -59,7 +59,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free Unix timestamp converter. Convert seconds or milliseconds to UTC and local dates, or turn a date into Unix time. Live current timestamp. Runs in your browser.",
+    "Free Unix timestamp converter. Convert seconds or milliseconds to UTC and local dates, or turn a date into Unix time. Live current timestamp.",
   alternates: { canonical: href },
 };
 

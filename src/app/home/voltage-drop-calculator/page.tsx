@@ -51,7 +51,7 @@ const faqs: FaqItem[] = [
 export const metadata: Metadata = {
   title: { absolute: toolTitle(href) },
   description:
-    "Free voltage drop calculator. Enter wire material, AWG, length, amps, voltage, and phase to get volts dropped, percent drop, and the smallest AWG under 3%. Uses NEC Table 8.",
+    "Free voltage drop calculator. Enter wire material, AWG, length, amps, voltage, and phase to get volts dropped, percent drop, and the smallest AWG under 3%.",
   alternates: { canonical: href },
 };
 

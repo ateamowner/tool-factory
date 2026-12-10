@@ -121,7 +121,7 @@ export function MmToInchesCalculator() {
               value={
                 result.valid && result.inches !== null
                   ? formatLength(result.inches, "in")
-                  : "—"
+                  : "-"
               }
               emphasize
             />
@@ -131,7 +131,7 @@ export function MmToInchesCalculator() {
               value={
                 result.valid && result.millimeters !== null
                   ? formatLength(result.millimeters, "mm")
-                  : "—"
+                  : "-"
               }
               emphasize
             />
@@ -141,7 +141,7 @@ export function MmToInchesCalculator() {
             value={
               result.valid && result.fraction
                 ? formatInchFraction(result.fraction)
-                : "—"
+                : "-"
             }
           />
           {mode === "mm_to_in" ? (
@@ -150,7 +150,7 @@ export function MmToInchesCalculator() {
               value={
                 result.valid && result.millimeters !== null
                   ? formatLength(result.millimeters, "mm")
-                  : "—"
+                  : "-"
               }
             />
           ) : (
@@ -159,7 +159,7 @@ export function MmToInchesCalculator() {
               value={
                 result.valid && result.inches !== null
                   ? formatLength(result.inches, "in")
-                  : "—"
+                  : "-"
               }
             />
           )}
@@ -169,8 +169,8 @@ export function MmToInchesCalculator() {
         {result.valid ? (
           <p className="mt-4 text-sm leading-6 text-text/90">
             {mode === "mm_to_in"
-              ? `${formatLength(result.millimeters ?? 0, "mm")} is ${formatLength(result.inches ?? 0, "in")} — nearest fraction ${result.fraction ? formatInchFraction(result.fraction) : "—"}.`
-              : `${formatLength(result.inches ?? 0, "in")} is ${formatLength(result.millimeters ?? 0, "mm")} — nearest fraction ${result.fraction ? formatInchFraction(result.fraction) : "—"}.`}
+              ? `${formatLength(result.millimeters ?? 0, "mm")} is ${formatLength(result.inches ?? 0, "in")}, nearest fraction ${result.fraction ? formatInchFraction(result.fraction) : "-"}.`
+              : `${formatLength(result.inches ?? 0, "in")} is ${formatLength(result.millimeters ?? 0, "mm")}, nearest fraction ${result.fraction ? formatInchFraction(result.fraction) : "-"}.`}
           </p>
         ) : null}
 
