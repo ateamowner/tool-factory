@@ -1098,7 +1098,7 @@ describe("tool registry stop rule", () => {
     assert.equal(keywordAlreadyPublished("roof square calculator"), false);
     assert.equal(
       TOOLS.filter((tool) => tool.category === "home").map((tool) => tool.slug).sort().join(","),
-      "btu-calculator,concrete-calculator,deck-calculator,drywall-calculator,fence-calculator,house-sq-ft-estimator,insulation-calculator,roof-algae-severity,roof-pitch-calculator,roofing-calculator,sod-calculator,soft-wash-mix-calculator,square-footage-calculator,stair-calculator,tile-calculator,vinyl-siding-cleanability,voltage-drop-calculator,wallpaper-calculator",
+      "btu-calculator,concrete-calculator,deck-calculator,drywall-calculator,fence-calculator,flooring-calculator,house-sq-ft-estimator,insulation-calculator,roof-algae-severity,roof-pitch-calculator,roofing-calculator,sod-calculator,soft-wash-mix-calculator,square-footage-calculator,stair-calculator,tile-calculator,vinyl-siding-cleanability,voltage-drop-calculator,wallpaper-calculator",
     );
     assert.equal(TOOLS.find((tool) => tool.href === "/home/square-footage-calculator")?.category, "home");
     assert.equal(

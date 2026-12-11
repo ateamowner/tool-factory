@@ -117,7 +117,13 @@ export default function TileCalculatorPage() {
           <Link className="text-mint underline" href="/home/square-footage-calculator">
             square footage calculator
           </Link>{" "}
-          and enter the total here. Pouring a new slab before tiling? Use the{" "}
+          and enter the total here. Laying laminate, vinyl plank, or hardwood
+          instead of tile? The{" "}
+          <Link className="text-mint underline" href="/home/flooring-calculator">
+            flooring calculator
+          </Link>{" "}
+          adds rooms, applies waste, and counts boxes from square feet per box.
+          Pouring a new slab before tiling? Use the{" "}
           <Link className="text-mint underline" href="/home/concrete-calculator">
             concrete calculator
           </Link>

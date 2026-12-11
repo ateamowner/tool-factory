@@ -50,7 +50,7 @@ export const CATEGORIES: Record<
     name: "Household",
     href: "/home",
     description:
-      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational, not a service booking, a bid, or a chemical spec.",
+      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a flooring calculator for floor area, waste, and boxes, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational, not a service booking, a bid, or a chemical spec.",
   },
   math: {
     id: "math",
@@ -1045,6 +1045,20 @@ export const TOOLS: Tool[] = [
       "Deck boards, joists, beams, and posts from deck size, board width and gap, joist spacing, and a waste percent.",
     summary:
       "Enter deck size, board width and gap, and joist spacing. Get boards, joists, beams, and posts. Nothing is uploaded.",
+    cta: "Calculate",
+  },
+  {
+    keyword: "flooring calculator",
+    aliases: ["how much flooring do i need", "floor calculator", "laminate flooring calculator", "flooring square footage calculator"],
+    slug: "flooring-calculator",
+    href: "/home/flooring-calculator",
+    title: "Flooring Calculator",
+    shortTitle: "Flooring Calculator",
+    category: "home",
+    description:
+      "Floor area, area with waste, and boxes of flooring for one or more rooms from length and width in feet and inches, a waste percent, and square feet per box.",
+    summary:
+      "Enter room length and width and a waste percent. Get floor area, area with waste, and boxes. Nothing is uploaded.",
     cta: "Calculate",
   },
   {
