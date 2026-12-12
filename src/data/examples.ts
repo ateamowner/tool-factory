@@ -23,6 +23,26 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
   // ---- /home ----
+  "flooring-calculator": [
+    {
+      title: "12 × 10 ft room with 10% waste",
+      inputs: "12 × 10 ft · 10% waste · 20 sq ft per box",
+      result: "120 sq ft · 132 sq ft with waste · 7 boxes",
+      note: "Floor area = 12 × 10 = 120 sq ft. With waste = 120 × 1.10 = 132 sq ft. Boxes = 132 ÷ 20 = 6.6, rounded up to 7 boxes.",
+    },
+    {
+      title: "Bedroom and hallway, two rooms",
+      inputs: "Bedroom 15 × 12 ft · hallway 9 × 8 ft · 10% waste · 23.5 sq ft per box",
+      result: "252 sq ft · 277.2 sq ft with waste · 12 boxes",
+      note: "Bedroom = 15 × 12 = 180 sq ft. Hallway = 9 × 8 = 72 sq ft. Total = 180 + 72 = 252 sq ft. With waste = 252 × 1.10 = 277.2 sq ft. Boxes = 277.2 ÷ 23.5 = 11.8, rounded up to 12 boxes.",
+    },
+    {
+      title: "Room measured in feet and inches",
+      inputs: "14 ft 6 in × 11 ft 3 in · 15% waste · 25 sq ft per box",
+      result: "163.125 sq ft · 187.59 sq ft with waste · 8 boxes",
+      note: "14 ft 6 in = 14.5 ft and 11 ft 3 in = 11.25 ft. Floor area = 14.5 × 11.25 = 163.125 sq ft. With 15% waste = 163.125 × 1.15 = 187.59 sq ft. Boxes = 187.59 ÷ 25 = 7.5, rounded up to 8 boxes.",
+    },
+  ],
   "deck-calculator": [
     {
       title: "16 × 12 ft deck with a joist frame",

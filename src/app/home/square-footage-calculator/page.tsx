@@ -168,7 +168,12 @@ export default function SquareFootageCalculatorPage() {
           <Link className="text-mint underline" href="/home/deck-calculator">
             deck calculator
           </Link>{" "}
-          to get boards, joists, beams and posts. Only know the distance
+          to get boards, joists, beams and posts. Buying flooring? Enter each
+          room in the{" "}
+          <Link className="text-mint underline" href="/home/flooring-calculator">
+            flooring calculator
+          </Link>{" "}
+          to get floor area, area with waste and boxes. Only know the distance
           around a round area? The{" "}
           <Link className="text-mint underline" href="/math/circumference-calculator">
             circumference calculator
