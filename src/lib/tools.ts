@@ -50,7 +50,7 @@ export const CATEGORIES: Record<
     name: "Household",
     href: "/home",
     description:
-      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a flooring calculator for floor area, waste, and boxes, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational, not a service booking, a bid, or a chemical spec.",
+      "Household calculators that run in the browser, including a square footage calculator for rooms and shapes, a drywall calculator for sheets and joint compound, an insulation calculator for R-value, batts, rolls and blown-in bags, a sod calculator for rolls and pallets, a flooring calculator for floor area, waste, and boxes, a CFM calculator for airflow, air changes, and duct velocity, a fence calculator for posts, rails, and pickets, a deck calculator for boards, joists, beams, and posts, a tile calculator for tiles and boxes, a wallpaper calculator for rolls with pattern repeat, a BTU calculator for room heating and cooling and AC unit size, a stair calculator for steps, risers and stringers, a roofing calculator for area, squares, and waste, and a roof pitch calculator for pitch, angle, and slope, and a voltage drop calculator for wire size. Soft-wash mix, area, siding, and roof-streak tools are educational, not a service booking, a bid, or a chemical spec.",
   },
   math: {
     id: "math",
@@ -1045,6 +1045,20 @@ export const TOOLS: Tool[] = [
       "Deck boards, joists, beams, and posts from deck size, board width and gap, joist spacing, and a waste percent.",
     summary:
       "Enter deck size, board width and gap, and joist spacing. Get boards, joists, beams, and posts. Nothing is uploaded.",
+    cta: "Calculate",
+  },
+  {
+    keyword: "cfm calculator",
+    aliases: ["cubic feet per minute calculator", "cfm calculation", "air changes per hour calculator", "duct cfm calculator"],
+    slug: "cfm-calculator",
+    href: "/home/cfm-calculator",
+    title: "CFM Calculator",
+    shortTitle: "CFM Calculator",
+    category: "home",
+    description:
+      "Airflow in CFM from room size and air changes per hour, air changes from fan CFM, and duct CFM or air velocity from round or rectangular duct size.",
+    summary:
+      "Enter room size and air changes, or duct size and air speed. Get CFM, air changes, and duct velocity. Nothing is uploaded.",
     cta: "Calculate",
   },
   {

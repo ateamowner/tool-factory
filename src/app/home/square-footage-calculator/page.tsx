@@ -154,7 +154,13 @@ export default function SquareFootageCalculatorPage() {
           <Link className="text-mint underline" href="/home/btu-calculator">
             BTU calculator
           </Link>{" "}
-          turns square footage into heating and cooling BTUs, and the{" "}
+          turns square footage into heating and cooling BTUs. Sizing a fan or
+          checking ventilation airflow? The{" "}
+          <Link className="text-mint underline" href="/home/cfm-calculator">
+            CFM calculator
+          </Link>{" "}
+          turns room size, ceiling height and air changes per hour into CFM,
+          and the{" "}
           <Link className="text-mint underline" href="/home/insulation-calculator">
             insulation calculator
           </Link>{" "}

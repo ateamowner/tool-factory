@@ -23,6 +23,26 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
   // ---- /home ----
+  "cfm-calculator": [
+    {
+      title: "Bedroom at 6 air changes per hour",
+      inputs: "12 × 10 ft room · 8 ft ceiling · 6 air changes per hour",
+      result: "960 cu ft · 96 CFM · 163.11 m³/h",
+      note: "Volume = 12 × 10 × 8 = 960 cu ft. CFM = 960 × 6 ÷ 60 = 96 CFM. 96 CFM × 0.028316846592 × 60 = 163.11 m³/h.",
+    },
+    {
+      title: "Bathroom fan air changes",
+      inputs: "8 × 5 ft bathroom · 8 ft ceiling · 50 CFM fan",
+      result: "320 cu ft · 9.38 air changes per hour",
+      note: "Volume = 8 × 5 × 8 = 320 cu ft. Air changes per hour = 50 × 60 ÷ 320 = 3,000 ÷ 320 = 9.375, about 9.38.",
+    },
+    {
+      title: "Round and rectangular duct airflow",
+      inputs: "6 in round duct at 700 ft/min · 12 × 8 in rectangular duct at 600 ft/min",
+      result: "137.44 CFM round · 400 CFM rectangular",
+      note: "Round: area = π × 3² = 28.27 sq in ÷ 144 = 0.1963 sq ft; 0.1963 × 700 = 137.44 CFM. Rectangular: 12 × 8 = 96 sq in ÷ 144 = 0.6667 sq ft; 0.6667 × 600 = 400 CFM.",
+    },
+  ],
   "flooring-calculator": [
     {
       title: "12 × 10 ft room with 10% waste",
