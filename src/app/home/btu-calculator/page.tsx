@@ -139,7 +139,13 @@ export default function BtuCalculatorPage() {
           hub.
         </p>
         <p>
-          Wiring a new window unit or mini-split? Check the supply wire with the{" "}
+          Working out airflow instead of heat? The{" "}
+          <Link className="text-mint underline" href="/home/cfm-calculator">
+            CFM calculator
+          </Link>{" "}
+          finds fan CFM from room volume and air changes per hour, and duct CFM
+          from duct size and air speed. Wiring a new window unit or mini-split?
+          Check the supply wire with the{" "}
           <Link className="text-mint underline" href="/home/voltage-drop-calculator">
             voltage drop calculator
           </Link>
