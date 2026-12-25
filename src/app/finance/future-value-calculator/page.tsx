@@ -110,7 +110,11 @@ export default function FutureValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/present-value-calculator">
             present value calculator
           </Link>{" "}
-          discounts a future amount to today. Quick doubling-time estimates live on the{" "}
+          discounts a future amount to today. To convert an APR and a compounding frequency into APY, use the{" "}
+          <Link className="text-mint underline" href="/finance/apy-calculator">
+            APY calculator
+          </Link>
+          . Quick doubling-time estimates live on the{" "}
           <Link className="text-mint underline" href="/finance/rule-of-72-calculator">
             rule of 72 calculator
           </Link>

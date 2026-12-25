@@ -22,6 +22,26 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 ];
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
+  "apy-calculator": [
+    {
+      title: "5% APR compounded monthly",
+      inputs: "APR 5% · monthly compounding · starting balance $10,000",
+      result: "APY 5.116% · interest $511.62 · balance $10,511.62",
+      note: "Monthly rate = 0.05 / 12 = 0.0041666667. Growth factor = 1.0041666667^12 = 1.05116190. APY = 1.05116190 - 1 = 5.116%. Interest = $10,000 x 0.05116190 = $511.62. Balance = $10,000 + $511.62 = $10,511.62.",
+    },
+    {
+      title: "6% APR compounded daily",
+      inputs: "APR 6% · daily compounding (365) · starting balance $5,000",
+      result: "APY 6.183% · interest $309.16 · balance $5,309.16",
+      note: "Daily rate = 0.06 / 365 = 0.0001643836. Growth factor = 1.0001643836^365 = 1.06183131. APY = 1.06183131 - 1 = 6.183%. Interest = $5,000 x 0.06183131 = $309.16. Balance = $5,000 + $309.16 = $5,309.16.",
+    },
+    {
+      title: "4% APR compounded quarterly",
+      inputs: "APR 4% · quarterly compounding · starting balance $2,000",
+      result: "APY 4.060% · interest $81.21 · balance $2,081.21",
+      note: "Quarterly rate = 0.04 / 4 = 0.01. Growth factor = 1.01^4 = 1.04060401. APY = 1.04060401 - 1 = 4.060%. Interest = $2,000 x 0.04060401 = $81.21. Balance = $2,000 + $81.21 = $2,081.21.",
+    },
+  ],
   // ---- /home ----
   "cfm-calculator": [
     {
