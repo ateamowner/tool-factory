@@ -138,9 +138,10 @@ describe("toPublicUrl", () => {
     assert.ok(urls.includes("https://ateamkit.com/dev/html-formatter"));
     assert.ok(urls.includes("https://ateamkit.com/finance/present-value-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/finance/apy-calculator"));
+    assert.ok(urls.includes("https://ateamkit.com/finance/npv-calculator"));
     assert.ok(urls.includes("https://ateamkit.com/convert/watts-to-amps"));
     assert.ok(urls.includes("https://ateamkit.com/math/pythagorean-theorem-calculator"));
-    assert.equal(urls.length, 116);
+    assert.equal(urls.length, 117);
   });
 });
 

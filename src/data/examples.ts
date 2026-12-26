@@ -42,6 +42,26 @@ export const EXAMPLES: Record<string, WorkedExample[]> = {
       note: "Quarterly rate = 0.04 / 4 = 0.01. Growth factor = 1.01^4 = 1.04060401. APY = 1.04060401 - 1 = 4.060%. Interest = $2,000 x 0.04060401 = $81.21. Balance = $2,000 + $81.21 = $2,081.21.",
     },
   ],
+  "npv-calculator": [
+    {
+      title: "Three later cash flows at 10%",
+      inputs: "Discount rate 10% · cash flows -10000, 3000, 4000, 5000",
+      result: "NPV -$210.37 · later cash flows worth $9,789.63 today",
+      note: "Period 0 is -$10,000.00. Period 1: $3,000 / 1.10 = $2,727.27. Period 2: $4,000 / 1.21 = $3,305.79. Period 3: $5,000 / 1.331 = $3,756.57. NPV = -10,000 + 2,727.27 + 3,305.79 + 3,756.57 = -$210.37.",
+    },
+    {
+      title: "Four equal cash flows at 8%",
+      inputs: "Discount rate 8% · cash flows -5000, 2000, 2000, 2000, 2000",
+      result: "NPV $1,624.25 · later cash flows worth $6,624.25 today",
+      note: "Period 1: $2,000 / 1.08 = $1,851.85. Period 2: $2,000 / 1.08^2 = $1,714.68. Period 3: $2,000 / 1.08^3 = $1,587.66. Period 4: $2,000 / 1.08^4 = $1,470.06. NPV = -5,000 + 1,851.85 + 1,714.68 + 1,587.66 + 1,470.06 = $1,624.25.",
+    },
+    {
+      title: "A later outflow at 12%",
+      inputs: "Discount rate 12% · cash flows -20000, 8000, 8000, -2000, 9000",
+      result: "NPV -$2,183.49 · later cash flows worth $17,816.51 today",
+      note: "Period 1: $8,000 / 1.12 = $7,142.86. Period 2: $8,000 / 1.12^2 = $6,377.55. Period 3: -$2,000 / 1.12^3 = -$1,423.56. Period 4: $9,000 / 1.12^4 = $5,719.66. NPV = -20,000 + 7,142.86 + 6,377.55 - 1,423.56 + 5,719.66 = -$2,183.49.",
+    },
+  ],
   // ---- /home ----
   "cfm-calculator": [
     {

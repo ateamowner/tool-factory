@@ -122,7 +122,11 @@ export default function PresentValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/apy-calculator">
             APY calculator
           </Link>
-          . Browse more calculators on the{" "}
+          . A series with a different cash flow each period belongs on the{" "}
+          <Link className="text-mint underline" href="/finance/npv-calculator">
+            NPV calculator
+          </Link>
+          , which discounts every period and adds the present values. Browse more calculators on the{" "}
           <Link className="text-mint underline" href="/finance">
             Finance
           </Link>{" "}
