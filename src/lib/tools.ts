@@ -22,7 +22,7 @@ export const CATEGORIES: Record<
     name: "Finance",
     href: "/finance",
     description:
-      "Client-side calculators and checkers for investing and personal finance, including an ROI calculator, a future value calculator, a rule of 72 calculator, a HELOC calculator, a pay raise calculator, a credit card payoff calculator, a dividend calculator, a discount calculator, a percent off calculator, a CD rate calculator, a markup calculator, a straight line depreciation calculator, a purchasing power calculator, a balance transfer calculator, a student loan refinance calculator, a break even sales calculator, a bottleneck calculator, an overtime calculator, an APR calculator, a monthly budget template, a prorated rent calculator for move-in and move-out, a cap rate calculator for rental NOI, a net worth calculator for assets minus debts, a debt payoff calculator comparing avalanche and snowball, a present value calculator for discounting a future amount, and a VAT number validator. Your numbers stay in the browser.",
+      "Client-side calculators and checkers for investing and personal finance, including an ROI calculator, a future value calculator, a rule of 72 calculator, a HELOC calculator, a pay raise calculator, a credit card payoff calculator, a dividend calculator, a discount calculator, a percent off calculator, a CD rate calculator, a markup calculator, a straight line depreciation calculator, a purchasing power calculator, a balance transfer calculator, a student loan refinance calculator, a break even sales calculator, a bottleneck calculator, an overtime calculator, an APR calculator, a monthly budget template, a prorated rent calculator for move-in and move-out, a cap rate calculator for rental NOI, a net worth calculator for assets minus debts, a debt payoff calculator comparing avalanche and snowball, a present value calculator for discounting a future amount, an NPV calculator for a cash-flow series, and a VAT number validator. Your numbers stay in the browser.",
   },
   seo: {
     id: "seo",
@@ -1577,6 +1577,20 @@ export const TOOLS: Tool[] = [
       "Present value of a future amount plus optional periodic payments from a discount rate, years, and compounding, with the formula and steps, all in the browser.",
     summary:
       "Enter a future amount, discount rate, years, compounding, and optional payment to see what it is worth today.",
+    cta: "Calculate",
+  },
+  {
+    keyword: "npv calculator",
+    aliases: ["net present value calculator", "npv calculation", "net present value"],
+    slug: "npv-calculator",
+    href: "/finance/npv-calculator",
+    title: "NPV Calculator",
+    shortTitle: "NPV Calculator",
+    category: "finance",
+    description:
+      "Net present value of a cash-flow series from a discount rate, with the present value of each period, including period 0.",
+    summary:
+      "Enter a discount rate and a cash-flow series to see net present value and each period's present value.",
     cta: "Calculate",
   },
   {

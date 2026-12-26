@@ -110,7 +110,11 @@ export default function FutureValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/present-value-calculator">
             present value calculator
           </Link>{" "}
-          discounts a future amount to today. Quick doubling-time estimates live on the{" "}
+          discounts a future amount to today. For a series of cash flows, the{" "}
+          <Link className="text-mint underline" href="/finance/npv-calculator">
+            NPV calculator
+          </Link>{" "}
+          discounts each period and adds the present values. Quick doubling-time estimates live on the{" "}
           <Link className="text-mint underline" href="/finance/rule-of-72-calculator">
             rule of 72 calculator
           </Link>
