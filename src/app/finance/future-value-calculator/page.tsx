@@ -110,7 +110,11 @@ export default function FutureValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/present-value-calculator">
             present value calculator
           </Link>{" "}
-          discounts a future amount to today. For a series of cash flows, the{" "}
+          discounts a future amount to today. To convert an APR and a compounding frequency into APY, use the{" "}
+          <Link className="text-mint underline" href="/finance/apy-calculator">
+            APY calculator
+          </Link>
+          . For a series of cash flows, the{" "}
           <Link className="text-mint underline" href="/finance/npv-calculator">
             NPV calculator
           </Link>{" "}

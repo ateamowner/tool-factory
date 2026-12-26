@@ -118,7 +118,11 @@ export default function PresentValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/future-value-calculator">
             future value calculator
           </Link>{" "}
-          to grow money forward. A series with a different cash flow each period belongs on the{" "}
+          to grow money forward. To turn an APR and a compounding frequency into an annual yield, use the{" "}
+          <Link className="text-mint underline" href="/finance/apy-calculator">
+            APY calculator
+          </Link>
+          . A series with a different cash flow each period belongs on the{" "}
           <Link className="text-mint underline" href="/finance/npv-calculator">
             NPV calculator
           </Link>
