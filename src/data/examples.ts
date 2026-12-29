@@ -22,6 +22,26 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 ];
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
+  "401k-calculator": [
+    {
+      title: "Three years with a 50% match",
+      inputs: "Age 30 to 33 · balance $10,000 · salary $60,000 · contribute 10% · 50% match up to 6% of salary · 4% return · 0% raise",
+      result: "$36,571.06 projected · $18,000.00 employee · $5,400.00 employer · $3,171.06 growth",
+      note: "Employee = $60,000 x 10% = $6,000. Match = min($6,000, $60,000 x 6% = $3,600) x 50% = $1,800. Added each year = $7,800. Year 1: ($10,000 + $7,800) x 1.04 = $18,512.00. Year 2: ($18,512.00 + $7,800) x 1.04 = $27,364.48. Year 3: ($27,364.48 + $7,800) x 1.04 = $36,571.06. Growth = $36,571.06 - $10,000 - $18,000 - $5,400 = $3,171.06.",
+    },
+    {
+      title: "Three years with a 3% annual raise",
+      inputs: "Age 45 to 48 · balance $50,000 · salary $80,000 · contribute 5% · 100% match up to 4% of salary · 6% return · 3% raise",
+      result: "$84,555.52 projected · $12,363.60 employee · $9,890.88 employer · $12,301.04 growth",
+      note: "Year 1: employee $80,000 x 5% = $4,000, match $80,000 x 4% x 100% = $3,200, ($50,000 + $7,200) x 1.06 = $60,632.00. Year 2: salary $80,000 x 1.03 = $82,400, employee $4,120, match $3,296, ($60,632.00 + $7,416) x 1.06 = $72,130.88. Year 3: salary $84,872, employee $4,243.60, match $3,394.88, ($72,130.88 + $7,638.48) x 1.06 = $84,555.52. Growth = $84,555.52 - $50,000 - $12,363.60 - $9,890.88 = $12,301.04.",
+    },
+    {
+      title: "Two years capped at the 2027 IRS limits",
+      inputs: "Age 59 to 61 · balance $200,000 · salary $200,000 · contribute $40,000 per year · 50% match up to 6% of salary · 4% return · 0% raise",
+      result: "$304,564.00 projected · $71,250.00 employee · $12,000.00 employer · $21,314.00 growth",
+      note: "Limits are 2027 IRS figures (IR-2026-136, Nov. 12, 2026). Match = $200,000 x 6% x 50% = $6,000. Year 1 (age 59): cap $25,500 + $8,500 = $34,000, ($200,000 + $34,000 + $6,000) x 1.04 = $249,600.00. Year 2 (age 60): cap $25,500 + $11,750 = $37,250, ($249,600 + $37,250 + $6,000) x 1.04 = $304,564.00. Growth = $304,564 - $200,000 - $71,250 - $12,000 = $21,314.00.",
+    },
+  ],
   "apy-calculator": [
     {
       title: "5% APR compounded monthly",

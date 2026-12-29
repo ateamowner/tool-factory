@@ -22,7 +22,7 @@ export const CATEGORIES: Record<
     name: "Finance",
     href: "/finance",
     description:
-      "Client-side calculators and checkers for investing and personal finance, including an ROI calculator, a future value calculator, a rule of 72 calculator, a HELOC calculator, a pay raise calculator, a credit card payoff calculator, a dividend calculator, a discount calculator, a percent off calculator, a CD rate calculator, a markup calculator, a straight line depreciation calculator, a purchasing power calculator, a balance transfer calculator, a student loan refinance calculator, a break even sales calculator, a bottleneck calculator, an overtime calculator, an APR calculator, a monthly budget template, a prorated rent calculator for move-in and move-out, a cap rate calculator for rental NOI, a net worth calculator for assets minus debts, a debt payoff calculator comparing avalanche and snowball, a present value calculator for discounting a future amount, an NPV calculator for a cash-flow series, an APY calculator for converting an APR and compounding frequency into annual percentage yield, and a VAT number validator. Your numbers stay in the browser.",
+      "Client-side calculators and checkers for investing and personal finance, including an ROI calculator, a future value calculator, a rule of 72 calculator, a HELOC calculator, a pay raise calculator, a credit card payoff calculator, a dividend calculator, a discount calculator, a percent off calculator, a CD rate calculator, a markup calculator, a straight line depreciation calculator, a purchasing power calculator, a balance transfer calculator, a student loan refinance calculator, a break even sales calculator, a bottleneck calculator, an overtime calculator, an APR calculator, a monthly budget template, a prorated rent calculator for move-in and move-out, a cap rate calculator for rental NOI, a net worth calculator for assets minus debts, a debt payoff calculator comparing avalanche and snowball, a present value calculator for discounting a future amount, an NPV calculator for a cash-flow series, an APY calculator for converting an APR and compounding frequency into annual percentage yield, a 401k calculator for projecting a retirement balance with employer match, and a VAT number validator. Your numbers stay in the browser.",
   },
   seo: {
     id: "seo",
@@ -1563,6 +1563,20 @@ export const TOOLS: Tool[] = [
       "Enter several debts with balance, APR, and minimum payment plus an extra monthly payment. Compare avalanche vs snowball payoff dates, total interest, and the month-by-month schedule.",
     summary:
       "Compare avalanche and snowball payoff for multiple debts. Nothing is uploaded.",
+    cta: "Calculate",
+  },
+  {
+    keyword: "401k calculator",
+    aliases: ["401(k) calculator", "401 k calculator", "401k retirement calculator", "401k match calculator"],
+    slug: "401k-calculator",
+    href: "/finance/401k-calculator",
+    title: "401k Calculator",
+    shortTitle: "401k Calculator",
+    category: "finance",
+    description:
+      "Project your 401(k) balance at retirement with employee contributions, employer match, and a year-by-year breakdown.",
+    summary:
+      "Enter your age, balance, salary, contribution, employer match, and return to see a projected 401(k) balance.",
     cta: "Calculate",
   },
   {
