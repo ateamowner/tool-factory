@@ -122,6 +122,10 @@ export default function FutureValueCalculatorPage() {
           <Link className="text-mint underline" href="/finance/rule-of-72-calculator">
             rule of 72 calculator
           </Link>
+          . To project a Roth IRA from a balance, yearly contributions, and ages, use the{" "}
+          <Link className="text-mint underline" href="/finance/roth-ira-calculator">
+            Roth IRA calculator
+          </Link>
           . For campaign URLs, use the{" "}
           <Link className="text-mint underline" href="/seo/utm-builder">
             UTM builder

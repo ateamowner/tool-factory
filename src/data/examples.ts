@@ -22,6 +22,26 @@ export const PAGE_OWNED_EXAMPLES: readonly string[] = [
 ];
 
 export const EXAMPLES: Record<string, WorkedExample[]> = {
+  "roth-ira-calculator": [
+    {
+      title: "Three years starting at age 30",
+      inputs: "Balance $10,000 · contribute $7,500 a year · age 30 to 33 · 6% return",
+      result: "$37,219.78 projected · $22,500.00 contributions · $4,719.78 growth",
+      note: "Year 1: ($10,000 + $7,500) x 1.06 = $18,550.00. Year 2: ($18,550.00 + $7,500) x 1.06 = $27,613.00. Year 3: ($27,613.00 + $7,500) x 1.06 = $37,219.78. Contributions = $7,500 x 3 = $22,500.00. Growth = $37,219.78 - $10,000 - $22,500.00 = $4,719.78.",
+    },
+    {
+      title: "Five years with the age 50 catch-up amount",
+      inputs: "Balance $25,000 · contribute $8,600 a year · age 50 to 55 · 5% return",
+      result: "$81,803.49 projected · $43,000.00 contributions · $13,803.49 growth",
+      note: "The $8,600 contribution equals the 2027 IRA limit of $7,500 plus the $1,100 catch-up at age 50 and over (IRS IR-2026-136). Year 1: ($25,000 + $8,600) x 1.05 = $35,280.00. Year 2: ($35,280.00 + $8,600) x 1.05 = $46,074.00. Year 3: ($46,074.00 + $8,600) x 1.05 = $57,407.70. Year 4: ($57,407.70 + $8,600) x 1.05 = $69,308.09. Year 5: ($69,308.09 + $8,600) x 1.05 = $81,803.49. Contributions = $8,600 x 5 = $43,000.00. Growth = $81,803.49 - $25,000 - $43,000.00 = $13,803.49.",
+    },
+    {
+      title: "Three years from a zero starting balance",
+      inputs: "Balance $0 · contribute $7,500 a year · age 25 to 28 · 7% return",
+      result: "$25,799.57 projected · $22,500.00 contributions · $3,299.57 growth",
+      note: "Year 1: ($0 + $7,500) x 1.07 = $8,025.00. Year 2: ($8,025.00 + $7,500) x 1.07 = $16,611.75. Year 3: ($16,611.75 + $7,500) x 1.07 = $25,799.57. Contributions = $7,500 x 3 = $22,500.00. Growth = $25,799.57 - $0 - $22,500.00 = $3,299.57.",
+    },
+  ],
   "apy-calculator": [
     {
       title: "5% APR compounded monthly",
