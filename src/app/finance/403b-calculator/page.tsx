@@ -115,6 +115,13 @@ export default function FourOhThreeBCalculatorPage() {
           advice.
         </p>
         <p>
+          Projecting a Roth IRA instead? Use the{" "}
+          <Link className="text-mint underline" href="/finance/roth-ira-calculator">
+            Roth IRA calculator
+          </Link>
+          .
+        </p>
+        <p>
           Everything runs in your browser. Totals never leave the device, and
           there is no account. Browse more calculators on the{" "}
           <Link className="text-mint underline" href="/finance">
